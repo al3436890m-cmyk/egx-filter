@@ -1,0 +1,349 @@
+{
+  "market": "EGX",
+  "updated_at": "2026-12-17T20:05:21.179698+00:00",
+  "count": 19,
+  "stocks": [
+    {
+      "symbol": "COMI",
+      "name": "CIB",
+      "tradingview_symbol": "EGX:COMI",
+      "date": "2026-12-16",
+      "close": 122.65,
+      "change_pct": -0.75,
+      "volume": 2788221,
+      "sma20": 125.43,
+      "rsi14": 42.37,
+      "vol_ratio": 1.22,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "ETEL",
+      "name": "المصرية للاتصالات",
+      "tradingview_symbol": "EGX:ETEL",
+      "date": "2026-12-16",
+      "close": 137.5,
+      "change_pct": 0.44,
+      "volume": 2293338,
+      "sma20": 135.46,
+      "rsi14": 52.8,
+      "vol_ratio": 0.66,
+      "signals": {
+        "above_sma20": true,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "SWDY",
+      "name": "السويدي إليكتريك",
+      "tradingview_symbol": "EGX:SWDY",
+      "date": "2026-12-16",
+      "close": 109.0,
+      "change_pct": 1.58,
+      "volume": 54245596,
+      "sma20": 114.99,
+      "rsi14": 32.96,
+      "vol_ratio": 18.36,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": true
+      }
+    },
+    {
+      "symbol": "TMGH",
+      "name": "طلعت مصطفى",
+      "tradingview_symbol": "EGX:TMGH",
+      "date": "2026-12-16",
+      "close": 81.25,
+      "change_pct": -3.98,
+      "volume": 1762459,
+      "sma20": 84.21,
+      "rsi14": 53.97,
+      "vol_ratio": 0.51,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "FWRY",
+      "name": "فوري",
+      "tradingview_symbol": "EGX:FWRY",
+      "date": "2026-12-16",
+      "close": 17.06,
+      "change_pct": -2.23,
+      "volume": 931216,
+      "sma20": 17.76,
+      "rsi14": 48.49,
+      "vol_ratio": 0.21,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "ABUK",
+      "name": "أبو قير للأسمدة",
+      "tradingview_symbol": "EGX:ABUK",
+      "date": "2026-12-16",
+      "close": 68.01,
+      "change_pct": 1.21,
+      "volume": 655988,
+      "sma20": 71.09,
+      "rsi14": 32.28,
+      "vol_ratio": 0.32,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "ADIB",
+      "name": "مصرف أبوظبي الإسلامي",
+      "tradingview_symbol": "EGX:ADIB",
+      "date": "2026-12-16",
+      "close": 44.32,
+      "change_pct": -2.59,
+      "volume": 1449284,
+      "sma20": 46.61,
+      "rsi14": 40.5,
+      "vol_ratio": 1.33,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "EMFD",
+      "name": "إعمار مصر",
+      "tradingview_symbol": "EGX:EMFD",
+      "date": "2026-12-16",
+      "close": 12.0,
+      "change_pct": -0.08,
+      "volume": 1735851,
+      "sma20": 12.43,
+      "rsi14": 43.78,
+      "vol_ratio": 0.48,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "HDBK",
+      "name": "التعمير والإسكان",
+      "tradingview_symbol": "EGX:HDBK",
+      "date": "2026-12-16",
+      "close": 92.73,
+      "change_pct": -1.27,
+      "volume": 97854,
+      "sma20": 100.7,
+      "rsi14": 35.7,
+      "vol_ratio": 0.22,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "CIEB",
+      "name": "كريدي أجريكول",
+      "tradingview_symbol": "EGX:CIEB",
+      "date": "2026-12-16",
+      "close": 22.79,
+      "change_pct": -0.44,
+      "volume": 116582,
+      "sma20": 23.24,
+      "rsi14": 52.41,
+      "vol_ratio": 0.35,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "EFID",
+      "name": "إيديتا",
+      "tradingview_symbol": "EGX:EFID",
+      "date": "2026-12-16",
+      "close": 20.9,
+      "change_pct": -2.29,
+      "volume": 687363,
+      "sma20": 21.08,
+      "rsi14": 45.58,
+      "vol_ratio": 0.38,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "OCDI",
+      "name": "سوديك",
+      "tradingview_symbol": "EGX:OCDI",
+      "date": "2026-12-16",
+      "close": 23.0,
+      "change_pct": 0.88,
+      "volume": 309996,
+      "sma20": 24.35,
+      "rsi14": 45.22,
+      "vol_ratio": 0.3,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "RAYA",
+      "name": "راية",
+      "tradingview_symbol": "EGX:RAYA",
+      "date": "2026-12-16",
+      "close": 5.6,
+      "change_pct": -2.78,
+      "volume": 4567569,
+      "sma20": 6.17,
+      "rsi14": 40.34,
+      "vol_ratio": 0.61,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "AMOC",
+      "name": "أموك",
+      "tradingview_symbol": "EGX:AMOC",
+      "date": "2026-12-16",
+      "close": 10.51,
+      "change_pct": -2.14,
+      "volume": 4384434,
+      "sma20": 11.77,
+      "rsi14": 19.84,
+      "vol_ratio": 0.64,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": true,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "ALCN",
+      "name": "الإسكندرية للحاويات",
+      "tradingview_symbol": "EGX:ALCN",
+      "date": "2026-12-16",
+      "close": 29.2,
+      "change_pct": -1.38,
+      "volume": 72467,
+      "sma20": 30.91,
+      "rsi14": 38.7,
+      "vol_ratio": 0.29,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "PHAR",
+      "name": "إيبيكو",
+      "tradingview_symbol": "EGX:PHAR",
+      "date": "2026-12-16",
+      "close": 93.7,
+      "change_pct": -1.37,
+      "volume": 128989,
+      "sma20": 99.77,
+      "rsi14": 37.11,
+      "vol_ratio": 0.54,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "MTIE",
+      "name": "إم إم جروب",
+      "tradingview_symbol": "EGX:MTIE",
+      "date": "2026-12-16",
+      "close": 6.51,
+      "change_pct": -2.84,
+      "volume": 1956780,
+      "sma20": 6.63,
+      "rsi14": 46.15,
+      "vol_ratio": 0.32,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "OLFI",
+      "name": "عبور لاند",
+      "tradingview_symbol": "EGX:OLFI",
+      "date": "2026-12-16",
+      "close": 18.97,
+      "change_pct": 0.16,
+      "volume": 115555,
+      "sma20": 19.9,
+      "rsi14": 22.12,
+      "vol_ratio": 0.71,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": true,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    },
+    {
+      "symbol": "CICH",
+      "name": "سي آي كابيتال",
+      "tradingview_symbol": "EGX:CICH",
+      "date": "2026-12-16",
+      "close": 9.96,
+      "change_pct": 2.89,
+      "volume": 133492,
+      "sma20": 10.03,
+      "rsi14": 43.51,
+      "vol_ratio": 0.6,
+      "signals": {
+        "above_sma20": false,
+        "rsi_oversold": false,
+        "rsi_overbought": false,
+        "high_volume": false
+      }
+    }
+  ]
+}
