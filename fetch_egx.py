@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import pandas as pd
 import yfinance as yf
 
+# قائمة احتياطية في حال تعذر الوصول لمسح TradingView مؤقتاً
 FALLBACK_EGX_TICKERS = [
     ("COMI.CA", "البنك التجاري الدولي (CIB)"),
     ("ETEL.CA", "المصرية للاتصالات"),
@@ -32,6 +33,7 @@ FALLBACK_EGX_TICKERS = [
     ("RMDA.CA", "راميدا"),
 ]
 
+# العملات الرئيسية مقابل الجنيه المصري
 CURRENCY_TICKERS = [
     ("EGP=X", "USD", "الدولار الأمريكي"),
     ("EUREGP=X", "EUR", "اليورو"),
@@ -41,6 +43,7 @@ CURRENCY_TICKERS = [
     ("KWDEGP=X", "KWD", "الدينار الكويتي"),
 ]
 
+# المعادن النفيسة العالمية (بالدولار للأونصة)
 METAL_TICKERS = [
     ("GC=F", "GOLD", "الذهب العالمي (الأونصة)"),
     ("SI=F", "SILVER", "الفضة العالمية (الأونصة)"),
@@ -49,7 +52,26 @@ METAL_TICKERS = [
 TROY_OUNCE_GRAMS = 31.1035
 
 
+def compute_fibonacci(high_v, low_v):
+    if high_v is None or low_v is None:
+        return None
+    h, l = float(high_v), float(low_v)
+    if h <= l or l <= 0:
+        return None
+    diff = h - l
+    return {
+        "high": round(h, 2),
+        "low": round(l, 2),
+        "r236": round(h - diff * 0.236, 2),
+        "r382": round(h - diff * 0.382, 2),
+        "r500": round(h - diff * 0.500, 2),
+        "r618": round(h - diff * 0.618, 2),
+        "r786": round(h - diff * 0.786, 2),
+    }
+
+
 def fetch_all_egx_from_tradingview():
+    """سحب جميع أسهم البورصة المصرية تلقائياً من ماسح TradingView."""
     url = "https://scanner.tradingview.com/egypt/scan"
     payload = {
         "filter": [{"left": "exchange", "operation": "equal", "right": "EGX"}],
@@ -62,8 +84,13 @@ def fetch_all_egx_from_tradingview():
             "change",
             "volume",
             "SMA20",
+            "SMA50",
+            "SMA100",
+            "SMA200",
             "RSI",
             "relative_volume_10d_calc",
+            "High.3M",
+            "Low.3M",
         ],
         "sort": {"sortBy": "volume", "sortOrder": "desc"},
         "range": [0, 500],
@@ -84,15 +111,18 @@ def fetch_all_egx_from_tradingview():
     stocks = []
     for row in raw.get("data", []):
         d = row.get("d") or []
-        if len(d) < 8:
+        if len(d) < 13:
             continue
-        sym, desc, close_v, chg_v, vol_v, sma20_v, rsi_v, rel_vol_v = d[:8]
+        sym, desc, close_v, chg_v, vol_v, sma20_v, sma50_v, sma100_v, sma200_v, rsi_v, rel_vol_v, high3m_v, low3m_v = d[:13]
         if close_v is None:
             continue
         close_f = float(close_v)
         chg_f = float(chg_v) if chg_v is not None else 0.0
         vol_i = int(vol_v) if vol_v is not None else 0
         sma20_f = float(sma20_v) if sma20_v is not None else close_f
+        sma50_f = float(sma50_v) if sma50_v is not None else None
+        sma100_f = float(sma100_v) if sma100_v is not None else None
+        sma200_f = float(sma200_v) if sma200_v is not None else None
         rsi_f = float(rsi_v) if rsi_v is not None else 50.0
         vr_f = float(rel_vol_v) if rel_vol_v is not None else 0.0
 
@@ -105,10 +135,17 @@ def fetch_all_egx_from_tradingview():
             "change_pct": round(chg_f, 2),
             "volume": vol_i,
             "sma20": round(sma20_f, 2),
+            "sma50": round(sma50_f, 2) if sma50_f is not None else None,
+            "sma100": round(sma100_f, 2) if sma100_f is not None else None,
+            "sma200": round(sma200_f, 2) if sma200_f is not None else None,
             "rsi14": round(rsi_f, 2),
             "vol_ratio": round(vr_f, 2),
+            "fib": compute_fibonacci(high3m_v, low3m_v),
             "signals": {
                 "above_sma20": close_f > sma20_f,
+                "above_sma50": (close_f > sma50_f) if sma50_f is not None else False,
+                "above_sma100": (close_f > sma100_f) if sma100_f is not None else False,
+                "above_sma200": (close_f > sma200_f) if sma200_f is not None else False,
                 "rsi_oversold": rsi_f < 30,
                 "rsi_overbought": rsi_f > 70,
                 "high_volume": vr_f >= 1.5,
@@ -131,7 +168,7 @@ def fetch_fallback_yfinance():
     names = dict(FALLBACK_EGX_TICKERS)
     data = yf.download(
         tickers=tickers,
-        period="3mo",
+        period="1y",
         interval="1d",
         group_by="ticker",
         auto_adjust=False,
@@ -147,10 +184,16 @@ def fetch_fallback_yfinance():
             c, pc = float(latest["Close"]), float(prev["Close"])
             chg = ((c - pc) / pc) * 100 if pc else 0.0
             sma20 = float(df["Close"].tail(20).mean())
+            sma50 = float(df["Close"].tail(50).mean()) if len(df) >= 50 else None
+            sma100 = float(df["Close"].tail(100).mean()) if len(df) >= 100 else None
+            sma200 = float(df["Close"].tail(200).mean()) if len(df) >= 200 else None
             avg_v = float(df["Volume"].tail(20).mean())
             vol = int(latest["Volume"])
             vr = (vol / avg_v) if avg_v > 0 else 0.0
             rsi = compute_rsi(df["Close"], 14)
+            win = df.tail(63)
+            h3m = float(win["High"].max()) if "High" in win else float(win["Close"].max())
+            l3m = float(win["Low"].min()) if "Low" in win else float(win["Close"].min())
             sym = t.replace(".CA", "")
             stocks.append({
                 "symbol": sym,
@@ -161,10 +204,17 @@ def fetch_fallback_yfinance():
                 "change_pct": round(chg, 2),
                 "volume": vol,
                 "sma20": round(sma20, 2),
+                "sma50": round(sma50, 2) if sma50_f is not None else None,
+                "sma100": round(sma100, 2) if sma100 is not None else None,
+                "sma200": round(sma200, 2) if sma200 is not None else None,
                 "rsi14": rsi,
                 "vol_ratio": round(vr, 2),
+                "fib": compute_fibonacci(h3m, l3m),
                 "signals": {
                     "above_sma20": c > sma20,
+                    "above_sma50": (c > sma50) if sma50 is not None else False,
+                    "above_sma100": (c > sma100) if sma100 is not None else False,
+                    "above_sma200": (c > sma200) if sma200 is not None else False,
                     "rsi_oversold": rsi < 30,
                     "rsi_overbought": rsi > 70,
                     "high_volume": vr >= 1.5,
@@ -201,6 +251,7 @@ def fetch_simple_quote(ticker):
 
 
 def fetch_egx_indices():
+    """سحب مؤشرات البورصة المصرية: EGX30 و EGX70 EWI و EGX100 EWI."""
     url = "https://scanner.tradingview.com/egypt/scan"
     payload = {
         "symbols": {
@@ -242,6 +293,7 @@ def fetch_egx_indices():
 
 
 def fetch_all():
+    # 1) سحب جميع أسهم البورصة المصرية من TradingView (أو قائمة احتياطية إن فشل)
     source = "TradingView Scanner"
     try:
         stocks = fetch_all_egx_from_tradingview()
@@ -252,6 +304,7 @@ def fetch_all():
         source = "Yahoo Finance (fallback)"
         stocks = fetch_fallback_yfinance()
 
+    # 2) سحب العملات مقابل الجنيه المصري
     currencies = []
     usd_egp = 0.0
     for ticker, code, label in CURRENCY_TICKERS:
@@ -268,6 +321,7 @@ def fetch_all():
                 "date": q["date"],
             })
 
+    # 3) سحب الذهب والفضة وحساب السعر المرجعي للجرام بالجنيه المصري
     metals = []
     for ticker, code, label in METAL_TICKERS:
         q = fetch_simple_quote(ticker)
@@ -290,6 +344,7 @@ def fetch_all():
                 item["karat_18_egp"] = round(gram_24_egp * (18 / 24), 2)
         metals.append(item)
 
+    # 0) سحب مؤشرات البورصة المصرية (30 و70 و100)
     indices = []
     try:
         indices = fetch_egx_indices()
