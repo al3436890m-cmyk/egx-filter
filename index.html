@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فلتر السوق المصري</title>
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="فلتر EGX" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23059669'/%3E%3Cpath d='M24 88 L50 62 L70 76 L104 38' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='104' cy='38' r='7' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23059669'/%3E%3Cpath d='M24 88 L50 62 L70 76 L104 38' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='104' cy='38' r='7' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div class="max-w-3xl mx-auto px-3 sm:px-4 py-4 pb-16">
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-3 mb-4">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">السوق المصري</h1>
+        <p id="lastUpdated" class="text-xs sm:text-sm text-slate-400 mt-0.5">جاري التحميل من GitHub...</p>
+      </div>
+      <button id="refreshBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-950/50">
+        <svg id="refreshIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+          <path d="M16 16h5v5"/>
+        </svg>
+        تحديث
+      </button>
+    </header>
+
+    <!-- EGX Indices Strip (30 / 70 / 100) -->
+    <section id="indicesStrip" class="hidden grid grid-cols-3 gap-2 mb-3"></section>
+
+    <!-- Main Section Tabs -->
+    <nav id="mainTabs" class="grid grid-cols-4 gap-1.5 mb-4 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800">
+      <button type="button" data-tab="radar" class="main-tab rounded-xl py-2 text-[11px] sm:text-sm font-bold transition bg-emerald-600 text-white">الرادار 🎯</button>
+      <button type="button" data-tab="stocks" class="main-tab rounded-xl py-2 text-[11px] sm:text-sm font-bold transition text-slate-300 hover:text-white">الأسهم</button>
+      <button type="button" data-tab="currencies" class="main-tab rounded-xl py-2 text-[11px] sm:text-sm font-bold transition text-slate-300 hover:text-white">العملات</button>
+      <button type="button" data-tab="metals" class="main-tab rounded-xl py-2 text-[11px] sm:text-sm font-bold transition text-slate-300 hover:text-white">الذهب والفضة</button>
+    </nav>
+
+    <!-- Global Stock Search (by code or name) -->
+    <div id="globalSearchWrap" class="relative mb-3">
+      <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="ابحث عن سهم بالكود أو الاسم (مثلاً COMI أو فوري)..." class="w-full rounded-2xl bg-slate-900 border border-slate-700/80 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/40 focus:outline-none pr-10 pl-10 py-2.5 text-sm text-white placeholder-slate-400 shadow-sm" />
+      <button id="clearSearchBtn" type="button" aria-label="مسح البحث" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 w-7 h-7 flex items-center justify-center text-base font-bold transition">×</button>
+    </div>
+
+    <!-- Status / Error Box -->
+    <div id="statusBox" class="hidden rounded-2xl border border-amber-800/70 bg-amber-950/40 p-4 mb-4 text-sm text-amber-200">
+      <div id="statusMessage" class="font-semibold mb-2"></div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="retryBtn" type="button" class="rounded-lg bg-amber-600 hover:bg-amber-500 px-3 py-1.5 text-xs font-bold text-white">إعادة المحاولة</button>
+        <label class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer">
+          استيراد ملف egx_prices.json
+          <input id="fileInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div id="loadingBox" class="space-y-3">
+      <div class="h-24 rounded-2xl bg-slate-900/70 border border-slate-800/80 animate-pulse"></div>
+      <div class="h-24 rounded-2xl bg-slate-900/70 border border-slate-800/80 animate-pulse"></div>
+      <div class="h-24 rounded-2xl bg-slate-900/70 border border-slate-800/80 animate-pulse"></div>
+    </div>
+
+    <!-- RADAR PANEL -->
+    <section id="panelRadar">
+      <div class="grid grid-cols-2 gap-2 mb-3 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800" id="radarModeTabs">
+        <button type="button" data-radar-mode="speculation" class="radar-mode-btn rounded-xl py-2 text-xs sm:text-sm font-bold transition bg-amber-600 text-white">⚡ رادار المضاربة</button>
+        <button type="button" data-radar-mode="medium" class="radar-mode-btn rounded-xl py-2 text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white">📈 متوسط المدى</button>
+      </div>
+      <div id="radarBanner" class="rounded-2xl bg-gradient-to-l from-amber-950/60 to-slate-900 border border-amber-800/40 p-3.5 mb-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 id="radarTitle" class="text-sm sm:text-base font-extrabold text-amber-300">رادار المضاربة السريعة (قصير المدى)</h2>
+            <p id="radarDesc" class="text-[11px] sm:text-xs text-slate-400 mt-0.5">يركّز على السيولة العالية، زخم الجلسة، وارتداد RSI أو اختراق SMA20. اضغط ✨ لكل سهم للتفاصيل.</p>
+          </div>
+          <span id="radarBadge" class="shrink-0 rounded-xl bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-xs font-extrabold text-amber-300">--</span>
+        </div>
+      </div>
+      <div id="radarList" class="space-y-2.5"></div>
+      <div id="radarEmpty" class="hidden rounded-2xl bg-slate-900/80 border border-slate-800 p-8 text-center text-sm text-slate-400">
+        لا توجد بيانات أسهم محمّلة حالياً لعرض الرادار.
+      </div>
+    </section>
+
+    <!-- STOCKS PANEL -->
+    <section id="panelStocks">
+      <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
+        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3 text-center">
+          <div class="text-[11px] sm:text-xs text-slate-400">الأسهم المعروضة</div>
+          <div id="kpiCount" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">--</div>
+        </div>
+        <div class="rounded-2xl bg-slate-900/90 border border-emerald-900/60 p-3 text-center">
+          <div class="text-[11px] sm:text-xs text-emerald-400">صاعدة</div>
+          <div id="kpiUp" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">--</div>
+        </div>
+        <div class="rounded-2xl bg-slate-900/90 border border-rose-900/60 p-3 text-center">
+          <div class="text-[11px] sm:text-xs text-rose-400">هابطة</div>
+          <div id="kpiDown" class="text-lg sm:text-xl font-extrabold text-rose-400 mt-0.5">--</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs text-slate-400 shrink-0">الترتيب:</span>
+        <select id="sortSelect" aria-label="ترتيب الأسهم" class="flex-1 rounded-xl bg-slate-900 border border-slate-800 focus:border-emerald-500 focus:outline-none px-3 py-2 text-sm text-slate-200">
+          <option value="change_desc">الأعلى صعوداً</option>
+          <option value="change_asc">الأكثر هبوطاً</option>
+          <option value="vol_desc">الأعلى فوليوم نسبي</option>
+          <option value="rsi_asc">الأقل RSI</option>
+          <option value="rsi_desc">الأعلى RSI</option>
+          <option value="close_desc">الأعلى سعراً</option>
+        </select>
+      </div>
+
+      <div id="filterChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
+        <button type="button" data-filter="all" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition bg-emerald-600 text-white">الكل</button>
+        <button type="button" data-filter="above_sma20" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">فوق SMA20</button>
+        <button type="button" data-filter="above_sma50" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">فوق SMA50</button>
+        <button type="button" data-filter="above_sma100" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">فوق SMA100</button>
+        <button type="button" data-filter="above_sma200" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">فوق SMA200</button>
+        <button type="button" data-filter="fib_618" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">قرب فيبوناتشي 61.8%</button>
+        <button type="button" data-filter="below_sma20" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">تحت SMA20</button>
+        <button type="button" data-filter="rsi_oversold" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">RSI أقل من 30</button>
+        <button type="button" data-filter="rsi_overbought" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">RSI أعلى من 70</button>
+        <button type="button" data-filter="high_volume" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">فوليوم عالي (1.5x+)</button>
+        <button type="button" data-filter="gainers" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">صاعدة فقط</button>
+      </div>
+
+      <div id="emptyBox" class="hidden rounded-2xl bg-slate-900/80 border border-slate-800 p-8 text-center">
+        <div class="text-slate-300 font-bold mb-1">لا توجد أسهم مطابقة للفلتر الحالي</div>
+        <p class="text-xs text-slate-500 mb-3">جرّب تغيير الفلتر أو مسح كلمة البحث.</p>
+        <button id="resetBtn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-2 text-xs font-bold text-white">عرض جميع الأسهم</button>
+      </div>
+
+      <div id="stocksList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- CURRENCIES PANEL -->
+    <section id="panelCurrencies" class="hidden">
+      <div id="currenciesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      <div id="currenciesEmpty" class="hidden rounded-2xl bg-slate-900/80 border border-slate-800 p-6 text-center text-sm text-slate-400">
+        بيانات العملات غير موجودة بعد — حدّث ملف <code class="text-emerald-400">fetch_egx.py</code> على GitHub وشغّل التحديث مرة واحدة لتظهر الأسعار هنا.
+      </div>
+    </section>
+
+    <!-- METALS PANEL -->
+    <section id="panelMetals" class="hidden">
+      <div id="metalsList" class="space-y-3"></div>
+      <div id="metalsEmpty" class="hidden rounded-2xl bg-slate-900/80 border border-slate-800 p-6 text-center text-sm text-slate-400">
+        بيانات الذهب والفضة غير موجودة بعد — حدّث ملف <code class="text-emerald-400">fetch_egx.py</code> على GitHub وشغّل التحديث مرة واحدة لتظهر الأسعار هنا.
+      </div>
+      <p class="mt-3 text-[11px] text-slate-500 text-center">أسعار الجرام بالجنيه هي أسعار مرجعية محسوبة من السعر العالمي للأونصة وسعر الدولار (بدون مصنعية أو فرق الصاغة المحلي).</p>
+    </section>
+
+    <!-- AI Technical Analysis Modal -->
+    <div id="aiModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
+      <div id="aiModalCard" class="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-slate-900 border border-slate-700/80 p-4 sm:p-5 shadow-2xl">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300 mb-1.5">✨ التحليل الفني الذكي</div>
+            <h3 id="modalTitle" class="text-lg font-extrabold text-white">--</h3>
+            <p id="modalDate" class="text-xs text-slate-400 mt-0.5">--</p>
+          </div>
+          <button id="closeModalBtn" type="button" aria-label="إغلاق" class="rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 w-9 h-9 flex items-center justify-center text-lg font-bold">×</button>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3.5 mb-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs text-slate-400">قوة الإشارة الفنية</span>
+            <span id="modalVerdict" class="text-xs font-extrabold text-emerald-400">--</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div id="modalScoreBar" class="h-full rounded-full bg-emerald-400 transition-all" style="width:0%"></div>
+            </div>
+            <span id="modalScore" class="text-base font-extrabold text-white shrink-0" dir="ltr">0/100</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-3 text-center">
+          <div class="rounded-xl bg-amber-950/25 border border-amber-800/40 p-2">
+            <div class="text-[10px] text-amber-300">⚡ المضاربة</div>
+            <div id="modalSpecScore" class="text-sm font-extrabold text-white mt-0.5" dir="ltr">--/100</div>
+          </div>
+          <div class="rounded-xl bg-emerald-950/25 border border-emerald-800/40 p-2">
+            <div class="text-[10px] text-emerald-300">📈 متوسط المدى</div>
+            <div id="modalMedScore" class="text-sm font-extrabold text-white mt-0.5" dir="ltr">--/100</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+          <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-2.5">
+            <div class="text-[10px] text-slate-400">السعر</div>
+            <div id="modalPrice" class="text-sm font-extrabold text-white mt-0.5">--</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-2.5">
+            <div class="text-[10px] text-slate-400">التغير</div>
+            <div id="modalChg" class="text-sm font-extrabold mt-0.5" dir="ltr">--</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-2.5">
+            <div class="text-[10px] text-slate-400">RSI (14)</div>
+            <div id="modalRsi" class="text-sm font-extrabold text-white mt-0.5" dir="ltr">--</div>
+          </div>
+        </div>
+
+        <div id="modalMAs" class="grid grid-cols-4 gap-1.5 mb-3 text-center"></div>
+        <div id="modalLevels" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 mb-3"></div>
+        <div id="modalFib" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 mb-3"></div>
+        <div id="modalPoints" class="space-y-2 mb-3"></div>
+
+        <div class="rounded-2xl bg-indigo-950/30 border border-indigo-800/40 p-3.5 mb-3">
+          <div class="text-xs font-extrabold text-indigo-300 mb-1">الخلاصة</div>
+          <p id="modalSummary" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <p class="text-[10px] text-slate-500 text-center mb-3">تحليل فني آلي مبني على بيانات الإغلاق والمؤشرات (SMA20 وRSI14 والفوليوم) للأغراض المعلوماتية فقط وليست توصية بيع أو شراء.</p>
+
+        <div class="flex gap-2">
+          <a id="modalTvLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 text-xs sm:text-sm font-bold text-white transition">فتح الشارت على TradingView ↗</a>
+          <button id="closeModalBtn2" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-200">إغلاق</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-8 text-center text-[11px] text-slate-500 leading-relaxed">
+      البيانات تسحب تلقائياً من مستودعك على GitHub بعد إغلاق جلسة البورصة المصرية.<br />
+      الأسعار والمؤشرات للأغراض المعلوماتية فقط وليست توصية استثمارية.
+    </footer>
+  </div>
+
+  <script>
+    const DATA_URL = 'https://raw.githubusercontent.com/al3436890m-cmyk/egx-filter/main/egx_prices.json';
+
+    const state = {
+      tab: 'radar',
+      radarMode: 'speculation',
+      indices: [],
+      stocks: [],
+      currencies: [],
+      metals: [],
+      sessionDate: '',
+      filter: 'all',
+      sort: 'change_desc',
+      search: '',
+    };
+
+    const el = {
+      lastUpdated: document.getElementById('lastUpdated'),
+      refreshBtn: document.getElementById('refreshBtn'),
+      refreshIcon: document.getElementById('refreshIcon'),
+      indicesStrip: document.getElementById('indicesStrip'),
+      mainTabs: document.getElementById('mainTabs'),
+      panelRadar: document.getElementById('panelRadar'),
+      radarList: document.getElementById('radarList'),
+      radarEmpty: document.getElementById('radarEmpty'),
+      radarModeTabs: document.getElementById('radarModeTabs'),
+      radarBanner: document.getElementById('radarBanner'),
+      radarTitle: document.getElementById('radarTitle'),
+      radarDesc: document.getElementById('radarDesc'),
+      radarBadge: document.getElementById('radarBadge'),
+      panelStocks: document.getElementById('panelStocks'),
+      aiModal: document.getElementById('aiModal'),
+      closeModalBtn: document.getElementById('closeModalBtn'),
+      closeModalBtn2: document.getElementById('closeModalBtn2'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalDate: document.getElementById('modalDate'),
+      modalVerdict: document.getElementById('modalVerdict'),
+      modalScoreBar: document.getElementById('modalScoreBar'),
+      modalScore: document.getElementById('modalScore'),
+      modalSpecScore: document.getElementById('modalSpecScore'),
+      modalMedScore: document.getElementById('modalMedScore'),
+      modalPrice: document.getElementById('modalPrice'),
+      modalChg: document.getElementById('modalChg'),
+      modalRsi: document.getElementById('modalRsi'),
+      modalMAs: document.getElementById('modalMAs'),
+      modalLevels: document.getElementById('modalLevels'),
+      modalFib: document.getElementById('modalFib'),
+      modalPoints: document.getElementById('modalPoints'),
+      modalSummary: document.getElementById('modalSummary'),
+      modalTvLink: document.getElementById('modalTvLink'),
+      panelCurrencies: document.getElementById('panelCurrencies'),
+      panelMetals: document.getElementById('panelMetals'),
+      kpiCount: document.getElementById('kpiCount'),
+      kpiUp: document.getElementById('kpiUp'),
+      kpiDown: document.getElementById('kpiDown'),
+      globalSearchWrap: document.getElementById('globalSearchWrap'),
+      searchInput: document.getElementById('searchInput'),
+      clearSearchBtn: document.getElementById('clearSearchBtn'),
+      sortSelect: document.getElementById('sortSelect'),
+      filterChips: document.getElementById('filterChips'),
+      statusBox: document.getElementById('statusBox'),
+      statusMessage: document.getElementById('statusMessage'),
+      retryBtn: document.getElementById('retryBtn'),
+      fileInput: document.getElementById('fileInput'),
+      loadingBox: document.getElementById('loadingBox'),
+      emptyBox: document.getElementById('emptyBox'),
+      resetBtn: document.getElementById('resetBtn'),
+      stocksList: document.getElementById('stocksList'),
+      currenciesList: document.getElementById('currenciesList'),
+      currenciesEmpty: document.getElementById('currenciesEmpty'),
+      metalsList: document.getElementById('metalsList'),
+      metalsEmpty: document.getElementById('metalsEmpty'),
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatVolume(vol) {
+      const n = Number(vol) || 0;
+      if (n >= 1_000_000) return (n / 1_000_000).toFixed(2) + 'M';
+      if (n >= 1_000) return (n / 1_000).toFixed(1) + 'K';
+      return String(n);
+    }
+
+    function safeNum(v, digits = 2) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n.toFixed(digits) : '0.00';
+    }
+
+    function chgBadgeClass(chg) {
+      if (chg > 0) return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+      if (chg < 0) return 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+      return 'bg-slate-800 text-slate-300 border-slate-700';
+    }
+
+    function applyData(json) {
+      state.indices = Array.isArray(json?.indices) ? json.indices : [];
+      state.stocks = Array.isArray(json?.stocks) ? json.stocks : [];
+      state.currencies = Array.isArray(json?.currencies) ? json.currencies : [];
+      state.metals = Array.isArray(json?.metals) ? json.metals : [];
+      state.sessionDate = state.stocks.length > 0 && state.stocks[0].date ? state.stocks[0].date : '';
+      try {
+        localStorage.setItem('egx_filter_cache_v2', JSON.stringify(json));
+      } catch (_) {}
+
+      const parts = [];
+      if (state.sessionDate) parts.push(`آخر جلسة: ${state.sessionDate}`);
+      parts.push(`${state.stocks.length} سهم`);
+      if (state.currencies.length) parts.push(`${state.currencies.length} عملات`);
+      if (state.metals.length) parts.push(`${state.metals.length} معادن`);
+      el.lastUpdated.textContent = parts.join(' · ');
+
+      el.statusBox.classList.add('hidden');
+      render();
+    }
+
+    async function loadFromGitHub() {
+      el.loadingBox.classList.remove('hidden');
+      el.statusBox.classList.add('hidden');
+      el.refreshIcon.classList.add('animate-spin');
+      el.refreshBtn.disabled = true;
+
+      try {
+        const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        applyData(json);
+      } catch (err) {
+        let loadedCache = false;
+        try {
+          const cached = localStorage.getItem('egx_filter_cache_v2');
+          if (cached) {
+            applyData(JSON.parse(cached));
+            loadedCache = true;
+          }
+        } catch (_) {}
+
+        el.statusBox.classList.remove('hidden');
+        el.statusMessage.textContent = loadedCache
+          ? 'تعذر جلب أحدث نسخة الآن — يتم عرض آخر نسخة محفوظة محلياً.'
+          : 'تعذر تحميل البيانات من GitHub حالياً. اضغط إعادة المحاولة أو استورد ملف egx_prices.json يدوياً.';
+        if (!loadedCache) {
+          el.lastUpdated.textContent = 'غير متصل بمصدر البيانات';
+          render();
+        }
+      } finally {
+        el.loadingBox.classList.add('hidden');
+        el.refreshIcon.classList.remove('animate-spin');
+        el.refreshBtn.disabled = false;
+      }
+    }
+
+    function analyzeStock(s) {
+      const close = Number(s.close) || 0;
+      const sma20 = Number(s.sma20) || 0;
+      const rsi = Number(s.rsi14) || 50;
+      const vr = Number(s.vol_ratio) || 0;
+      const chg = Number(s.change_pct) || 0;
+      const aboveSma = sma20 > 0 ? close > sma20 : !!(s.signals && s.signals.above_sma20);
+      const smaDiffPct = sma20 > 0 ? ((close - sma20) / sma20) * 100 : 0;
+
+      let score = 0;
+      const points = [];
+
+      // الاتجاه مقابل SMA20
+      if (aboveSma) {
+        score += 25;
+        points.push({
+          title: 'الاتجاه (SMA20)',
+          tone: 'emerald',
+          text: `السهم يتداول أعلى متوسط 20 يوم (${safeNum(sma20)} ج.م) بنسبة +${safeNum(Math.abs(smaDiffPct))}% مما يدعم الإيجابية.`,
+        });
+      } else {
+        points.push({
+          title: 'الاتجاه (SMA20)',
+          tone: 'rose',
+          text: `السهم يتداول أسفل متوسط 20 يوم (${safeNum(sma20)} ج.م) بنسبة -${safeNum(Math.abs(smaDiffPct))}%؛ يفضّل متابعة استعادة المتوسط.`,
+        });
+      }
+
+      // الزخم RSI14
+      if (rsi < 30) {
+        score += 25;
+        points.push({
+          title: 'الزخم (RSI 14)',
+          tone: 'sky',
+          text: `RSI عند ${safeNum(rsi, 1)} داخل منطقة تشبع بيعي، وهو ما قد يعزز فرص ارتداد فني إذا ظهرت سيولة شرائية.`,
+        });
+      } else if (rsi <= 60) {
+        score += 20;
+        points.push({
+          title: 'الزخم (RSI 14)',
+          tone: 'emerald',
+          text: `RSI عند ${safeNum(rsi, 1)} في منطقة متوازنة وتسمح بمواصلة الصعود قبل بلوغ التشبع الشرائي.`,
+        });
+      } else if (rsi <= 70) {
+        score += 10;
+        points.push({
+          title: 'الزخم (RSI 14)',
+          tone: 'amber',
+          text: `RSI عند ${safeNum(rsi, 1)} يعكس زخماً صاعداً قوياً لكنه يقترب من منطقة التشبع (70).`,
+        });
+      } else {
+        points.push({
+          title: 'الزخم (RSI 14)',
+          tone: 'amber',
+          text: `RSI عند ${safeNum(rsi, 1)} في منطقة تشبع شرائي (فوق 70)، لذا يُفضّل الحذر من جني أرباح قصير.`,
+        });
+      }
+
+      // الفوليوم النسبي
+      if (vr >= 1.5) {
+        score += 25;
+        points.push({
+          title: 'السيولة والفوليوم',
+          tone: 'violet',
+          text: `حجم التداول أعلى من متوسط 20 يوم بـ ${safeNum(vr)} ضعف، مما يؤكد اهتماماً واضحاً بالسهم في الجلسة الأخيرة.`,
+        });
+      } else if (vr >= 1.1) {
+        score += 15;
+        points.push({
+          title: 'السيولة والفوليوم',
+          tone: 'slate',
+          text: `حجم التداول عند ${safeNum(vr)}x من المتوسط، وهو نشاط جيد نسبياً ويدعم استقرار الحركة.`,
+        });
+      } else {
+        score += 5;
+        points.push({
+          title: 'السيولة والفوليوم',
+          tone: 'slate',
+          text: `حجم التداول أقل من المعتاد (${safeNum(vr)}x من المتوسط)، أي حركة قوية ستحتاج تأكيداً بسيولة أعلى.`,
+        });
+      }
+
+      // حركة السعر اليومية
+      if (chg > 1) {
+        score += 25;
+        points.push({
+          title: 'زخم الجلسة',
+          tone: 'emerald',
+          text: `إغلاق إيجابي قوي (+${safeNum(chg)}%) يعكس تفوق المشتري في آخر جلسة.`,
+        });
+      } else if (chg >= 0) {
+        score += 15;
+        points.push({
+          title: 'زخم الجلسة',
+          tone: 'slate',
+          text: `إغلاق متماسك (+${safeNum(chg)}%) بدون ضغط بيعي واضح.`,
+        });
+      } else if (rsi < 35) {
+        score += 10;
+        points.push({
+          title: 'زخم الجلسة',
+          tone: 'sky',
+          text: `تراجع يومي (${safeNum(chg)}%) لكن مع قرب المؤشر من التشبع البيعي، ما يجعله تحت المراقبة للارتداد.`,
+        });
+      } else {
+        points.push({
+          title: 'زخم الجلسة',
+          tone: 'rose',
+          text: `ضغط بيعي في آخر جلسة (${safeNum(chg)}%)؛ يُراقب ثبات السهم في الجلسة القادمة.`,
+        });
+      }
+
+      score = Math.max(0, Math.min(100, Math.round(score)));
+      let verdict = 'حذر / ضعيف';
+      let color = 'rose';
+      let summary = '';
+
+      if (score >= 75) {
+        verdict = 'مرجح للصعود بقوة';
+        color = 'emerald';
+        summary = `السهم يجمع إشارات فنية قوية (${score}/100) مع دعم من الاتجاه أو السيولة. راقب استمرار الثبات أعلى ${safeNum(sma20)} ج.م.`;
+      } else if (score >= 55) {
+        verdict = 'إشارة إيجابية';
+        color = 'sky';
+        summary = `السهم يُظهر ميلاً إيجابياً (${score}/100). تأكيد الصعود يكون بثبات الإغلاق أعلى متوسط 20 يوم مع فوليوم فوق المتوسط.`;
+      } else if (score >= 35) {
+        verdict = 'محايد / مراقبة';
+        color = 'amber';
+        summary = `الصورة الفنية متباينة (${score}/100). الأفضل مراقبة تحسن الفوليوم أو اختراق ${safeNum(sma20)} ج.م قبل أي قرار.`;
+      } else {
+        verdict = 'حذر / ضعيف حالياً';
+        color = 'rose';
+        summary = `المؤشرات تميل للضعف حالياً (${score}/100). انتظر إشارة استقرار أو عودة السهم أعلى ${safeNum(sma20)} ج.م.`;
+      }
+
+      return { score, verdict, color, points, summary, smaDiffPct, aboveSma };
+    }
+
+    function hasNum(v) {
+      return v !== null && v !== undefined && Number.isFinite(Number(v));
+    }
+
+    function calcLevels(s) {
+      const close = Number(s.close) || 0;
+      const sma20 = hasNum(s.sma20) ? Number(s.sma20) : 0;
+      const sma50 = hasNum(s.sma50) ? Number(s.sma50) : 0;
+      const sma100 = hasNum(s.sma100) ? Number(s.sma100) : 0;
+      const rsi = Number(s.rsi14) || 50;
+
+      if (close <= 0) {
+        return { valid: false };
+      }
+
+      let entryLow, entryHigh, entryNote;
+      if (sma20 > 0 && close > sma20) {
+        if (rsi > 70) {
+          entryLow = sma20;
+          entryHigh = Math.min(close * 0.99, sma20 * 1.025);
+          if (entryHigh < entryLow) entryHigh = entryLow * 1.015;
+          entryNote = 'السهم في تشبع شرائي — يُفضّل انتظار تهدئة قرب SMA20.';
+        } else {
+          entryLow = Math.max(sma20 * 0.995, close * 0.975);
+          entryHigh = close * 1.005;
+          entryNote = 'فوق متوسط 20 يوم — دخول تدريجي قرب السعر الحالي أو دعم SMA20.';
+        }
+      } else if (sma20 > 0 && close <= sma20) {
+        if (rsi < 35) {
+          entryLow = close * 0.98;
+          entryHigh = close * 1.005;
+          entryNote = 'منطقة تشبع بيعي — راقب تأكيد ارتداد بشمعة وسيولة قبل الدخول.';
+        } else {
+          entryLow = sma20 * 1.002;
+          entryHigh = sma20 * 1.02;
+          entryNote = 'تحت متوسط 20 يوم — الدخول الآمن بعد اختراق والثبات أعلى SMA20.';
+        }
+      } else {
+        entryLow = close * 0.985;
+        entryHigh = close * 1.005;
+        entryNote = 'مستويات محسوبة كنسبة استرشادية من آخر إغلاق.';
+      }
+
+      const entryMid = (entryLow + entryHigh) / 2;
+
+      // Stop loss: nearest valid support below entryLow (clamped 3%..7% below entryMid)
+      let slCandidate = entryLow * 0.955;
+      const supports = [sma20, sma50, sma100].filter((v) => v > 0 && v < entryLow * 0.985 && v >= entryMid * 0.93);
+      if (supports.length > 0) {
+        slCandidate = Math.max(...supports) * 0.99;
+      }
+      const maxSl = entryMid * 0.97;
+      const minSl = entryMid * 0.93;
+      const stopLoss = Math.min(maxSl, Math.max(minSl, slCandidate));
+
+      const risk = Math.max(entryMid * 0.025, entryMid - stopLoss);
+      const target1 = entryMid + risk * 1.5;
+      const target2 = entryMid + risk * 2.5;
+
+      const riskPct = ((stopLoss - entryMid) / entryMid) * 100;
+      const tp1Pct = ((target1 - entryMid) / entryMid) * 100;
+      const tp2Pct = ((target2 - entryMid) / entryMid) * 100;
+
+      return {
+        valid: true,
+        entryLow,
+        entryHigh,
+        entryMid,
+        entryNote,
+        stopLoss,
+        target1,
+        target2,
+        riskPct,
+        tp1Pct,
+        tp2Pct,
+        rr1: 1.5,
+        rr2: 2.5,
+      };
+    }
+
+    function isNearFib618(s) {
+      const f = s && s.fib;
+      const close = Number(s && s.close) || 0;
+      if (!f || !hasNum(f.r618) || close <= 0) return false;
+      const target = Number(f.r618);
+      return Math.abs(close - target) / target <= 0.03;
+    }
+
+    function renderFibHtml(s) {
+      const f = s && s.fib;
+      const close = Number(s && s.close) || 0;
+      if (!f || !hasNum(f.high) || !hasNum(f.low) || Number(f.high) <= Number(f.low)) {
+        return `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="text-xs font-extrabold text-amber-300">📐 تصحيح فيبوناتشي (3 أشهر)</div>
+          </div>
+          <p class="text-[11px] text-slate-400">غير متاح بعد — حدّث ملف <code class="text-emerald-400">fetch_egx.py</code> على GitHub وشغّل التحديث مرة واحدة لتظهر مستويات فيبوناتشي الحقيقية لكل سهم.</p>
+        `;
+      }
+      const rows = [
+        { key: '0%', label: 'القمة (0%)', val: Number(f.high), accent: 'slate' },
+        { key: '23.6%', label: '23.6%', val: Number(f.r236), accent: 'slate' },
+        { key: '38.2%', label: '38.2%', val: Number(f.r382), accent: 'sky' },
+        { key: '50%', label: '50%', val: Number(f.r500), accent: 'sky' },
+        { key: '61.8%', label: '61.8% (الذهبية)', val: Number(f.r618), accent: 'amber' },
+        { key: '78.6%', label: '78.6%', val: Number(f.r786), accent: 'rose' },
+        { key: '100%', label: 'القاع (100%)', val: Number(f.low), accent: 'slate' },
+      ];
+      let nearestIdx = 0;
+      let minDist = Infinity;
+      rows.forEach((r, i) => {
+        const d = Math.abs(close - r.val);
+        if (d < minDist) { minDist = d; nearestIdx = i; }
+      });
+
+      const pctPos = Math.max(0, Math.min(100, ((Number(f.high) - close) / (Number(f.high) - Number(f.low))) * 100));
+
+      return `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="text-xs font-extrabold text-amber-300">📐 تصحيح فيبوناتشي (قمة/قاع 3 أشهر)</div>
+          <span class="rounded-md bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] font-bold text-slate-300" dir="ltr">تصحيح ${safeNum(pctPos, 1)}%</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-center">
+          ${rows.map((r, i) => {
+            const isNear = i === nearestIdx;
+            const cls = isNear
+              ? 'border-amber-500/70 bg-amber-950/40 text-amber-200 ring-1 ring-amber-500/30'
+              : r.key === '61.8%'
+              ? 'border-amber-800/50 bg-amber-950/20 text-amber-300'
+              : 'border-slate-800 bg-slate-900/70 text-slate-200';
+            return `<div class="rounded-xl border py-1.5 px-2 ${cls}">
+              <div class="text-[9px] ${isNear ? 'text-amber-300 font-bold' : 'text-slate-400'}">${r.label}${isNear ? ' · الأقرب' : ''}</div>
+              <div class="text-xs font-extrabold mt-0.5" dir="ltr">${safeNum(r.val)}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function levelsStripHtml(s) {
+      const lv = calcLevels(s);
+      if (!lv.valid) return '';
+      return `
+        <div class="grid grid-cols-3 gap-1.5 mt-2.5 text-center">
+          <div class="rounded-lg bg-sky-950/35 border border-sky-800/40 py-1.5 px-1">
+            <div class="text-[9px] text-sky-300 font-semibold">دخول</div>
+            <div class="text-[11px] font-extrabold text-white mt-0.5" dir="ltr">${safeNum(lv.entryMid)}</div>
+          </div>
+          <div class="rounded-lg bg-emerald-950/35 border border-emerald-800/40 py-1.5 px-1">
+            <div class="text-[9px] text-emerald-300 font-semibold">خروج (هدف)</div>
+            <div class="text-[11px] font-extrabold text-emerald-300 mt-0.5" dir="ltr">${safeNum(lv.target1)}</div>
+          </div>
+          <div class="rounded-lg bg-rose-950/35 border border-rose-800/40 py-1.5 px-1">
+            <div class="text-[9px] text-rose-300 font-semibold">وقف خسارة</div>
+            <div class="text-[11px] font-extrabold text-rose-300 mt-0.5" dir="ltr">${safeNum(lv.stopLoss)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function analyzeSpeculation(s) {
+      const close = Number(s.close) || 0;
+      const sma20 = Number(s.sma20) || 0;
+      const rsi = Number(s.rsi14) || 50;
+      const vr = Number(s.vol_ratio) || 0;
+      const chg = Number(s.change_pct) || 0;
+      const tags = [];
+      let score = 0;
+
+      if (vr >= 2.0) { score += 35; tags.push('سيولة قوية جداً'); }
+      else if (vr >= 1.5) { score += 28; tags.push('فوليوم عالي'); }
+      else if (vr >= 1.2) { score += 18; tags.push('سيولة نشطة'); }
+      else { score += 5; }
+
+      if (chg >= 2) { score += 30; tags.push('زخم صاعد'); }
+      else if (chg > 0) { score += 20; }
+      else if (chg >= -1) { score += 10; }
+
+      if (rsi < 35) { score += 20; tags.push('ارتداد محتمل'); }
+      else if (rsi >= 45 && rsi <= 68) { score += 16; }
+      else if (rsi >= 35 && rsi < 45) { score += 12; }
+      else if (rsi > 75) { tags.push('حذر تشبع'); }
+
+      if (sma20 > 0 && close > sma20) { score += 15; tags.push('فوق SMA20'); }
+
+      score = Math.max(0, Math.min(100, Math.round(score)));
+      let verdict = 'ضعيف للمضاربة', color = 'rose';
+      if (score >= 75) { verdict = 'مضاربة نشطة بقوة'; color = 'emerald'; }
+      else if (score >= 55) { verdict = 'مناسب للمضاربة'; color = 'amber'; }
+      else if (score >= 40) { verdict = 'مراقبة سريعة'; color = 'sky'; }
+      return { score, verdict, color, tags };
+    }
+
+    function analyzeMediumTerm(s) {
+      const close = Number(s.close) || 0;
+      const rsi = Number(s.rsi14) || 50;
+      const vr = Number(s.vol_ratio) || 0;
+      const tags = [];
+      let score = 0;
+      let maxPts = 25; // RSI(15) + Vol(10)
+
+      const maChecks = [
+        { key: 'sma20', label: 'SMA20', pts: 15 },
+        { key: 'sma50', label: 'SMA50', pts: 20 },
+        { key: 'sma100', label: 'SMA100', pts: 20 },
+        { key: 'sma200', label: 'SMA200', pts: 20 },
+      ];
+      let aboveCount = 0;
+      let availCount = 0;
+      for (const m of maChecks) {
+        if (hasNum(s[m.key])) {
+          availCount++;
+          maxPts += m.pts;
+          if (close > Number(s[m.key])) {
+            score += m.pts;
+            aboveCount++;
+          }
+        }
+      }
+      if (availCount === 4 && aboveCount === 4) tags.push('اتجاه صاعد كامل');
+      else if (hasNum(s.sma50) && hasNum(s.sma200) && close > Number(s.sma50) && close > Number(s.sma200)) tags.push('فوق 50 و200');
+      else if (hasNum(s.sma20) && close > Number(s.sma20)) tags.push('فوق SMA20');
+
+      if (rsi >= 40 && rsi <= 65) { score += 15; tags.push('RSI متوازن'); }
+      else if ((rsi >= 30 && rsi < 40) || (rsi > 65 && rsi <= 72)) { score += 8; }
+
+      if (vr >= 1.0) { score += 10; tags.push('سيولة مستقرة'); }
+      else if (vr >= 0.7) { score += 5; }
+
+      const norm = maxPts > 0 ? Math.max(0, Math.min(100, Math.round((score / maxPts) * 100))) : 0;
+      let verdict = 'اتجاه ضعيف حالياً', color = 'rose';
+      if (norm >= 75) { verdict = 'اتجاه صاعد قوي'; color = 'emerald'; }
+      else if (norm >= 55) { verdict = 'إيجابي متوسط المدى'; color = 'sky'; }
+      else if (norm >= 40) { verdict = 'تجميع / محايد'; color = 'amber'; }
+      return { score: norm, verdict, color, tags };
+    }
+
+    function openAiModal(symbol) {
+      const s = state.stocks.find((x) => x.symbol === symbol);
+      if (!s) return;
+      const a = analyzeStock(s);
+      const chg = Number(s.change_pct) || 0;
+      const barColors = {
+        emerald: 'bg-emerald-400',
+        sky: 'bg-sky-400',
+        amber: 'bg-amber-400',
+        rose: 'bg-rose-400',
+      };
+      const textColors = {
+        emerald: 'text-emerald-400',
+        sky: 'text-sky-400',
+        amber: 'text-amber-400',
+        rose: 'text-rose-400',
+      };
+      const pointBorder = {
+        emerald: 'border-emerald-800/60 bg-emerald-950/20',
+        sky: 'border-sky-800/60 bg-sky-950/20',
+        amber: 'border-amber-800/60 bg-amber-950/20',
+        violet: 'border-violet-800/60 bg-violet-950/20',
+        rose: 'border-rose-800/60 bg-rose-950/20',
+        slate: 'border-slate-800 bg-slate-950/40',
+      };
+
+      el.modalTitle.textContent = `${s.symbol} — ${s.name || ''}`;
+      el.modalDate.textContent = s.date ? `بيانات جلسة ${s.date}` : '';
+      el.modalVerdict.textContent = a.verdict;
+      el.modalVerdict.className = `text-xs font-extrabold ${textColors[a.color] || 'text-emerald-400'}`;
+      el.modalScoreBar.style.width = `${a.score}%`;
+      el.modalScoreBar.className = `h-full rounded-full transition-all ${barColors[a.color] || 'bg-emerald-400'}`;
+      el.modalScore.textContent = `${a.score}/100`;
+      const sp = analyzeSpeculation(s);
+      const md = analyzeMediumTerm(s);
+      el.modalSpecScore.textContent = `${sp.score}/100`;
+      el.modalMedScore.textContent = `${md.score}/100`;
+      el.modalPrice.textContent = `${safeNum(s.close)} ج.م`;
+      el.modalChg.textContent = `${chg > 0 ? '+' : ''}${safeNum(chg)}%`;
+      el.modalChg.className = `text-sm font-extrabold mt-0.5 ${chg > 0 ? 'text-emerald-400' : chg < 0 ? 'text-rose-400' : 'text-slate-300'}`;
+      el.modalRsi.textContent = safeNum(s.rsi14, 1);
+      el.modalSummary.textContent = a.summary;
+      el.modalTvLink.href = `https://www.tradingview.com/symbols/EGX-${encodeURIComponent(s.symbol || '')}/`;
+
+      const cPrice = Number(s.close) || 0;
+      const maDefs = [
+        { label: 'SMA 20', val: s.sma20 },
+        { label: 'SMA 50', val: s.sma50 },
+        { label: 'SMA 100', val: s.sma100 },
+        { label: 'SMA 200', val: s.sma200 },
+      ];
+      el.modalMAs.innerHTML = maDefs.map((m) => {
+        const hasVal = m.val !== null && m.val !== undefined && Number.isFinite(Number(m.val));
+        const mv = hasVal ? Number(m.val) : 0;
+        const above = hasVal && cPrice > mv;
+        const cls = !hasVal
+          ? 'border-slate-800 bg-slate-950/40 text-slate-500'
+          : above
+          ? 'border-emerald-800/60 bg-emerald-950/25 text-emerald-300'
+          : 'border-rose-800/60 bg-rose-950/25 text-rose-300';
+        return `<div class="rounded-xl border p-2 ${cls}">
+          <div class="text-[10px] text-slate-400">${m.label}</div>
+          <div class="text-xs font-extrabold mt-0.5" dir="ltr">${hasVal ? safeNum(mv) : '--'}</div>
+          <div class="text-[9px] mt-0.5">${!hasVal ? 'غير متاح' : above ? 'فوق ▲' : 'تحت ▼'}</div>
+        </div>`;
+      }).join('');
+
+      const lv = calcLevels(s);
+      el.modalLevels.innerHTML = lv.valid ? `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="text-xs font-extrabold text-white">🎯 مناطق الدخول والخروج ووقف الخسارة</div>
+          <span class="rounded-md bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] font-bold text-slate-300" dir="ltr">R:R 1:${lv.rr1}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-center mb-2">
+          <div class="rounded-xl bg-sky-950/30 border border-sky-800/40 p-2">
+            <div class="text-[10px] text-sky-300 font-semibold">منطقة الدخول</div>
+            <div class="text-xs font-extrabold text-white mt-0.5" dir="ltr">${safeNum(lv.entryLow)} - ${safeNum(lv.entryHigh)}</div>
+            <div class="text-[9px] text-slate-400 mt-0.5">ج.م</div>
+          </div>
+          <div class="rounded-xl bg-rose-950/30 border border-rose-800/40 p-2">
+            <div class="text-[10px] text-rose-300 font-semibold">وقف الخسارة</div>
+            <div class="text-xs font-extrabold text-rose-300 mt-0.5" dir="ltr">${safeNum(lv.stopLoss)}</div>
+            <div class="text-[9px] text-rose-400 mt-0.5" dir="ltr">${safeNum(lv.riskPct, 1)}%</div>
+          </div>
+          <div class="rounded-xl bg-emerald-950/30 border border-emerald-800/40 p-2">
+            <div class="text-[10px] text-emerald-300 font-semibold">الهدف الأول (خروج)</div>
+            <div class="text-xs font-extrabold text-emerald-300 mt-0.5" dir="ltr">${safeNum(lv.target1)}</div>
+            <div class="text-[9px] text-emerald-400 mt-0.5" dir="ltr">+${safeNum(lv.tp1Pct, 1)}%</div>
+          </div>
+          <div class="rounded-xl bg-emerald-950/20 border border-emerald-800/30 p-2">
+            <div class="text-[10px] text-emerald-200 font-semibold">الهدف الثاني</div>
+            <div class="text-xs font-extrabold text-emerald-200 mt-0.5" dir="ltr">${safeNum(lv.target2)}</div>
+            <div class="text-[9px] text-emerald-400 mt-0.5" dir="ltr">+${safeNum(lv.tp2Pct, 1)}%</div>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(lv.entryNote)}</p>
+      ` : '';
+
+      el.modalFib.innerHTML = renderFibHtml(s);
+
+      el.modalPoints.innerHTML = a.points.map((p) => `
+        <div class="rounded-xl border p-2.5 ${pointBorder[p.tone] || pointBorder.slate}">
+          <div class="text-[11px] font-extrabold text-white mb-0.5">${escapeHtml(p.title)}</div>
+          <div class="text-xs text-slate-300 leading-relaxed">${escapeHtml(p.text)}</div>
+        </div>
+      `).join('');
+
+      el.aiModal.classList.remove('hidden');
+    }
+
+    function closeAiModal() {
+      el.aiModal.classList.add('hidden');
+    }
+
+    function renderRadar() {
+      const isSpec = state.radarMode === 'speculation';
+      el.radarModeTabs.querySelectorAll('.radar-mode-btn').forEach((btn) => {
+        const active = btn.dataset.radarMode === state.radarMode;
+        if (active) {
+          btn.className = isSpec
+            ? 'radar-mode-btn rounded-xl py-2 text-xs sm:text-sm font-bold transition bg-amber-600 text-white'
+            : 'radar-mode-btn rounded-xl py-2 text-xs sm:text-sm font-bold transition bg-emerald-600 text-white';
+        } else {
+          btn.className = 'radar-mode-btn rounded-xl py-2 text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white';
+        }
+      });
+
+      if (isSpec) {
+        el.radarBanner.className = 'rounded-2xl bg-gradient-to-l from-amber-950/60 to-slate-900 border border-amber-800/40 p-3.5 mb-3';
+        el.radarTitle.className = 'text-sm sm:text-base font-extrabold text-amber-300';
+        el.radarTitle.textContent = 'رادار المضاربة السريعة (قصير المدى)';
+        el.radarDesc.textContent = 'يركّز على السيولة العالية، زخم الجلسة، وارتداد RSI أو اختراق SMA20. اضغط ✨ لكل سهم للتفاصيل.';
+        el.radarBadge.className = 'shrink-0 rounded-xl bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-xs font-extrabold text-amber-300';
+      } else {
+        el.radarBanner.className = 'rounded-2xl bg-gradient-to-l from-emerald-950/60 to-slate-900 border border-emerald-800/40 p-3.5 mb-3';
+        el.radarTitle.className = 'text-sm sm:text-base font-extrabold text-emerald-300';
+        el.radarTitle.textContent = 'رادار متوسط المدى (اتجاه وتمركز)';
+        el.radarDesc.textContent = 'يركّز على ترتيب السعر فوق المتوسطات المتحركة 20 و50 و100 و200 مع RSI متوازن وسيولة مستقرة.';
+        el.radarBadge.className = 'shrink-0 rounded-xl bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 text-xs font-extrabold text-emerald-300';
+      }
+
+      const q = state.search.trim().toLowerCase();
+      const filteredStocks = q
+        ? state.stocks.filter((s) => {
+            const sym = String(s.symbol || '').toLowerCase();
+            const name = String(s.name || '').toLowerCase();
+            return sym.includes(q) || name.includes(q);
+          })
+        : state.stocks;
+
+      if (filteredStocks.length === 0) {
+        el.radarList.innerHTML = '';
+        el.radarBadge.textContent = '0';
+        el.radarEmpty.textContent = state.stocks.length === 0
+          ? 'لا توجد بيانات أسهم محمّلة حالياً لعرض الرادار.'
+          : 'لا توجد أسهم مطابقة لبحثك في الرادار. جرّب كوداً أو اسماً آخر.';
+        el.radarEmpty.classList.remove('hidden');
+        return;
+      }
+      el.radarEmpty.classList.add('hidden');
+
+      const ranked = filteredStocks
+        .map((s) => ({ stock: s, analysis: isSpec ? analyzeSpeculation(s) : analyzeMediumTerm(s) }))
+        .sort((a, b) => b.analysis.score - a.analysis.score || (Number(b.stock.change_pct) || 0) - (Number(a.stock.change_pct) || 0));
+
+      const strongCount = ranked.filter((x) => x.analysis.score >= 55).length;
+      el.radarBadge.textContent = isSpec ? `${strongCount} نشط` : `${strongCount} إيجابي`;
+
+      el.radarList.innerHTML = ranked.map(({ stock: s, analysis: a }, idx) => {
+        const chg = Number(s.change_pct) || 0;
+        const badgeStyle = a.color === 'emerald'
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+          : a.color === 'sky'
+          ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+          : a.color === 'amber'
+          ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+          : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+        const barColor = a.color === 'emerald' ? 'bg-emerald-400' : a.color === 'sky' ? 'bg-sky-400' : a.color === 'amber' ? 'bg-amber-400' : 'bg-rose-400';
+        const tagHtml = (a.tags || []).slice(0, 3).map((t) => `<span class="rounded-md bg-slate-800/90 text-slate-300 border border-slate-700 px-1.5 py-0.5 text-[10px]">${escapeHtml(t)}</span>`).join('');
+
+        return `
+          <article class="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition p-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-slate-800 text-[11px] font-extrabold text-slate-300 flex items-center justify-center shrink-0">${idx + 1}</span>
+                  <span class="text-base font-extrabold text-white">${escapeHtml(s.symbol)}</span>
+                  <span class="text-xs text-slate-400 truncate">${escapeHtml(s.name)}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                  <span class="rounded-md border px-2 py-0.5 text-[10px] font-bold ${badgeStyle}">${escapeHtml(a.verdict)}</span>
+                  <span class="text-[11px] text-slate-400" dir="ltr">${a.score}/100</span>
+                  ${tagHtml}
+                </div>
+              </div>
+              <div class="text-left shrink-0">
+                <div class="text-base font-extrabold text-white">${safeNum(s.close)} <span class="text-[11px] font-normal text-slate-400">ج.م</span></div>
+                <span class="inline-block mt-1 rounded-lg border px-2 py-0.5 text-xs font-bold ${chgBadgeClass(chg)}" dir="ltr">${chg > 0 ? '+' : ''}${safeNum(chg)}%</span>
+              </div>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 mt-3 overflow-hidden">
+              <div class="h-full rounded-full ${barColor}" style="width:${a.score}%"></div>
+            </div>
+            ${levelsStripHtml(s)}
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400" dir="ltr">RSI ${safeNum(s.rsi14, 1)} · Vol ${safeNum(s.vol_ratio)}x · SMA20 ${safeNum(s.sma20)}</span>
+              <button type="button" data-ai-symbol="${escapeHtml(s.symbol)}" class="ai-btn shrink-0 inline-flex items-center gap-1 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 px-3 py-1.5 text-[11px] font-bold text-indigo-300 transition">
+                ✨ التحليل الفني
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderIndices() {
+      if (!state.indices || state.indices.length === 0) {
+        el.indicesStrip.classList.add('hidden');
+        el.indicesStrip.innerHTML = '';
+        return;
+      }
+      const order = { EGX30: 1, EGX70EWI: 2, EGX100EWI: 3 };
+      const sorted = [...state.indices].sort((a, b) => (order[a.symbol] || 9) - (order[b.symbol] || 9));
+      el.indicesStrip.classList.remove('hidden');
+      el.indicesStrip.innerHTML = sorted.map((idx) => {
+        const chg = Number(idx.change_pct) || 0;
+        const cCls = chg > 0 ? 'text-emerald-400' : chg < 0 ? 'text-rose-400' : 'text-slate-300';
+        const val = Number(idx.value) || 0;
+        const tvSym = encodeURIComponent(idx.symbol || '');
+        return `
+          <a href="https://www.tradingview.com/symbols/EGX-${tvSym}/" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 p-2.5 text-center transition">
+            <div class="text-[11px] font-extrabold text-slate-300">${escapeHtml(idx.label || idx.symbol)}</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5" dir="ltr">${val.toLocaleString('en-US', { maximumFractionDigits: 1 })}</div>
+            <div class="text-[10px] font-bold mt-0.5 ${cCls}" dir="ltr">${chg > 0 ? '+' : ''}${safeNum(chg)}%</div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderTabs() {
+      el.mainTabs.querySelectorAll('.main-tab').forEach((btn) => {
+        const active = btn.dataset.tab === state.tab;
+        btn.className = active
+          ? 'main-tab rounded-xl py-2 text-xs sm:text-sm font-bold transition bg-emerald-600 text-white'
+          : 'main-tab rounded-xl py-2 text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white';
+      });
+      el.panelRadar.classList.toggle('hidden', state.tab !== 'radar');
+      el.panelStocks.classList.toggle('hidden', state.tab !== 'stocks');
+      el.panelCurrencies.classList.toggle('hidden', state.tab !== 'currencies');
+      el.panelMetals.classList.toggle('hidden', state.tab !== 'metals');
+    }
+
+    function renderStocks() {
+      el.filterChips.querySelectorAll('.chip').forEach((btn) => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = active
+          ? 'chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition bg-emerald-600 text-white'
+          : 'chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600';
+      });
+
+      const q = state.search.trim().toLowerCase();
+      const items = state.stocks.filter((s) => {
+        const sig = s.signals || {};
+        if (state.filter === 'above_sma20' && !sig.above_sma20) return false;
+        if (state.filter === 'above_sma50' && !sig.above_sma50) return false;
+        if (state.filter === 'above_sma100' && !sig.above_sma100) return false;
+        if (state.filter === 'above_sma200' && !sig.above_sma200) return false;
+        if (state.filter === 'fib_618' && !isNearFib618(s)) return false;
+        if (state.filter === 'below_sma20' && sig.above_sma20) return false;
+        if (state.filter === 'rsi_oversold' && !sig.rsi_oversold) return false;
+        if (state.filter === 'rsi_overbought' && !sig.rsi_overbought) return false;
+        if (state.filter === 'high_volume' && !sig.high_volume) return false;
+        if (state.filter === 'gainers' && Number(s.change_pct) <= 0) return false;
+        if (q) {
+          const sym = String(s.symbol || '').toLowerCase();
+          const name = String(s.name || '').toLowerCase();
+          if (!sym.includes(q) && !name.includes(q)) return false;
+        }
+        return true;
+      });
+
+      items.sort((a, b) => {
+        switch (state.sort) {
+          case 'change_asc': return (Number(a.change_pct) || 0) - (Number(b.change_pct) || 0);
+          case 'vol_desc': return (Number(b.vol_ratio) || 0) - (Number(a.vol_ratio) || 0);
+          case 'rsi_asc': return (Number(a.rsi14) || 50) - (Number(b.rsi14) || 50);
+          case 'rsi_desc': return (Number(b.rsi14) || 50) - (Number(a.rsi14) || 50);
+          case 'close_desc': return (Number(b.close) || 0) - (Number(a.close) || 0);
+          default: return (Number(b.change_pct) || 0) - (Number(a.change_pct) || 0);
+        }
+      });
+
+      el.kpiCount.textContent = items.length;
+      el.kpiUp.textContent = items.filter((s) => Number(s.change_pct) > 0).length;
+      el.kpiDown.textContent = items.filter((s) => Number(s.change_pct) < 0).length;
+
+      if (items.length === 0) {
+        el.stocksList.innerHTML = '';
+        el.emptyBox.classList.toggle('hidden', state.stocks.length === 0);
+        return;
+      }
+
+      el.emptyBox.classList.add('hidden');
+      el.stocksList.innerHTML = items.map((s) => {
+        const chg = Number(s.change_pct) || 0;
+        const sig = s.signals || {};
+        const badges = [];
+        badges.push(sig.above_sma20
+          ? '<span class="rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-bold">فوق SMA20</span>'
+          : '<span class="rounded-md bg-slate-800 text-slate-400 border border-slate-700 px-2 py-0.5 text-[10px] font-semibold">تحت SMA20</span>');
+        if (sig.rsi_oversold) badges.push('<span class="rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30 px-2 py-0.5 text-[10px] font-bold">تشرّب بيعي</span>');
+        if (sig.rsi_overbought) badges.push('<span class="rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2 py-0.5 text-[10px] font-bold">تشرّب شرائي</span>');
+        if (sig.high_volume) badges.push('<span class="rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/30 px-2 py-0.5 text-[10px] font-bold">فوليوم عالي</span>');
+        const rsi = Math.max(0, Math.min(100, Number(s.rsi14) || 50));
+        const rsiBarColor = rsi < 30 ? 'bg-sky-400' : rsi > 70 ? 'bg-amber-400' : 'bg-emerald-400';
+        const tvUrl = `https://www.tradingview.com/symbols/EGX-${encodeURIComponent(s.symbol || '')}/`;
+
+        return `
+          <article class="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition p-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-base font-extrabold text-white">${escapeHtml(s.symbol)}</span>
+                  <span class="text-xs text-slate-400 truncate">${escapeHtml(s.name)}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-2">${badges.join('')}</div>
+              </div>
+              <div class="text-left shrink-0">
+                <div class="text-base font-extrabold text-white">${safeNum(s.close)} <span class="text-[11px] font-normal text-slate-400">ج.م</span></div>
+                <span class="inline-block mt-1 rounded-lg border px-2 py-0.5 text-xs font-bold ${chgBadgeClass(chg)}" dir="ltr">${chg > 0 ? '+' : ''}${safeNum(chg)}%</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-800/80 text-xs">
+              <div>
+                <div class="text-[10px] text-slate-500">RSI (14)</div>
+                <div class="font-bold text-slate-200" dir="ltr">${safeNum(rsi, 1)}</div>
+                <div class="w-full h-1.5 rounded-full bg-slate-800 mt-1 overflow-hidden">
+                  <div class="h-full ${rsiBarColor} rounded-full" style="width:${rsi}%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500">SMA (20)</div>
+                <div class="font-bold text-slate-200" dir="ltr">${safeNum(s.sma20)}</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500">الفوليوم (${safeNum(s.vol_ratio)}x)</div>
+                <div class="font-bold text-slate-200" dir="ltr">${formatVolume(s.volume)}</div>
+              </div>
+            </div>
+            ${levelsStripHtml(s)}
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <button type="button" data-ai-symbol="${escapeHtml(s.symbol)}" class="ai-btn inline-flex items-center gap-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 px-3 py-1.5 text-[11px] font-bold text-indigo-300 transition">
+                ✨ التحليل الفني
+              </button>
+              <a href="${tvUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-[11px] font-bold text-emerald-400 transition">
+                الشارت ↗
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCurrencies() {
+      if (state.currencies.length === 0) {
+        el.currenciesList.innerHTML = '';
+        el.currenciesEmpty.classList.remove('hidden');
+        return;
+      }
+      el.currenciesEmpty.classList.add('hidden');
+      el.currenciesList.innerHTML = state.currencies.map((c) => {
+        const chg = Number(c.change_pct) || 0;
+        return `
+          <article class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-base font-extrabold text-white">${escapeHtml(c.code)} / EGP</div>
+              <div class="text-xs text-slate-400 mt-0.5">${escapeHtml(c.name)}</div>
+            </div>
+            <div class="text-left">
+              <div class="text-lg font-extrabold text-white">${safeNum(c.rate)} <span class="text-[11px] font-normal text-slate-400">ج.م</span></div>
+              <span class="inline-block mt-1 rounded-lg border px-2 py-0.5 text-xs font-bold ${chgBadgeClass(chg)}" dir="ltr">${chg > 0 ? '+' : ''}${safeNum(chg)}%</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderMetals() {
+      if (state.metals.length === 0) {
+        el.metalsList.innerHTML = '';
+        el.metalsEmpty.classList.remove('hidden');
+        return;
+      }
+      el.metalsEmpty.classList.add('hidden');
+      el.metalsList.innerHTML = state.metals.map((m) => {
+        const chg = Number(m.change_pct) || 0;
+        const isGold = m.code === 'GOLD';
+        const accent = isGold ? 'border-amber-700/60 bg-amber-950/20' : 'border-slate-700 bg-slate-900/90';
+        const titleColor = isGold ? 'text-amber-300' : 'text-slate-200';
+        const karats = isGold && m.karat_24_egp ? `
+          <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-800/80 text-center">
+            <div class="rounded-xl bg-slate-950/60 p-2">
+              <div class="text-[10px] text-slate-400">عيار 24</div>
+              <div class="text-sm font-extrabold text-amber-300 mt-0.5">${safeNum(m.karat_24_egp)} ج</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/60 p-2">
+              <div class="text-[10px] text-slate-400">عيار 21</div>
+              <div class="text-sm font-extrabold text-amber-200 mt-0.5">${safeNum(m.karat_21_egp)} ج</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/60 p-2">
+              <div class="text-[10px] text-slate-400">عيار 18</div>
+              <div class="text-sm font-extrabold text-slate-200 mt-0.5">${safeNum(m.karat_18_egp)} ج</div>
+            </div>
+          </div>
+        ` : m.gram_egp ? `
+          <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between text-sm">
+            <span class="text-slate-400 text-xs">سعر الجرام المرجعي بالجنيه</span>
+            <span class="font-extrabold text-white">${safeNum(m.gram_egp)} ج.م</span>
+          </div>
+        ` : '';
+
+        return `
+          <article class="rounded-2xl border p-4 ${accent}">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-base font-extrabold ${titleColor}">${escapeHtml(m.name)}</div>
+                <div class="text-xs text-slate-400 mt-0.5">${escapeHtml(m.date || '')}</div>
+              </div>
+              <div class="text-left">
+                <div class="text-lg font-extrabold text-white" dir="ltr">$${safeNum(m.ounce_usd)}</div>
+                <span class="inline-block mt-1 rounded-lg border px-2 py-0.5 text-xs font-bold ${chgBadgeClass(chg)}" dir="ltr">${chg > 0 ? '+' : ''}${safeNum(chg)}%</span>
+              </div>
+            </div>
+            ${karats}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function render() {
+      renderIndices();
+      renderTabs();
+      renderRadar();
+      renderStocks();
+      renderCurrencies();
+      renderMetals();
+    }
+
+    el.radarModeTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.radar-mode-btn');
+      if (!btn) return;
+      state.radarMode = btn.dataset.radarMode || 'speculation';
+      renderRadar();
+    });
+
+    el.mainTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.main-tab');
+      if (!btn) return;
+      state.tab = btn.dataset.tab || 'stocks';
+      renderTabs();
+    });
+
+    el.filterChips.addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      state.filter = btn.dataset.filter || 'all';
+      renderStocks();
+    });
+
+    function syncSearchUI() {
+      el.clearSearchBtn.classList.toggle('hidden', !state.search.trim());
+    }
+
+    el.searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      syncSearchUI();
+      if (state.search.trim() && (state.tab === 'currencies' || state.tab === 'metals')) {
+        state.tab = 'stocks';
+        renderTabs();
+      }
+      renderRadar();
+      renderStocks();
+    });
+
+    el.clearSearchBtn.addEventListener('click', () => {
+      state.search = '';
+      el.searchInput.value = '';
+      syncSearchUI();
+      renderRadar();
+      renderStocks();
+      el.searchInput.focus();
+    });
+
+    el.sortSelect.addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderStocks();
+    });
+
+    el.refreshBtn.addEventListener('click', loadFromGitHub);
+    el.retryBtn.addEventListener('click', loadFromGitHub);
+
+    el.resetBtn.addEventListener('click', () => {
+      state.filter = 'all';
+      state.search = '';
+      el.searchInput.value = '';
+      syncSearchUI();
+      renderRadar();
+      renderStocks();
+    });
+
+    el.fileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyData(JSON.parse(String(reader.result)));
+        } catch (_) {
+          el.statusBox.classList.remove('hidden');
+          el.statusMessage.textContent = 'الملف المختار غير صالح. تأكد إنه egx_prices.json.';
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ai-btn');
+      if (btn && btn.dataset.aiSymbol) {
+        openAiModal(btn.dataset.aiSymbol);
+      }
+    });
+
+    el.closeModalBtn.addEventListener('click', closeAiModal);
+    el.closeModalBtn2.addEventListener('click', closeAiModal);
+    el.aiModal.addEventListener('click', (e) => {
+      if (e.target === el.aiModal) closeAiModal();
+    });
+
+    loadFromGitHub();
+  </script>
+</body>
+</html>
