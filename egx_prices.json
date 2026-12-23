@@ -1,7 +1,7 @@
 {
   "market": "EGX",
   "source": "TradingView Scanner",
-  "updated_at": "2026-12-23T21:09:11.685203+00:00",
+  "updated_at": "2026-12-23T21:10:26.451559+00:00",
   "count": 299,
   "indices": [
     {
@@ -9624,21 +9624,21 @@
     {
       "code": "GOLD",
       "name": "الذهب العالمي (الأونصة)",
-      "ounce_usd": 3636.6,
-      "change_pct": 0.81,
+      "ounce_usd": 3636.1,
+      "change_pct": 0.8,
       "date": "2026-12-23",
-      "gram_egp": 6296.11,
-      "karat_24_egp": 6296.11,
-      "karat_21_egp": 5509.09,
-      "karat_18_egp": 4722.08
+      "gram_egp": 6295.24,
+      "karat_24_egp": 6295.24,
+      "karat_21_egp": 5508.33,
+      "karat_18_egp": 4721.43
     },
     {
       "code": "SILVER",
       "name": "الفضة العالمية (الأونصة)",
-      "ounce_usd": 42.19,
-      "change_pct": 2.95,
+      "ounce_usd": 42.18,
+      "change_pct": 2.94,
       "date": "2026-12-23",
-      "gram_egp": 73.04
+      "gram_egp": 73.03
     }
   ]
 }
