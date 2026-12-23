@@ -42,15 +42,22 @@
       </button>
     </header>
 
+    <!-- Stale Session Warning Banner -->
+    <div id="staleBanner" class="hidden rounded-xl border border-amber-700/50 bg-amber-950/30 px-3 py-2 mb-3 text-[11px] text-amber-200 flex items-center gap-2">
+      <span>🕒</span>
+      <span id="staleBannerText"></span>
+    </div>
+
     <!-- EGX Indices Strip (30 / 70 / 100) -->
     <section id="indicesStrip" class="hidden grid grid-cols-3 gap-2 mb-3"></section>
 
     <!-- Main Section Tabs -->
-    <nav id="mainTabs" class="grid grid-cols-4 gap-1.5 mb-4 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800">
-      <button type="button" data-tab="radar" class="main-tab rounded-xl py-2 text-[11px] sm:text-sm font-bold transition bg-emerald-600 text-white">الرادار 🎯</button>
-      <button type="button" data-tab="stocks" class="main-tab rounded-xl py-2 text-[11px] sm:text-sm font-bold transition text-slate-300 hover:text-white">الأسهم</button>
-      <button type="button" data-tab="currencies" class="main-tab rounded-xl py-2 text-[11px] sm:text-sm font-bold transition text-slate-300 hover:text-white">العملات</button>
-      <button type="button" data-tab="metals" class="main-tab rounded-xl py-2 text-[11px] sm:text-sm font-bold transition text-slate-300 hover:text-white">الذهب والفضة</button>
+    <nav id="mainTabs" class="grid grid-cols-5 gap-1 mb-4 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800">
+      <button type="button" data-tab="radar" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition bg-emerald-600 text-white">الرادار</button>
+      <button type="button" data-tab="stocks" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">الأسهم</button>
+      <button type="button" data-tab="portfolio" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">محفظتي</button>
+      <button type="button" data-tab="currencies" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">العملات</button>
+      <button type="button" data-tab="metals" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">الذهب</button>
     </nav>
 
     <!-- Global Stock Search (by code or name) -->
@@ -134,6 +141,7 @@
 
       <div id="filterChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
         <button type="button" data-filter="all" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition bg-emerald-600 text-white">الكل</button>
+        <button type="button" data-filter="watchlist" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-amber-300 border border-amber-700/50 hover:border-amber-500">المفضلة ⭐</button>
         <button type="button" data-filter="above_sma20" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">فوق SMA20</button>
         <button type="button" data-filter="above_sma50" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">فوق SMA50</button>
         <button type="button" data-filter="above_sma100" class="chip shrink-0 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">فوق SMA100</button>
@@ -153,6 +161,124 @@
       </div>
 
       <div id="stocksList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- PORTFOLIO & RISK MANAGEMENT PANEL -->
+    <section id="panelPortfolio" class="hidden space-y-3">
+      <!-- Portfolio Summary KPIs -->
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3">
+          <div class="text-[10px] text-slate-400">إجمالي المحفظة</div>
+          <div id="pfTotalValue" class="text-sm sm:text-base font-extrabold text-white mt-0.5" dir="ltr">0</div>
+          <div id="pfStocksSub" class="text-[9px] text-slate-500 mt-0.5" dir="ltr">أسهم + كاش</div>
+        </div>
+        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3">
+          <div class="text-[10px] text-slate-400">إجمالي التكلفة</div>
+          <div id="pfTotalCost" class="text-sm sm:text-base font-extrabold text-slate-200 mt-0.5" dir="ltr">0</div>
+          <div class="text-[9px] text-slate-500 mt-0.5">شامل العمولة</div>
+        </div>
+        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3">
+          <div class="text-[10px] text-slate-400">صافي الربح / الخسارة</div>
+          <div id="pfTotalPnl" class="text-sm sm:text-base font-extrabold text-slate-200 mt-0.5" dir="ltr">0</div>
+        </div>
+      </div>
+
+      <!-- Portfolio Settings: Cash, Commission, Max Stock Weight -->
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-extrabold text-slate-200">⚙️ إعدادات المحفظة والمخاطر</div>
+          <button id="pfCopyBtn" type="button" class="rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-500/40 px-2.5 py-1 text-[10px] font-bold text-indigo-200 transition">📋 نسخ ملخص محفظتي</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="pfCash" class="block text-[9px] text-slate-400 mb-1">الكاش المتاح (ج)</label>
+            <input id="pfCash" type="number" step="any" min="0" value="0" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none px-2 py-1.5 text-xs text-white" dir="ltr" />
+          </div>
+          <div>
+            <label for="pfCommPct" class="block text-[9px] text-slate-400 mb-1">العمولة (%)</label>
+            <input id="pfCommPct" type="number" step="0.05" min="0" max="5" value="0.25" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none px-2 py-1.5 text-xs text-white" dir="ltr" />
+          </div>
+          <div>
+            <label for="pfMaxWeight" class="block text-[9px] text-slate-400 mb-1">أقصى وزن للسهم (%)</label>
+            <input id="pfMaxWeight" type="number" step="1" min="5" max="100" value="20" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none px-2 py-1.5 text-xs text-white" dir="ltr" />
+          </div>
+        </div>
+        <div id="pfCopyToast" class="hidden text-[10px] font-bold text-emerald-400">✅ تم نسخ ملخص محفظتك — تقدر تلصقه في أي مكان.</div>
+      </div>
+
+      <!-- Portfolio Health / Risk Banner -->
+      <div id="pfRiskBanner" class="hidden rounded-2xl border p-3 text-xs leading-relaxed"></div>
+
+      <!-- Add / Update Holding Form -->
+      <form id="pfForm" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-white">💼 إضافة أو تحديث سهم في محفظتك</h2>
+          <span class="text-[10px] text-slate-400">يُحفظ تلقائياً على جهازك</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="pfSymbol" class="block text-[10px] text-slate-400 mb-1">كود السهم</label>
+            <input id="pfSymbol" list="pfSymbolsList" type="text" placeholder="COMI" required class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none px-2.5 py-2 text-xs text-white uppercase" dir="ltr" />
+            <datalist id="pfSymbolsList"></datalist>
+          </div>
+          <div>
+            <label for="pfShares" class="block text-[10px] text-slate-400 mb-1">عدد الأسهم</label>
+            <input id="pfShares" type="number" step="any" min="0.01" placeholder="100" required class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none px-2.5 py-2 text-xs text-white" dir="ltr" />
+          </div>
+          <div>
+            <label for="pfAvgPrice" class="block text-[10px] text-slate-400 mb-1">متوسط الشراء</label>
+            <input id="pfAvgPrice" type="number" step="any" min="0.01" placeholder="120.5" required class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none px-2.5 py-2 text-xs text-white" dir="ltr" />
+          </div>
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2 text-xs sm:text-sm font-bold text-white transition">حفظ في المحفظة</button>
+      </form>
+
+      <!-- Holdings List -->
+      <div id="pfList" class="space-y-2.5"></div>
+      <div id="pfEmpty" class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 text-center text-xs text-slate-400">
+        محفظتك فاضية حالياً — أضف أي سهم اشتريته فوق عشان يتابع معاك الربح/الخسارة الصافي ويطلعلك تنبيهات المخاطر وبدائل أقوى تلقائياً.
+      </div>
+
+      <!-- Position Sizing / Risk Calculator -->
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3.5 space-y-2.5">
+        <h3 class="text-sm font-extrabold text-amber-300">🛡️ حاسبة حجم الصفقة وإدارة المخاطر</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="rcCapital" class="block text-[10px] text-slate-400 mb-1">رأس المال (ج.م)</label>
+            <input id="rcCapital" type="number" step="any" min="1" value="50000" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none px-2.5 py-2 text-xs text-white" dir="ltr" />
+          </div>
+          <div>
+            <label for="rcRiskPct" class="block text-[10px] text-slate-400 mb-1">أقصى مخاطرة (%)</label>
+            <input id="rcRiskPct" type="number" step="0.5" min="0.5" max="10" value="2" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none px-2.5 py-2 text-xs text-white" dir="ltr" />
+          </div>
+          <div>
+            <label for="rcEntry" class="block text-[10px] text-slate-400 mb-1">سعر الدخول</label>
+            <input id="rcEntry" type="number" step="any" min="0.01" placeholder="100" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none px-2.5 py-2 text-xs text-white" dir="ltr" />
+          </div>
+          <div>
+            <label for="rcStop" class="block text-[10px] text-slate-400 mb-1">وقف الخسارة</label>
+            <input id="rcStop" type="number" step="any" min="0.01" placeholder="95" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none px-2.5 py-2 text-xs text-white" dir="ltr" />
+          </div>
+        </div>
+        <div id="rcResult" class="grid grid-cols-3 gap-2 text-center pt-1">
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
+            <div class="text-[9px] text-slate-400">أقصى خسارة</div>
+            <div id="rcMaxLoss" class="text-xs font-extrabold text-rose-300 mt-0.5" dir="ltr">--</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
+            <div class="text-[9px] text-slate-400">كمية آمنة (أسهم)</div>
+            <div id="rcQty" class="text-xs font-extrabold text-emerald-300 mt-0.5" dir="ltr">--</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2">
+            <div class="text-[9px] text-slate-400">تكلفة الصفقة</div>
+            <div id="rcCost" class="text-xs font-extrabold text-white mt-0.5" dir="ltr">--</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-[10px] text-slate-500 text-center leading-relaxed">
+        تنبيهات المحفظة والبدائل المقترحة مبنية على قواعد رقمية وفنية آلية للأغراض المعلوماتية والبحثية فقط، وليست توصية بيع أو شراء أو استشارة مالية مرخصة.
+      </p>
     </section>
 
     <!-- CURRENCIES PANEL -->
@@ -225,6 +351,7 @@
         <div id="modalMAs" class="grid grid-cols-4 gap-1.5 mb-3 text-center"></div>
         <div id="modalLevels" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 mb-3"></div>
         <div id="modalFib" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 mb-3"></div>
+        <div id="modalFundamentals" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 mb-3"></div>
         <div id="modalPoints" class="space-y-2 mb-3"></div>
 
         <div class="rounded-2xl bg-indigo-950/30 border border-indigo-800/40 p-3.5 mb-3">
@@ -261,6 +388,9 @@
       filter: 'all',
       sort: 'change_desc',
       search: '',
+      portfolio: [],
+      watchlist: [],
+      pfSettings: { cash: 0, commPct: 0.25, maxWeight: 20 },
     };
 
     const el = {
@@ -297,6 +427,34 @@
       modalPoints: document.getElementById('modalPoints'),
       modalSummary: document.getElementById('modalSummary'),
       modalTvLink: document.getElementById('modalTvLink'),
+      panelPortfolio: document.getElementById('panelPortfolio'),
+      staleBanner: document.getElementById('staleBanner'),
+      staleBannerText: document.getElementById('staleBannerText'),
+      modalFundamentals: document.getElementById('modalFundamentals'),
+      pfTotalValue: document.getElementById('pfTotalValue'),
+      pfStocksSub: document.getElementById('pfStocksSub'),
+      pfCash: document.getElementById('pfCash'),
+      pfCommPct: document.getElementById('pfCommPct'),
+      pfMaxWeight: document.getElementById('pfMaxWeight'),
+      pfCopyBtn: document.getElementById('pfCopyBtn'),
+      pfCopyToast: document.getElementById('pfCopyToast'),
+      pfTotalCost: document.getElementById('pfTotalCost'),
+      pfTotalPnl: document.getElementById('pfTotalPnl'),
+      pfRiskBanner: document.getElementById('pfRiskBanner'),
+      pfForm: document.getElementById('pfForm'),
+      pfSymbol: document.getElementById('pfSymbol'),
+      pfSymbolsList: document.getElementById('pfSymbolsList'),
+      pfShares: document.getElementById('pfShares'),
+      pfAvgPrice: document.getElementById('pfAvgPrice'),
+      pfList: document.getElementById('pfList'),
+      pfEmpty: document.getElementById('pfEmpty'),
+      rcCapital: document.getElementById('rcCapital'),
+      rcRiskPct: document.getElementById('rcRiskPct'),
+      rcEntry: document.getElementById('rcEntry'),
+      rcStop: document.getElementById('rcStop'),
+      rcMaxLoss: document.getElementById('rcMaxLoss'),
+      rcQty: document.getElementById('rcQty'),
+      rcCost: document.getElementById('rcCost'),
       panelCurrencies: document.getElementById('panelCurrencies'),
       panelMetals: document.getElementById('panelMetals'),
       kpiCount: document.getElementById('kpiCount'),
@@ -363,6 +521,19 @@
       if (state.currencies.length) parts.push(`${state.currencies.length} عملات`);
       if (state.metals.length) parts.push(`${state.metals.length} معادن`);
       el.lastUpdated.textContent = parts.join(' · ');
+
+      if (state.sessionDate) {
+        const dt = new Date(state.sessionDate + 'T00:00:00Z');
+        const diffDays = (Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24);
+        if (Number.isFinite(diffDays) && diffDays >= 2.5) {
+          el.staleBannerText.textContent = `البيانات المعروضة من جلسة ${state.sessionDate} (قد تكون عطلة أسبوعية أو بانتظار تحديث جديد بعد الجلسة).`;
+          el.staleBanner.classList.remove('hidden');
+        } else {
+          el.staleBanner.classList.add('hidden');
+        }
+      } else {
+        el.staleBanner.classList.add('hidden');
+      }
 
       el.statusBox.classList.add('hidden');
       render();
@@ -878,6 +1049,7 @@
       ` : '';
 
       el.modalFib.innerHTML = renderFibHtml(s);
+      el.modalFundamentals.innerHTML = renderFundamentalsHtml(s);
 
       el.modalPoints.innerHTML = a.points.map((p) => `
         <div class="rounded-xl border p-2.5 ${pointBorder[p.tone] || pointBorder.slate}">
@@ -985,9 +1157,12 @@
             ${levelsStripHtml(s)}
             <div class="mt-3 flex items-center justify-between gap-2">
               <span class="text-[11px] text-slate-400" dir="ltr">RSI ${safeNum(s.rsi14, 1)} · Vol ${safeNum(s.vol_ratio)}x · SMA20 ${safeNum(s.sma20)}</span>
-              <button type="button" data-ai-symbol="${escapeHtml(s.symbol)}" class="ai-btn shrink-0 inline-flex items-center gap-1 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 px-3 py-1.5 text-[11px] font-bold text-indigo-300 transition">
-                ✨ التحليل الفني
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${starBtnHtml(s.symbol)}
+                <button type="button" data-ai-symbol="${escapeHtml(s.symbol)}" class="ai-btn inline-flex items-center gap-1 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 px-3 py-1.5 text-[11px] font-bold text-indigo-300 transition">
+                  ✨ التحليل الفني
+                </button>
+              </div>
             </div>
           </article>
         `;
@@ -1022,11 +1197,12 @@
       el.mainTabs.querySelectorAll('.main-tab').forEach((btn) => {
         const active = btn.dataset.tab === state.tab;
         btn.className = active
-          ? 'main-tab rounded-xl py-2 text-xs sm:text-sm font-bold transition bg-emerald-600 text-white'
-          : 'main-tab rounded-xl py-2 text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white';
+          ? 'main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition bg-emerald-600 text-white'
+          : 'main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white';
       });
       el.panelRadar.classList.toggle('hidden', state.tab !== 'radar');
       el.panelStocks.classList.toggle('hidden', state.tab !== 'stocks');
+      el.panelPortfolio.classList.toggle('hidden', state.tab !== 'portfolio');
       el.panelCurrencies.classList.toggle('hidden', state.tab !== 'currencies');
       el.panelMetals.classList.toggle('hidden', state.tab !== 'metals');
     }
@@ -1046,6 +1222,7 @@
         if (state.filter === 'above_sma50' && !sig.above_sma50) return false;
         if (state.filter === 'above_sma100' && !sig.above_sma100) return false;
         if (state.filter === 'above_sma200' && !sig.above_sma200) return false;
+        if (state.filter === 'watchlist' && !isWatched(s.symbol)) return false;
         if (state.filter === 'fib_618' && !isNearFib618(s)) return false;
         if (state.filter === 'below_sma20' && sig.above_sma20) return false;
         if (state.filter === 'rsi_oversold' && !sig.rsi_oversold) return false;
@@ -1130,9 +1307,12 @@
             </div>
             ${levelsStripHtml(s)}
             <div class="mt-3 flex items-center justify-between gap-2">
-              <button type="button" data-ai-symbol="${escapeHtml(s.symbol)}" class="ai-btn inline-flex items-center gap-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 px-3 py-1.5 text-[11px] font-bold text-indigo-300 transition">
-                ✨ التحليل الفني
-              </button>
+              <div class="flex items-center gap-1.5">
+                ${starBtnHtml(s.symbol)}
+                <button type="button" data-ai-symbol="${escapeHtml(s.symbol)}" class="ai-btn inline-flex items-center gap-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 px-3 py-1.5 text-[11px] font-bold text-indigo-300 transition">
+                  ✨ التحليل الفني
+                </button>
+              </div>
               <a href="${tvUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-[11px] font-bold text-emerald-400 transition">
                 الشارت ↗
               </a>
@@ -1218,11 +1398,485 @@
       }).join('');
     }
 
+    const WL_KEY = 'egx_watchlist_v1';
+    const PF_SET_KEY = 'egx_portfolio_settings_v1';
+
+    function loadWatchlist() {
+      try {
+        const raw = localStorage.getItem(WL_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        state.watchlist = Array.isArray(arr) ? arr.map((x) => String(x).toUpperCase()) : [];
+      } catch (_) {
+        state.watchlist = [];
+      }
+    }
+
+    function saveWatchlist() {
+      try {
+        localStorage.setItem(WL_KEY, JSON.stringify(state.watchlist));
+      } catch (_) {}
+    }
+
+    function isWatched(symbol) {
+      return state.watchlist.includes(String(symbol || '').toUpperCase());
+    }
+
+    function toggleWatch(symbol) {
+      const sym = String(symbol || '').toUpperCase();
+      if (!sym) return;
+      const idx = state.watchlist.indexOf(sym);
+      if (idx >= 0) state.watchlist.splice(idx, 1);
+      else state.watchlist.push(sym);
+      saveWatchlist();
+      renderRadar();
+      renderStocks();
+    }
+
+    function starBtnHtml(symbol) {
+      const active = isWatched(symbol);
+      return `<button type="button" data-star-symbol="${escapeHtml(symbol)}" aria-label="المفضلة" class="star-btn shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center text-sm transition ${active ? 'bg-amber-500/20 border-amber-500/50 text-amber-300' : 'bg-slate-800/80 border-slate-700 text-slate-400 hover:text-amber-300'}">${active ? '★' : '☆'}</button>`;
+    }
+
+    function analyzeFundamental(s) {
+      const hasPe = hasNum(s && s.pe);
+      const hasEps = hasNum(s && s.eps);
+      const hasRoe = hasNum(s && s.roe);
+      const hasDebt = hasNum(s && s.debt_eq);
+      const hasData = hasPe || hasEps || hasRoe || hasDebt;
+      if (!hasData) {
+        return { hasData: false, score: 50, flags: [], pressured: false, label: 'بيانات مالية غير متاحة', tone: 'slate' };
+      }
+
+      let pts = 0;
+      let maxPts = 0;
+      const flags = [];
+      let pressured = false;
+
+      if (hasEps) {
+        maxPts += 30;
+        const eps = Number(s.eps);
+        if (eps > 0) { pts += 30; flags.push('ربحية موجبة'); }
+        else { pressured = true; flags.push('ربحية سالبة / خسارة'); }
+      }
+      if (hasRoe) {
+        maxPts += 30;
+        const roe = Number(s.roe);
+        if (roe >= 18) { pts += 30; flags.push(`ROE قوي (${safeNum(roe, 1)}%)`); }
+        else if (roe >= 10) { pts += 20; }
+        else if (roe > 0) { pts += 10; }
+        else { pressured = true; flags.push('عائد ملكية سالب'); }
+      }
+      if (hasPe) {
+        maxPts += 20;
+        const pe = Number(s.pe);
+        if (pe > 0 && pe <= 12) { pts += 20; flags.push('تقييم جذاب'); }
+        else if (pe > 12 && pe <= 22) { pts += 14; }
+        else if (pe > 22) { pts += 5; flags.push('P/E مرتفع'); }
+        else { pressured = true; }
+      }
+      if (hasDebt) {
+        maxPts += 20;
+        const de = Number(s.debt_eq);
+        if (de >= 0 && de <= 0.6) { pts += 20; flags.push('ديون منخفضة'); }
+        else if (de <= 1.5) { pts += 12; }
+        else { pts += 2; pressured = true; flags.push('ديون مرتفعة'); }
+      }
+
+      const score = maxPts > 0 ? Math.round((pts / maxPts) * 100) : 50;
+      let label = 'أساسيات متوسطة', tone = 'amber';
+      if (score >= 70 && !pressured) { label = 'شركة قوية مالياً'; tone = 'emerald'; }
+      else if (score < 40 || pressured) { label = 'ضغط مالي / حذر'; tone = 'rose'; }
+      return { hasData: true, score, flags, pressured, label, tone };
+    }
+
+    function renderFundamentalsHtml(s) {
+      const f = analyzeFundamental(s);
+      const sec = s && s.sector ? `<span class="rounded-md bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] font-semibold text-slate-300">${escapeHtml(s.sector)}</span>` : '';
+      if (!f.hasData) {
+        return `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="text-xs font-extrabold text-sky-300">📊 الأساسيات المالية</div>
+            ${sec}
+          </div>
+          <p class="text-[11px] text-slate-400">غير متاحة بعد — حدّث <code class="text-emerald-400">fetch_egx.py</code> على GitHub وشغّل التحديث مرة واحدة لتظهر بيانات الربحية والديون والقطاع.</p>
+        `;
+      }
+      const badgeCls = f.tone === 'emerald'
+        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+        : f.tone === 'rose'
+        ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+        : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      return `
+        <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+          <div class="text-xs font-extrabold text-sky-300">📊 الأساسيات المالية</div>
+          <div class="flex items-center gap-1.5">
+            ${sec}
+            <span class="rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${badgeCls}">${escapeHtml(f.label)}</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 text-center">
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-1.5">
+            <div class="text-[9px] text-slate-400">P/E</div>
+            <div class="text-xs font-extrabold text-white mt-0.5" dir="ltr">${hasNum(s.pe) ? safeNum(s.pe, 1) : '--'}</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-1.5">
+            <div class="text-[9px] text-slate-400">EPS</div>
+            <div class="text-xs font-extrabold ${hasNum(s.eps) && Number(s.eps) < 0 ? 'text-rose-300' : 'text-white'} mt-0.5" dir="ltr">${hasNum(s.eps) ? safeNum(s.eps, 2) : '--'}</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-1.5">
+            <div class="text-[9px] text-slate-400">ROE</div>
+            <div class="text-xs font-extrabold ${hasNum(s.roe) && Number(s.roe) >= 15 ? 'text-emerald-300' : 'text-white'} mt-0.5" dir="ltr">${hasNum(s.roe) ? safeNum(s.roe, 1) + '%' : '--'}</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-1.5">
+            <div class="text-[9px] text-slate-400">الديون</div>
+            <div class="text-xs font-extrabold ${hasNum(s.debt_eq) && Number(s.debt_eq) > 1.5 ? 'text-rose-300' : 'text-white'} mt-0.5" dir="ltr">${hasNum(s.debt_eq) ? safeNum(s.debt_eq, 2) : '--'}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function findBetterAlternatives(stock, ownedSymbols) {
+      if (!stock || !state.stocks.length) return [];
+      const curMed = analyzeMediumTerm(stock).score;
+      const curFund = analyzeFundamental(stock);
+      const curComb = curFund.hasData ? (curMed * 0.55 + curFund.score * 0.45) : curMed;
+      const sector = stock.sector || null;
+
+      const candidates = state.stocks
+        .filter((x) => {
+          const sym = String(x.symbol || '').toUpperCase();
+          if (sym === String(stock.symbol || '').toUpperCase()) return false;
+          if (ownedSymbols.has(sym)) return false;
+          if ((Number(x.close) || 0) <= 0) return false;
+          return true;
+        })
+        .map((x) => {
+          const med = analyzeMediumTerm(x);
+          const fund = analyzeFundamental(x);
+          const comb = fund.hasData ? (med.score * 0.55 + fund.score * 0.45) : med.score;
+          const sameSector = sector && x.sector && x.sector === sector;
+          const reasons = [];
+          if (sameSector) reasons.push('نفس القطاع');
+          if (fund.hasData && fund.score >= 70 && !fund.pressured) reasons.push('أرباح قوية');
+          else if (hasNum(x.eps) && Number(x.eps) > 0) reasons.push('ربحية موجبة');
+          if (med.score >= 65) reasons.push('اتجاه صاعد');
+          if (hasNum(x.roe) && Number(x.roe) >= 15) reasons.push(`ROE ${safeNum(x.roe, 0)}%`);
+          return { stock: x, med: med.score, fund, comb, sameSector, reasons };
+        })
+        .filter((c) => c.comb > curComb + 8 && c.med >= 50 && !(c.fund.hasData && c.fund.pressured))
+        .sort((a, b) => (b.sameSector ? 1 : 0) - (a.sameSector ? 1 : 0) || b.comb - a.comb);
+
+      return candidates.slice(0, 2);
+    }
+
+    const PF_KEY = 'egx_portfolio_v1';
+
+    function loadPortfolioSettings() {
+      try {
+        const raw = localStorage.getItem(PF_SET_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          state.pfSettings = {
+            cash: Number(obj.cash) >= 0 ? Number(obj.cash) : 0,
+            commPct: Number(obj.commPct) >= 0 ? Number(obj.commPct) : 0.25,
+            maxWeight: Number(obj.maxWeight) >= 5 ? Number(obj.maxWeight) : 20,
+          };
+        }
+      } catch (_) {}
+      if (el.pfCash) el.pfCash.value = state.pfSettings.cash;
+      if (el.pfCommPct) el.pfCommPct.value = state.pfSettings.commPct;
+      if (el.pfMaxWeight) el.pfMaxWeight.value = state.pfSettings.maxWeight;
+    }
+
+    function savePortfolioSettings() {
+      try {
+        localStorage.setItem(PF_SET_KEY, JSON.stringify(state.pfSettings));
+      } catch (_) {}
+    }
+
+    function loadPortfolio() {
+      try {
+        const raw = localStorage.getItem(PF_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        state.portfolio = Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        state.portfolio = [];
+      }
+      loadPortfolioSettings();
+    }
+
+    function savePortfolio() {
+      try {
+        localStorage.setItem(PF_KEY, JSON.stringify(state.portfolio));
+      } catch (_) {}
+    }
+
+    function populatePortfolioDatalist() {
+      if (!el.pfSymbolsList) return;
+      el.pfSymbolsList.innerHTML = state.stocks
+        .map((s) => `<option value="${escapeHtml(s.symbol)}">${escapeHtml(s.name || s.symbol)}</option>`)
+        .join('');
+    }
+
+    function getPortfolioAdvice(h, stock, weightPct, totalPortfolio, maxW) {
+      const avg = Number(h.avgPrice) || 0;
+      const close = stock ? (Number(stock.close) || avg) : avg;
+      const pnlPct = avg > 0 ? ((close - avg) / avg) * 100 : 0;
+      const rsi = stock ? (Number(stock.rsi14) || 50) : 50;
+      const sma20 = stock && hasNum(stock.sma20) ? Number(stock.sma20) : 0;
+      const sma50 = stock && hasNum(stock.sma50) ? Number(stock.sma50) : 0;
+      const above20 = sma20 > 0 ? close > sma20 : false;
+      const above50 = sma50 > 0 ? close > sma50 : false;
+      const nearFib = stock ? isNearFib618(stock) : false;
+      const fund = stock ? analyzeFundamental(stock) : { hasData: false, pressured: false };
+      const curVal = (Number(h.shares) || 0) * close;
+      const targetMaxVal = (totalPortfolio * maxW) / 100;
+      const diffVal = curVal - targetMaxVal;
+
+      if (!stock) {
+        return { label: 'بانتظار بيانات السهم', tone: 'slate', isWeak: false, note: 'حدّث بيانات السوق أو تأكد إن كود السهم صحيح.' };
+      }
+      if (fund.hasData && fund.pressured && !above20) {
+        return {
+          label: 'ضغط مالي وفني — راجع الاستبدال',
+          tone: 'rose',
+          isWeak: true,
+          note: `الشركة تحت ضغط (${fund.flags.slice(0, 2).join(' · ')}) وكاسرة SMA20. فكّر في مراجعة الخروج أو التبديل لبديل أقوى.`,
+        };
+      }
+      if (weightPct > maxW + 1) {
+        return {
+          label: `تقليص نسبي (فوق حد ${maxW}%)`,
+          tone: 'amber',
+          isWeak: false,
+          note: `السهم واخد ${safeNum(weightPct, 1)}% من المحفظة (أسهم + كاش). للرجوع لحد ${maxW}% قلّص بحوالي ${Math.round(diffVal).toLocaleString('en-US')} ج.`,
+        };
+      }
+      if (pnlPct >= 10 && rsi > 68) {
+        return {
+          label: 'جني أرباح جزئي',
+          tone: 'emerald',
+          isWeak: false,
+          note: `ربح +${safeNum(pnlPct, 1)}% مع RSI مرتفع (${safeNum(rsi, 1)}). راقب تخفيف جزء وتأمين الباقي برفع وقف الخسارة.`,
+        };
+      }
+      if (pnlPct <= -7 && !above20 && (sma50 === 0 || !above50)) {
+        return {
+          label: 'حذر — راجع وقف الخسارة / بديل أقوى',
+          tone: 'rose',
+          isWeak: true,
+          note: `خسارة ${safeNum(pnlPct, 1)}% تحت المتوسطات المتحركة. لا يُنصح بالتعزيز قبل ارتداد واضح وثبات أعلى SMA20.`,
+        };
+      }
+      if (pnlPct < -2 && (rsi < 38 || nearFib) && weightPct < maxW) {
+        const room = Math.max(0, targetMaxVal - curVal);
+        return {
+          label: 'مراقبة تعزيز مشروط',
+          tone: 'sky',
+          isWeak: false,
+          note: `قرب دعم/تشبع بيعي (RSI ${safeNum(rsi, 1)}${nearFib ? ' وفيبوناتشي 61.8%' : ''}). المساحة المتاحة قبل حد ${maxW}%: ${Math.round(room).toLocaleString('en-US')} ج (بعد تأكيد ارتداد).`,
+        };
+      }
+      if (above20 && pnlPct >= 0) {
+        const room = Math.max(0, targetMaxVal - curVal);
+        return {
+          label: 'احتفاظ ومتابعة',
+          tone: 'emerald',
+          isWeak: false,
+          note: `فوق SMA20 (${safeNum(sma20)} ج) واتجاه إيجابي. المساحة المتاحة لحد ${maxW}%: ${Math.round(room).toLocaleString('en-US')} ج.`,
+        };
+      }
+      return {
+        label: 'مراقبة ومتابعة',
+        tone: 'amber',
+        isWeak: false,
+        note: `تذبذب طبيعي (${pnlPct >= 0 ? '+' : ''}${safeNum(pnlPct, 1)}%). راقب الإغلاق مقابل SMA20 (${sma20 ? safeNum(sma20) : '--'}) ومستوى وقف الخسارة.`,
+      };
+    }
+
+    function renderPortfolio() {
+      populatePortfolioDatalist();
+      const cash = Math.max(0, Number(state.pfSettings.cash) || 0);
+      const commRate = Math.max(0, Number(state.pfSettings.commPct) || 0) / 100;
+      const maxW = Math.max(5, Math.min(100, Number(state.pfSettings.maxWeight) || 20));
+
+      if (!state.portfolio.length) {
+        el.pfList.innerHTML = '';
+        el.pfEmpty.classList.remove('hidden');
+        el.pfTotalValue.textContent = Math.round(cash).toLocaleString('en-US') + ' ج';
+        el.pfStocksSub.textContent = cash > 0 ? 'كاش فقط' : 'أسهم + كاش';
+        el.pfTotalCost.textContent = '0 ج';
+        el.pfTotalPnl.textContent = '0';
+        el.pfTotalPnl.className = 'text-sm sm:text-base font-extrabold text-slate-200 mt-0.5';
+        el.pfRiskBanner.classList.add('hidden');
+        return;
+      }
+      el.pfEmpty.classList.add('hidden');
+
+      let totalCost = 0;
+      let totalStocksVal = 0;
+      const ownedSet = new Set(state.portfolio.map((x) => String(x.symbol || '').toUpperCase()));
+      const rows = state.portfolio.map((h, idx) => {
+        const sym = String(h.symbol || '').toUpperCase();
+        const stock = state.stocks.find((s) => String(s.symbol || '').toUpperCase() === sym);
+        const shares = Number(h.shares) || 0;
+        const avg = Number(h.avgPrice) || 0;
+        const close = stock ? (Number(stock.close) || avg) : avg;
+        const costWithComm = shares * avg * (1 + commRate);
+        const netVal = shares * close * (1 - commRate);
+        const rawVal = shares * close;
+        totalCost += costWithComm;
+        totalStocksVal += rawVal;
+        return {
+          h, idx, sym, stock, shares, avg, close,
+          cost: costWithComm, val: rawVal,
+          pnl: netVal - costWithComm,
+          pnlPct: costWithComm > 0 ? ((netVal - costWithComm) / costWithComm) * 100 : 0,
+        };
+      });
+
+      const totalPortfolio = totalStocksVal + cash;
+      const totalNetVal = rows.reduce((acc, r) => acc + r.val * (1 - commRate), 0);
+      const totalPnl = totalNetVal - totalCost;
+      const totalPnlPct = totalCost > 0 ? (totalPnl / totalCost) * 100 : 0;
+
+      el.pfTotalValue.textContent = Math.round(totalPortfolio).toLocaleString('en-US') + ' ج';
+      el.pfStocksSub.textContent = `أسهم ${Math.round(totalStocksVal).toLocaleString('en-US')} · كاش ${Math.round(cash).toLocaleString('en-US')}`;
+      el.pfTotalCost.textContent = Math.round(totalCost).toLocaleString('en-US') + ' ج';
+      el.pfTotalPnl.textContent = `${totalPnl >= 0 ? '+' : ''}${Math.round(totalPnl).toLocaleString('en-US')} (${totalPnlPct >= 0 ? '+' : ''}${safeNum(totalPnlPct, 1)}%)`;
+      el.pfTotalPnl.className = `text-xs sm:text-sm font-extrabold mt-0.5 ${totalPnl > 0 ? 'text-emerald-400' : totalPnl < 0 ? 'text-rose-400' : 'text-slate-200'}`;
+
+      const maxRow = rows.reduce((a, b) => (b.val > a.val ? b : a), rows[0]);
+      const maxRowWeight = totalPortfolio > 0 ? (maxRow.val / totalPortfolio) * 100 : 0;
+      const weakCount = rows.filter((r) => getPortfolioAdvice(r.h, r.stock, totalPortfolio > 0 ? (r.val / totalPortfolio) * 100 : 0, totalPortfolio, maxW).isWeak).length;
+
+      if (maxRowWeight > maxW + 1 || weakCount > 0) {
+        const msgs = [];
+        if (maxRowWeight > maxW + 1) msgs.push(`${maxRow.sym} يمثل ${safeNum(maxRowWeight, 1)}% من المحفظة (أعلى من حد ${maxW}%).`);
+        if (weakCount > 0) msgs.push(`لديك ${weakCount} سهم تحت ضغط — راجع البدائل الأقوى داخل كارت السهم.`);
+        el.pfRiskBanner.className = 'rounded-2xl border border-amber-800/60 bg-amber-950/35 p-3 text-xs text-amber-200 leading-relaxed';
+        el.pfRiskBanner.textContent = '⚠️ تنبيه إدارة المخاطر: ' + msgs.join(' ');
+        el.pfRiskBanner.classList.remove('hidden');
+      } else {
+        el.pfRiskBanner.className = 'rounded-2xl border border-emerald-800/50 bg-emerald-950/25 p-3 text-xs text-emerald-200 leading-relaxed';
+        el.pfRiskBanner.textContent = `✅ توزيع المحفظة متوازن (كل سهم ضمن حد ${maxW}%) ولا توجد أسهم تحت ضغط مالي/فني حاد.`;
+        el.pfRiskBanner.classList.remove('hidden');
+      }
+
+      const toneCls = {
+        emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        sky: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        rose: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        slate: 'bg-slate-800 text-slate-300 border-slate-700',
+      };
+
+      el.pfList.innerHTML = rows.map((r) => {
+        const weightPct = totalPortfolio > 0 ? (r.val / totalPortfolio) * 100 : 0;
+        const adv = getPortfolioAdvice(r.h, r.stock, weightPct, totalPortfolio, maxW);
+        const lv = r.stock ? calcLevels(r.stock) : { valid: false };
+        const alts = adv.isWeak && r.stock ? findBetterAlternatives(r.stock, ownedSet) : [];
+        const altHtml = alts.length ? `
+          <div class="rounded-xl bg-slate-950/80 border border-indigo-800/40 p-2.5 space-y-1.5">
+            <div class="text-[11px] font-extrabold text-indigo-300">🔄 بدائل أقوى مقترحة</div>
+            ${alts.map((a) => `
+              <div class="flex items-center justify-between gap-2 text-[11px] bg-slate-900/70 rounded-lg px-2 py-1.5 border border-slate-800">
+                <div class="min-w-0">
+                  <span class="font-extrabold text-white">${escapeHtml(a.stock.symbol)}</span>
+                  <span class="text-slate-400 text-[10px] mr-1">${escapeHtml(a.reasons.slice(0, 2).join(' · '))}</span>
+                </div>
+                <button type="button" data-ai-symbol="${escapeHtml(a.stock.symbol)}" class="ai-btn shrink-0 rounded-md bg-indigo-600/25 border border-indigo-500/40 px-2 py-0.5 text-[10px] font-bold text-indigo-200">فحص ✨</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <article class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-base font-extrabold text-white">${escapeHtml(r.sym)}</span>
+                  <span class="text-[11px] text-slate-400 truncate">${escapeHtml(r.stock ? r.stock.name : '')}</span>
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5" dir="ltr">${r.shares} × ${safeNum(r.avg)} → ${safeNum(r.close)} · وزن ${safeNum(weightPct, 1)}%</div>
+              </div>
+              <div class="text-left shrink-0">
+                <div class="text-sm font-extrabold ${r.pnl > 0 ? 'text-emerald-400' : r.pnl < 0 ? 'text-rose-400' : 'text-slate-200'}" dir="ltr">${r.pnl >= 0 ? '+' : ''}${safeNum(r.pnl)} ج</div>
+                <span class="inline-block mt-0.5 rounded-lg border px-2 py-0.5 text-[10px] font-bold ${chgBadgeClass(r.pnlPct)}" dir="ltr">${r.pnlPct >= 0 ? '+' : ''}${safeNum(r.pnlPct, 1)}%</span>
+              </div>
+            </div>
+            <div class="rounded-xl border p-2.5 ${toneCls[adv.tone] || toneCls.slate}">
+              <div class="text-[11px] font-extrabold mb-0.5">${escapeHtml(adv.label)}</div>
+              <div class="text-[11px] opacity-90 leading-relaxed">${escapeHtml(adv.note)}</div>
+            </div>
+            ${altHtml}
+            ${lv.valid ? `<div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+              <div class="rounded-lg bg-slate-950/60 border border-slate-800 py-1">دخول: <span class="font-bold text-sky-300" dir="ltr">${safeNum(lv.entryMid)}</span></div>
+              <div class="rounded-lg bg-slate-950/60 border border-slate-800 py-1">هدف: <span class="font-bold text-emerald-300" dir="ltr">${safeNum(lv.target1)}</span></div>
+              <div class="rounded-lg bg-slate-950/60 border border-slate-800 py-1">وقف: <span class="font-bold text-rose-300" dir="ltr">${safeNum(lv.stopLoss)}</span></div>
+            </div>` : ''}
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-ai-symbol="${escapeHtml(r.sym)}" class="ai-btn rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 px-3 py-1.5 text-[11px] font-bold text-indigo-300">✨ التحليل الفني</button>
+              <button type="button" data-pf-del="${r.idx}" class="pf-del-btn rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-800/50 px-3 py-1.5 text-[11px] font-bold text-rose-300">حذف</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function copyPortfolioSummary() {
+      const cash = Math.max(0, Number(state.pfSettings.cash) || 0);
+      const maxW = Math.max(5, Math.min(100, Number(state.pfSettings.maxWeight) || 20));
+      const lines = [
+        `ملخص محفظة EGX (${state.sessionDate || 'آخر تحديث'})`,
+        `الكاش المتاح: ${cash} ج | العمولة: ${state.pfSettings.commPct}% | أقصى وزن للسهم: ${maxW}%`,
+      ];
+      state.portfolio.forEach((h) => {
+        const sym = String(h.symbol || '').toUpperCase();
+        const s = state.stocks.find((x) => String(x.symbol || '').toUpperCase() === sym);
+        if (!s) {
+          lines.push(`- ${sym}: ${h.shares} سهم × ${h.avgPrice}`);
+          return;
+        }
+        const f = analyzeFundamental(s);
+        lines.push(`- ${sym}: ${h.shares} سهم | متوسط ${h.avgPrice} | إغلاق ${s.close} | RSI ${s.rsi14} | SMA20 ${s.sma20} | SMA50 ${s.sma50 ?? '--'} | P/E ${s.pe ?? '--'} | ROE ${s.roe ?? '--'} | ${f.label}`);
+      });
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          el.pfCopyToast.classList.remove('hidden');
+          setTimeout(() => el.pfCopyToast.classList.add('hidden'), 2500);
+        }).catch(() => {});
+      }
+    }
+
+    function updateRiskCalc() {
+      const cap = Number(el.rcCapital.value) || 0;
+      const riskPct = Number(el.rcRiskPct.value) || 0;
+      const entry = Number(el.rcEntry.value) || 0;
+      const stop = Number(el.rcStop.value) || 0;
+      if (cap <= 0 || riskPct <= 0 || entry <= 0 || stop <= 0 || entry <= stop) {
+        el.rcMaxLoss.textContent = '--';
+        el.rcQty.textContent = '--';
+        el.rcCost.textContent = '--';
+        return;
+      }
+      const maxLoss = cap * (riskPct / 100);
+      const riskPerShare = entry - stop;
+      const qty = Math.floor(maxLoss / riskPerShare);
+      const cost = qty * entry;
+      el.rcMaxLoss.textContent = Math.round(maxLoss).toLocaleString('en-US') + ' ج';
+      el.rcQty.textContent = qty.toLocaleString('en-US');
+      el.rcCost.textContent = Math.round(cost).toLocaleString('en-US') + ' ج';
+    }
+
     function render() {
       renderIndices();
       renderTabs();
       renderRadar();
       renderStocks();
+      renderPortfolio();
       renderCurrencies();
       renderMetals();
     }
@@ -1255,7 +1909,7 @@
     el.searchInput.addEventListener('input', (e) => {
       state.search = e.target.value;
       syncSearchUI();
-      if (state.search.trim() && (state.tab === 'currencies' || state.tab === 'metals')) {
+      if (state.search.trim() && (state.tab === 'currencies' || state.tab === 'metals' || state.tab === 'portfolio')) {
         state.tab = 'stocks';
         renderTabs();
       }
@@ -1305,6 +1959,11 @@
     });
 
     document.addEventListener('click', (e) => {
+      const starBtn = e.target.closest('.star-btn');
+      if (starBtn && starBtn.dataset.starSymbol) {
+        toggleWatch(starBtn.dataset.starSymbol);
+        return;
+      }
       const btn = e.target.closest('.ai-btn');
       if (btn && btn.dataset.aiSymbol) {
         openAiModal(btn.dataset.aiSymbol);
@@ -1317,6 +1976,54 @@
       if (e.target === el.aiModal) closeAiModal();
     });
 
+    el.pfForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sym = el.pfSymbol.value.trim().toUpperCase();
+      const shares = Number(el.pfShares.value);
+      const avgPrice = Number(el.pfAvgPrice.value);
+      if (!sym || !(shares > 0) || !(avgPrice > 0)) return;
+      const existing = state.portfolio.find((x) => String(x.symbol || '').toUpperCase() === sym);
+      if (existing) {
+        existing.shares = shares;
+        existing.avgPrice = avgPrice;
+      } else {
+        state.portfolio.push({ symbol: sym, shares, avgPrice });
+      }
+      savePortfolio();
+      el.pfForm.reset();
+      renderPortfolio();
+    });
+
+    el.pfList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pf-del-btn');
+      if (!btn) return;
+      const idx = Number(btn.dataset.pfDel);
+      if (Number.isInteger(idx) && idx >= 0 && idx < state.portfolio.length) {
+        state.portfolio.splice(idx, 1);
+        savePortfolio();
+        renderPortfolio();
+      }
+    });
+
+    [el.rcCapital, el.rcRiskPct, el.rcEntry, el.rcStop].forEach((inp) => {
+      inp.addEventListener('input', updateRiskCalc);
+    });
+
+    [el.pfCash, el.pfCommPct, el.pfMaxWeight].forEach((inp) => {
+      inp.addEventListener('input', () => {
+        state.pfSettings.cash = Math.max(0, Number(el.pfCash.value) || 0);
+        state.pfSettings.commPct = Math.max(0, Number(el.pfCommPct.value) || 0);
+        state.pfSettings.maxWeight = Math.max(5, Math.min(100, Number(el.pfMaxWeight.value) || 20));
+        savePortfolioSettings();
+        renderPortfolio();
+      });
+    });
+
+    el.pfCopyBtn.addEventListener('click', copyPortfolioSummary);
+
+    loadWatchlist();
+    loadPortfolio();
+    updateRiskCalc();
     loadFromGitHub();
   </script>
 </body>
