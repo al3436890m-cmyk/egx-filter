@@ -1,7 +1,7 @@
 {
   "market": "EGX",
   "source": "TradingView Scanner",
-  "updated_at": "2026-12-23T21:16:24.329376+00:00",
+  "updated_at": "2026-12-23T21:28:42.690256+00:00",
   "count": 299,
   "indices": [
     {
@@ -53,6 +53,12 @@
         "r618": 0.25,
         "r786": 0.23
       },
+      "sector": "Finance",
+      "pe": 32.58,
+      "eps": 0.01,
+      "roe": 5.07,
+      "debt_eq": 0.48,
+      "mcap": 7170889738.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -86,6 +92,12 @@
         "r618": 1.93,
         "r786": 1.42
       },
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.05,
+      "mcap": 957502271.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -119,6 +131,12 @@
         "r618": 1.34,
         "r786": 1.24
       },
+      "sector": "Consumer Non-Durables",
+      "pe": null,
+      "eps": -0.05,
+      "roe": -7.24,
+      "debt_eq": 0.59,
+      "mcap": 967199970.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -152,6 +170,12 @@
         "r618": 0.36,
         "r786": 0.34
       },
+      "sector": "Finance",
+      "pe": 153.33,
+      "eps": 0.0,
+      "roe": 1.92,
+      "debt_eq": 0.21,
+      "mcap": 1259700054.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -185,6 +209,12 @@
         "r618": 0.41,
         "r786": 0.37
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 685839419.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -218,6 +248,12 @@
         "r618": 1.1,
         "r786": 1.01
       },
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.04,
+      "mcap": 419999981.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -251,6 +287,12 @@
         "r618": 0.74,
         "r786": 0.69
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": -0.14,
+      "roe": -74.51,
+      "debt_eq": 8.11,
+      "mcap": 1235596099.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -284,6 +326,12 @@
         "r618": 0.77,
         "r786": 0.7
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 2850218686.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -317,6 +365,12 @@
         "r618": 2.34,
         "r786": 2.2
       },
+      "sector": "Finance",
+      "pe": 25.43,
+      "eps": 0.08,
+      "roe": 3.66,
+      "debt_eq": 2.87,
+      "mcap": 21972119704.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -350,6 +404,12 @@
         "r618": 5.94,
         "r786": 5.63
       },
+      "sector": "Finance",
+      "pe": 8.7,
+      "eps": 0.66,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 22069916888.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -383,6 +443,12 @@
         "r618": 1.69,
         "r786": 1.57
       },
+      "sector": "Communications",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 7.31,
+      "mcap": 7920992499.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -416,6 +482,12 @@
         "r618": 0.66,
         "r786": 0.58
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -449,6 +521,12 @@
         "r618": 0.54,
         "r786": 0.49
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -482,6 +560,12 @@
         "r618": 0.59,
         "r786": 0.53
       },
+      "sector": "Industrial Services",
+      "pe": 7.85,
+      "eps": 0.06,
+      "roe": 17.06,
+      "debt_eq": 0.96,
+      "mcap": 1088527290.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -515,6 +599,12 @@
         "r618": 1.8,
         "r786": 1.7
       },
+      "sector": "Finance",
+      "pe": 11.79,
+      "eps": 0.14,
+      "roe": 335.03,
+      "debt_eq": null,
+      "mcap": 2105286046.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -548,6 +638,12 @@
         "r618": 2.48,
         "r786": 2.05
       },
+      "sector": "Utilities",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -581,6 +677,12 @@
         "r618": 2.01,
         "r786": 1.81
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": -0.18,
+      "roe": -62.23,
+      "debt_eq": 0.59,
+      "mcap": 2200000048.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -614,6 +716,12 @@
         "r618": 1.28,
         "r786": 1.19
       },
+      "sector": "Health Technology",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.05,
+      "mcap": 4061635215.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -647,6 +755,12 @@
         "r618": 3.95,
         "r786": 3.78
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 7056535935.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -680,6 +794,12 @@
         "r618": 1.42,
         "r786": 1.33
       },
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.3,
+      "mcap": 1029392662.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -713,6 +833,12 @@
         "r618": 0.67,
         "r786": 0.6
       },
+      "sector": "Industrial Services",
+      "pe": 43.59,
+      "eps": 0.01,
+      "roe": 5.96,
+      "debt_eq": 0.03,
+      "mcap": 903960000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -746,6 +872,12 @@
         "r618": 0.32,
         "r786": 0.3
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.47,
+      "mcap": 1224600041.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -779,6 +911,12 @@
         "r618": 1.41,
         "r786": 1.29
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.17,
+      "mcap": 805650012.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -812,6 +950,12 @@
         "r618": 4.04,
         "r786": 3.67
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.92,
+      "mcap": 3177820061.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -845,6 +989,12 @@
         "r618": 0.52,
         "r786": 0.46
       },
+      "sector": "Commercial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 453255005.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -878,6 +1028,12 @@
         "r618": 0.34,
         "r786": 0.28
       },
+      "sector": "Producer Manufacturing",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -911,6 +1067,12 @@
         "r618": 0.3,
         "r786": 0.28
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.16,
+      "mcap": 710347144.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -944,6 +1106,12 @@
         "r618": 0.34,
         "r786": 0.32
       },
+      "sector": "Health Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.84,
+      "mcap": 510761075.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -977,6 +1145,12 @@
         "r618": 0.55,
         "r786": 0.51
       },
+      "sector": "Producer Manufacturing",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 2649615868.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1010,6 +1184,12 @@
         "r618": 5.35,
         "r786": 5.2
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 79299997091.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -1043,6 +1223,12 @@
         "r618": 6.85,
         "r786": 6.43
       },
+      "sector": "Finance",
+      "pe": 11.31,
+      "eps": 0.54,
+      "roe": 21.95,
+      "debt_eq": 0.0,
+      "mcap": 6150000095.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1076,6 +1262,12 @@
         "r618": 0.08,
         "r786": 0.08
       },
+      "sector": "Health Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1109,6 +1301,12 @@
         "r618": 1.38,
         "r786": 1.31
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.14,
+      "mcap": 2525199782.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1142,6 +1340,12 @@
         "r618": 1.58,
         "r786": 1.47
       },
+      "sector": "Producer Manufacturing",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 2.46,
+      "mcap": 5003445796.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1175,6 +1379,12 @@
         "r618": 9.22,
         "r786": 8.65
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -1208,6 +1418,12 @@
         "r618": 6.58,
         "r786": 6.2
       },
+      "sector": "Consumer Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.59,
+      "mcap": 24231797236.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1241,6 +1457,12 @@
         "r618": 7.1,
         "r786": 6.43
       },
+      "sector": "Consumer Non-Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.13,
+      "mcap": 4506256428.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -1274,6 +1496,12 @@
         "r618": 13.59,
         "r786": 12.1
       },
+      "sector": "Utilities",
+      "pe": null,
+      "eps": -0.13,
+      "roe": -24.39,
+      "debt_eq": 0.0,
+      "mcap": 13303500080.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -1307,6 +1535,12 @@
         "r618": 8.4,
         "r786": 7.31
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.05,
+      "mcap": 10915042871.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1340,6 +1574,12 @@
         "r618": 1.44,
         "r786": 1.35
       },
+      "sector": "Consumer Non-Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 3591156252.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1373,6 +1613,12 @@
         "r618": 1.8,
         "r786": 1.58
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 468300004.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -1406,6 +1652,12 @@
         "r618": 10.05,
         "r786": 9.26
       },
+      "sector": "Producer Manufacturing",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.48,
+      "mcap": 10920000458.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -1439,6 +1691,12 @@
         "r618": 11.16,
         "r786": 10.6
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1472,6 +1730,12 @@
         "r618": 23.63,
         "r786": 21.09
       },
+      "sector": "Distribution Services",
+      "pe": 8.08,
+      "eps": 2.33,
+      "roe": 8.17,
+      "debt_eq": 1.47,
+      "mcap": 20298850828.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1505,6 +1769,12 @@
         "r618": 5.22,
         "r786": 4.44
       },
+      "sector": "Distribution Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 2.38,
+      "mcap": 1144374862.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -1538,6 +1808,12 @@
         "r618": 1.07,
         "r786": 0.98
       },
+      "sector": "Commercial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1571,6 +1847,12 @@
         "r618": 2.27,
         "r786": 2.1
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 2216588366.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1604,6 +1886,12 @@
         "r618": 24.12,
         "r786": 23.13
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.63,
+      "mcap": 35782452282.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -1637,6 +1925,12 @@
         "r618": 7.01,
         "r786": 6.55
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 6232445089.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1670,6 +1964,12 @@
         "r618": 2.14,
         "r786": 1.99
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.02,
+      "mcap": 1303680038.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1703,6 +2003,12 @@
         "r618": 8.92,
         "r786": 7.94
       },
+      "sector": "Consumer Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.36,
+      "mcap": 848666783.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1736,6 +2042,12 @@
         "r618": 22.65,
         "r786": 22.08
       },
+      "sector": "Finance",
+      "pe": 4.5,
+      "eps": 5.11,
+      "roe": 27.83,
+      "debt_eq": 0.17,
+      "mcap": 28824999332.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -1769,6 +2081,12 @@
         "r618": 10.28,
         "r786": 9.28
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 2644000053.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -1802,6 +2120,12 @@
         "r618": 5.05,
         "r786": 4.81
       },
+      "sector": "Health Technology",
+      "pe": 26.61,
+      "eps": 0.19,
+      "roe": 15.74,
+      "debt_eq": 0.96,
+      "mcap": 9920149061.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1835,6 +2159,12 @@
         "r618": 2.1,
         "r786": 1.92
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1182000017.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1868,6 +2198,12 @@
         "r618": 1.13,
         "r786": 1.03
       },
+      "sector": "Producer Manufacturing",
+      "pe": 28.77,
+      "eps": 0.03,
+      "roe": null,
+      "debt_eq": 3.22,
+      "mcap": 986484398.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1901,6 +2237,12 @@
         "r618": 1.51,
         "r786": 1.37
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.07,
+      "mcap": 846714993.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -1934,6 +2276,12 @@
         "r618": 1.64,
         "r786": 1.5
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 2650909117.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -1967,6 +2315,12 @@
         "r618": 12.26,
         "r786": 11.48
       },
+      "sector": "Energy Minerals",
+      "pe": 4.16,
+      "eps": 2.67,
+      "roe": 55.26,
+      "debt_eq": 0.0,
+      "mcap": 14258159951.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2000,6 +2354,12 @@
         "r618": 10.12,
         "r786": 9.41
       },
+      "sector": "Consumer Durables",
+      "pe": null,
+      "eps": 1.59,
+      "roe": 32.72,
+      "debt_eq": 0.64,
+      "mcap": 36866320606.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2033,6 +2393,12 @@
         "r618": 6.52,
         "r786": 6.11
       },
+      "sector": "Finance",
+      "pe": 4.56,
+      "eps": 1.32,
+      "roe": 22.35,
+      "debt_eq": 0.62,
+      "mcap": 12852699959.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2066,6 +2432,12 @@
         "r618": 7.7,
         "r786": 6.46
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 4.47,
+      "mcap": 1240489201.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2099,6 +2471,12 @@
         "r618": 5.48,
         "r786": 4.96
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 886095022.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -2132,6 +2510,12 @@
         "r618": 8.77,
         "r786": 7.15
       },
+      "sector": "Producer Manufacturing",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.35,
+      "mcap": 618277931.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2165,6 +2549,12 @@
         "r618": 122.74,
         "r786": 120.4
       },
+      "sector": "Finance",
+      "pe": 6.58,
+      "eps": 20.12,
+      "roe": 29.23,
+      "debt_eq": 0.22,
+      "mcap": 435823660092.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -2198,6 +2588,12 @@
         "r618": 10.22,
         "r786": 9.69
       },
+      "sector": "Distribution Services",
+      "pe": 9.74,
+      "eps": 0.97,
+      "roe": 33.15,
+      "debt_eq": 8.65,
+      "mcap": 10628799744.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2231,6 +2627,12 @@
         "r618": 1.79,
         "r786": 1.63
       },
+      "sector": "Electronic Technology",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.42,
+      "mcap": 511880023.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -2264,6 +2666,12 @@
         "r618": 5.81,
         "r786": 5.47
       },
+      "sector": "Technology Services",
+      "pe": 11.95,
+      "eps": 0.49,
+      "roe": 34.31,
+      "debt_eq": 4.03,
+      "mcap": 24917154231.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2297,6 +2705,12 @@
         "r618": 4.76,
         "r786": 4.31
       },
+      "sector": "Health Technology",
+      "pe": null,
+      "eps": -0.02,
+      "roe": -3.61,
+      "debt_eq": 0.2,
+      "mcap": 1067499995.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2330,6 +2744,12 @@
         "r618": 6.91,
         "r786": 6.53
       },
+      "sector": "Distribution Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.06,
+      "mcap": 14660567762.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2363,6 +2783,12 @@
         "r618": 11.16,
         "r786": 10.26
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.45,
+      "mcap": 19051292716.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2396,6 +2822,12 @@
         "r618": 2.09,
         "r786": 1.88
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.37,
+      "mcap": 3166034851.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -2429,6 +2861,12 @@
         "r618": 8.61,
         "r786": 7.91
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.06,
+      "mcap": 8188720853.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2462,6 +2900,12 @@
         "r618": 5.38,
         "r786": 4.8
       },
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1378439947.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -2495,6 +2939,12 @@
         "r618": 11.56,
         "r786": 11.02
       },
+      "sector": "Finance",
+      "pe": 7.8,
+      "eps": 1.43,
+      "roe": 21.93,
+      "debt_eq": 1.91,
+      "mcap": 31602053634.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2528,6 +2978,12 @@
         "r618": 11.78,
         "r786": 11.26
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.36,
+      "mcap": 65689974317.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2561,6 +3017,12 @@
         "r618": 130.66,
         "r786": 123.77
       },
+      "sector": "Communications",
+      "pe": 8.29,
+      "eps": 17.56,
+      "roe": 42.29,
+      "debt_eq": 0.7,
+      "mcap": 249608019518.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -2594,6 +3056,12 @@
         "r618": 6.78,
         "r786": 5.86
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -2627,6 +3095,12 @@
         "r618": 24.0,
         "r786": 22.68
       },
+      "sector": "Finance",
+      "pe": 8.72,
+      "eps": 2.65,
+      "roe": 22.2,
+      "debt_eq": 1.95,
+      "mcap": 29756895707.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2660,6 +3134,12 @@
         "r618": 21.34,
         "r786": 20.44
       },
+      "sector": "Finance",
+      "pe": 5.0,
+      "eps": 4.62,
+      "roe": 22.67,
+      "debt_eq": 0.44,
+      "mcap": 16724199280.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -2693,6 +3173,12 @@
         "r618": 3.04,
         "r786": 2.81
       },
+      "sector": "Consumer Non-Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 2.56,
+      "mcap": 1367398572.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2726,6 +3212,12 @@
         "r618": 39.74,
         "r786": 37.5
       },
+      "sector": "Process Industries",
+      "pe": 6.45,
+      "eps": 5.46,
+      "roe": 34.18,
+      "debt_eq": 0.0,
+      "mcap": 101159303935.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2759,6 +3251,12 @@
         "r618": 10.11,
         "r786": 9.43
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.09,
+      "mcap": 2429831259.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2792,6 +3290,12 @@
         "r618": 16.28,
         "r786": 15.28
       },
+      "sector": "Finance",
+      "pe": 17.37,
+      "eps": 0.82,
+      "roe": 28.66,
+      "debt_eq": 4.1,
+      "mcap": 7296053235.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2825,6 +3329,12 @@
         "r618": 22.07,
         "r786": 19.63
       },
+      "sector": "Retail Trade",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 856220268.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2858,6 +3368,12 @@
         "r618": 82.8,
         "r786": 80.03
       },
+      "sector": "Finance",
+      "pe": 11.2,
+      "eps": 7.58,
+      "roe": 17.65,
+      "debt_eq": 0.92,
+      "mcap": 173795534670.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -2891,6 +3407,12 @@
         "r618": 13.42,
         "r786": 12.7
       },
+      "sector": "Health Services",
+      "pe": 39.53,
+      "eps": 0.33,
+      "roe": 12.48,
+      "debt_eq": 0.99,
+      "mcap": 18641237074.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -2924,6 +3446,12 @@
         "r618": 6.31,
         "r786": 5.77
       },
+      "sector": "Finance",
+      "pe": 10.88,
+      "eps": 0.59,
+      "roe": 8.54,
+      "debt_eq": 1.78,
+      "mcap": 6523194528.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -2957,6 +3485,12 @@
         "r618": 11.0,
         "r786": 10.6
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 2016303657.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -2990,6 +3524,12 @@
         "r618": 30.48,
         "r786": 28.95
       },
+      "sector": "Consumer Non-Durables",
+      "pe": 8.41,
+      "eps": 3.94,
+      "roe": 70.6,
+      "debt_eq": 0.0,
+      "mcap": 100589996338.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -3023,6 +3563,12 @@
         "r618": 94.84,
         "r786": 89.64
       },
+      "sector": "Finance",
+      "pe": 5.23,
+      "eps": 18.73,
+      "roe": 49.66,
+      "debt_eq": 0.03,
+      "mcap": 100298811047.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3056,6 +3602,12 @@
         "r618": 10.37,
         "r786": 9.99
       },
+      "sector": "Transportation",
+      "pe": 14.2,
+      "eps": 0.81,
+      "roe": 17.27,
+      "debt_eq": 0.2,
+      "mcap": 2593671294.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -3089,6 +3641,12 @@
         "r618": 4.55,
         "r786": 4.01
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.15,
+      "mcap": 602500021.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -3122,6 +3680,12 @@
         "r618": 29.03,
         "r786": 27.43
       },
+      "sector": "Finance",
+      "pe": 7.35,
+      "eps": 4.09,
+      "roe": 30.86,
+      "debt_eq": 1.68,
+      "mcap": 45464999199.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3155,6 +3719,12 @@
         "r618": 4.34,
         "r786": 3.71
       },
+      "sector": "Technology Services",
+      "pe": 60.95,
+      "eps": 0.06,
+      "roe": 22.09,
+      "debt_eq": 0.05,
+      "mcap": 93271979.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -3188,6 +3758,12 @@
         "r618": 39.0,
         "r786": 34.16
       },
+      "sector": "Health Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 7948901634.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3221,6 +3797,12 @@
         "r618": 6.39,
         "r786": 5.97
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.01,
+      "mcap": 1499914160.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -3254,6 +3836,12 @@
         "r618": 20.02,
         "r786": 17.94
       },
+      "sector": "Miscellaneous",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 392841192.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -3287,6 +3875,12 @@
         "r618": 0.95,
         "r786": 0.87
       },
+      "sector": "Technology Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3320,6 +3914,12 @@
         "r618": 11.06,
         "r786": 6.24
       },
+      "sector": "Technology Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 3.74,
+      "mcap": 30656000000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3353,6 +3953,12 @@
         "r618": 787.19,
         "r786": 749.72
       },
+      "sector": "Industrial Services",
+      "pe": 5.29,
+      "eps": 134.33,
+      "roe": 30.43,
+      "debt_eq": 0.48,
+      "mcap": 84666934057.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3386,6 +3992,12 @@
         "r618": 2.83,
         "r786": 2.45
       },
+      "sector": "Consumer Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 615999985.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3419,6 +4031,12 @@
         "r618": 36.11,
         "r786": 33.42
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 10865451180.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -3452,6 +4070,12 @@
         "r618": 4.92,
         "r786": 4.6
       },
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 291499996.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -3485,6 +4109,12 @@
         "r618": 15.25,
         "r786": 14.63
       },
+      "sector": "Process Industries",
+      "pe": 18.68,
+      "eps": 0.78,
+      "roe": 11.42,
+      "debt_eq": 0.27,
+      "mcap": 16352280087.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3518,6 +4148,12 @@
         "r618": 22.29,
         "r786": 21.08
       },
+      "sector": "Consumer Non-Durables",
+      "pe": 11.0,
+      "eps": 1.82,
+      "roe": 31.86,
+      "debt_eq": 0.91,
+      "mcap": 29051174744.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3551,6 +4187,12 @@
         "r618": 16.79,
         "r786": 16.12
       },
+      "sector": "Technology Services",
+      "pe": 17.12,
+      "eps": 1.04,
+      "roe": 41.65,
+      "debt_eq": 0.44,
+      "mcap": 60840506313.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -3584,6 +4226,12 @@
         "r618": 11.11,
         "r786": 10.12
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 2725494778.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3617,6 +4265,12 @@
         "r618": 34.26,
         "r786": 31.51
       },
+      "sector": "Producer Manufacturing",
+      "pe": 30.85,
+      "eps": 1.0,
+      "roe": 2.56,
+      "debt_eq": 0.81,
+      "mcap": 2654166779.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3650,6 +4304,12 @@
         "r618": 4.98,
         "r786": 4.52
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 5.3,
+      "mcap": 1992000008.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3683,6 +4343,12 @@
         "r618": 45.51,
         "r786": 36.58
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.2,
+      "mcap": 2049955425.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3716,6 +4382,12 @@
         "r618": 1.51,
         "r786": 1.43
       },
+      "sector": "Distribution Services",
+      "pe": null,
+      "eps": -0.09,
+      "roe": -155.45,
+      "debt_eq": 0.67,
+      "mcap": 64089151.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -3749,6 +4421,12 @@
         "r618": 24.44,
         "r786": 23.37
       },
+      "sector": "Consumer Durables",
+      "pe": 4.89,
+      "eps": 4.76,
+      "roe": 15.84,
+      "debt_eq": 0.53,
+      "mcap": 15204351884.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3782,6 +4460,12 @@
         "r618": 62.38,
         "r786": 59.15
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.28,
+      "mcap": 21142523717.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3815,6 +4499,12 @@
         "r618": 1.2,
         "r786": 1.07
       },
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 176540005.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3848,6 +4538,12 @@
         "r618": 2.07,
         "r786": 1.91
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.33,
+      "mcap": 717499983.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -3881,6 +4577,12 @@
         "r618": 3.69,
         "r786": 3.5
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 4728047353.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3914,6 +4616,12 @@
         "r618": 14.56,
         "r786": 13.64
       },
+      "sector": "Utilities",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 2.74,
+      "mcap": 17512980931.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3947,6 +4655,12 @@
         "r618": 7.01,
         "r786": 6.22
       },
+      "sector": "Distribution Services",
+      "pe": null,
+      "eps": -0.06,
+      "roe": -2.85,
+      "debt_eq": 0.31,
+      "mcap": 954774207.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -3980,6 +4694,12 @@
         "r618": 51.08,
         "r786": 49.07
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": -4.91,
+      "roe": -24.62,
+      "debt_eq": 1.3,
+      "mcap": 8052677102.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -4013,6 +4733,12 @@
         "r618": 10.79,
         "r786": 9.31
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 641629986.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -4046,6 +4772,12 @@
         "r618": 14.01,
         "r786": 13.12
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.53,
+      "mcap": 5306204699.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -4079,6 +4811,12 @@
         "r618": 27.47,
         "r786": 26.3
       },
+      "sector": "Producer Manufacturing",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.52,
+      "mcap": 1403974953.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4112,6 +4850,12 @@
         "r618": 9.31,
         "r786": 8.6
       },
+      "sector": "Finance",
+      "pe": 20.45,
+      "eps": 0.42,
+      "roe": null,
+      "debt_eq": 5.63,
+      "mcap": 18009348009.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4145,6 +4889,12 @@
         "r618": 0.21,
         "r786": 0.2
       },
+      "sector": "Distribution Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 64956139.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4178,6 +4928,12 @@
         "r618": 125.84,
         "r786": 111.59
       },
+      "sector": "Consumer Non-Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.05,
+      "mcap": 2882470841.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -4211,6 +4967,12 @@
         "r618": 18.31,
         "r786": 17.3
       },
+      "sector": "Consumer Non-Durables",
+      "pe": 13.05,
+      "eps": 1.66,
+      "roe": 59.23,
+      "debt_eq": 0.91,
+      "mcap": 45158234751.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -4244,6 +5006,12 @@
         "r618": 12.85,
         "r786": 12.3
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 3778075330.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -4277,6 +5045,12 @@
         "r618": 6.57,
         "r786": 5.92
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 4723938114.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4310,6 +5084,12 @@
         "r618": 7.46,
         "r786": 6.86
       },
+      "sector": "Commercial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.43,
+      "mcap": 1609586140.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -4343,6 +5123,12 @@
         "r618": 0.5,
         "r786": 0.48
       },
+      "sector": "Finance",
+      "pe": 3.34,
+      "eps": 7.93,
+      "roe": 27.54,
+      "debt_eq": 1.12,
+      "mcap": 14128250171.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -4376,6 +5162,12 @@
         "r618": 15.52,
         "r786": 14.13
       },
+      "sector": "Health Services",
+      "pe": 22.29,
+      "eps": 0.59,
+      "roe": 23.39,
+      "debt_eq": 0.0,
+      "mcap": 3971999931.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4409,6 +5201,12 @@
         "r618": 13.86,
         "r786": 13.04
       },
+      "sector": "Finance",
+      "pe": 3.64,
+      "eps": 3.64,
+      "roe": 25.59,
+      "debt_eq": 1.04,
+      "mcap": 23597999382.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4442,6 +5240,12 @@
         "r618": 8.71,
         "r786": 7.96
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 355459514.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4475,6 +5279,12 @@
         "r618": 77.9,
         "r786": 73.05
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 87435370655.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4508,6 +5318,12 @@
         "r618": 13.68,
         "r786": 12.97
       },
+      "sector": "Retail Trade",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 5060000000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4541,6 +5357,12 @@
         "r618": 17.14,
         "r786": 16.25
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.11,
+      "mcap": 7891966226.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4574,6 +5396,12 @@
         "r618": 2.4,
         "r786": 2.27
       },
+      "sector": "Technology Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 84086513.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -4607,6 +5435,12 @@
         "r618": 22.97,
         "r786": 20.78
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 3328087543.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -4640,6 +5474,12 @@
         "r618": 22.48,
         "r786": 21.48
       },
+      "sector": "Technology Services",
+      "pe": 34.79,
+      "eps": 0.69,
+      "roe": 26.35,
+      "debt_eq": 0.04,
+      "mcap": 87609163818.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -4673,6 +5513,12 @@
         "r618": 19.48,
         "r786": 18.39
       },
+      "sector": "Consumer Services",
+      "pe": 23.34,
+      "eps": 0.84,
+      "roe": 29.13,
+      "debt_eq": 1.07,
+      "mcap": 14321065363.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4706,6 +5552,12 @@
         "r618": 16.21,
         "r786": 14.8
       },
+      "sector": "Consumer Services",
+      "pe": 12.01,
+      "eps": 1.28,
+      "roe": 32.52,
+      "debt_eq": 0.26,
+      "mcap": 12244320030.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -4739,6 +5591,12 @@
         "r618": 11.39,
         "r786": 10.09
       },
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": -0.01,
+      "roe": -0.45,
+      "debt_eq": 0.0,
+      "mcap": 151520004.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4772,6 +5630,12 @@
         "r618": 46.5,
         "r786": 45.03
       },
+      "sector": "Finance",
+      "pe": 4.17,
+      "eps": 10.95,
+      "roe": 37.43,
+      "debt_eq": 0.4,
+      "mcap": 68399997711.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4805,6 +5669,12 @@
         "r618": 29.89,
         "r786": 27.69
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 6609200020.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4838,6 +5708,12 @@
         "r618": 83.78,
         "r786": 79.92
       },
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 3.54,
+      "mcap": 4513301685.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4871,6 +5747,12 @@
         "r618": 49.63,
         "r786": 41.92
       },
+      "sector": "Consumer Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 285693755.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -4904,6 +5786,12 @@
         "r618": 20.17,
         "r786": 17.5
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1747708820.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4937,6 +5825,12 @@
         "r618": 266.31,
         "r786": 239.35
       },
+      "sector": "Health Technology",
+      "pe": 34.98,
+      "eps": 6.23,
+      "roe": null,
+      "debt_eq": 1.25,
+      "mcap": 10962500000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -4970,6 +5864,12 @@
         "r618": 7.85,
         "r786": 6.9
       },
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5003,6 +5903,12 @@
         "r618": 7.8,
         "r786": 7.49
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.28,
+      "mcap": 686722489.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5036,6 +5942,12 @@
         "r618": 26.04,
         "r786": 24.7
       },
+      "sector": "Finance",
+      "pe": 4.66,
+      "eps": 5.21,
+      "roe": null,
+      "debt_eq": 1.29,
+      "mcap": 28745796260.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5069,6 +5981,12 @@
         "r618": 35.64,
         "r786": 34.04
       },
+      "sector": "Consumer Services",
+      "pe": 19.76,
+      "eps": 1.84,
+      "roe": 55.24,
+      "debt_eq": 1.8,
+      "mcap": 21050384407.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5102,6 +6020,12 @@
         "r618": 321.64,
         "r786": 285.12
       },
+      "sector": "Health Technology",
+      "pe": 13.16,
+      "eps": 22.78,
+      "roe": null,
+      "debt_eq": 0.07,
+      "mcap": 6984250000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5135,6 +6059,12 @@
         "r618": 31.84,
         "r786": 28.83
       },
+      "sector": "Finance",
+      "pe": 17.17,
+      "eps": 1.75,
+      "roe": 22.24,
+      "debt_eq": 0.19,
+      "mcap": 518315301.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5168,6 +6098,12 @@
         "r618": 2.44,
         "r786": 2.36
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 156201519.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5201,6 +6137,12 @@
         "r618": 2.55,
         "r786": 2.36
       },
+      "sector": "Health Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 329973622.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5234,6 +6176,12 @@
         "r618": 101.28,
         "r786": 96.41
       },
+      "sector": "Health Technology",
+      "pe": 14.59,
+      "eps": 6.46,
+      "roe": 17.47,
+      "debt_eq": 1.67,
+      "mcap": 15984545089.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5267,6 +6215,12 @@
         "r618": 23.8,
         "r786": 21.3
       },
+      "sector": "Finance",
+      "pe": 11.3,
+      "eps": 1.94,
+      "roe": 24.25,
+      "debt_eq": 0.16,
+      "mcap": 873600006.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5300,6 +6254,12 @@
         "r618": 47.25,
         "r786": 43.27
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 2.19,
+      "mcap": 2640000000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5333,6 +6293,12 @@
         "r618": 3.09,
         "r786": 2.9
       },
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 730521515.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5366,6 +6332,12 @@
         "r618": 0.13,
         "r786": 0.12
       },
+      "sector": "Communications",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5399,6 +6371,12 @@
         "r618": 0.65,
         "r786": 0.63
       },
+      "sector": "Industrial Services",
+      "pe": 3.4,
+      "eps": 10.6,
+      "roe": 34.43,
+      "debt_eq": 0.71,
+      "mcap": 17459990682.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -5432,6 +6410,12 @@
         "r618": 54.14,
         "r786": 46.16
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.08,
+      "mcap": 1167039946.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5465,6 +6449,12 @@
         "r618": 33.06,
         "r786": 30.35
       },
+      "sector": "Producer Manufacturing",
+      "pe": 5.1,
+      "eps": 6.79,
+      "roe": 34.01,
+      "debt_eq": 0.78,
+      "mcap": 5136149889.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5498,6 +6488,12 @@
         "r618": 26.23,
         "r786": 24.59
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 22770891705.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5531,6 +6527,12 @@
         "r618": 29.46,
         "r786": 26.43
       },
+      "sector": "Finance",
+      "pe": 10.43,
+      "eps": 2.93,
+      "roe": 44.98,
+      "debt_eq": 0.0,
+      "mcap": 326143994.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5564,6 +6566,12 @@
         "r618": 107.46,
         "r786": 102.86
       },
+      "sector": "Producer Manufacturing",
+      "pe": 13.23,
+      "eps": 8.36,
+      "roe": 25.94,
+      "debt_eq": 1.17,
+      "mcap": 237468484131.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5597,6 +6605,12 @@
         "r618": 27.33,
         "r786": 25.32
       },
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 6725249863.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5630,6 +6644,12 @@
         "r618": 13.89,
         "r786": 12.85
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.01,
+      "mcap": 1677292502.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5663,6 +6683,12 @@
         "r618": 30.57,
         "r786": 29.05
       },
+      "sector": "Transportation",
+      "pe": 13.5,
+      "eps": 2.16,
+      "roe": 81.7,
+      "debt_eq": 0.0,
+      "mcap": 86882418881.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5696,6 +6722,12 @@
         "r618": 22.65,
         "r786": 21.6
       },
+      "sector": "Consumer Non-Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 6256956526.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5729,6 +6761,12 @@
         "r618": 86.37,
         "r786": 80.89
       },
+      "sector": "Non-Energy Minerals",
+      "pe": 6.94,
+      "eps": 11.84,
+      "roe": 51.28,
+      "debt_eq": 0.02,
+      "mcap": 21530070152.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5762,6 +6800,12 @@
         "r618": 10.58,
         "r786": 9.99
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 9920000076.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -5795,6 +6839,12 @@
         "r618": 302.06,
         "r786": 285.77
       },
+      "sector": "Non-Energy Minerals",
+      "pe": 7.33,
+      "eps": 37.55,
+      "roe": 55.06,
+      "debt_eq": 0.01,
+      "mcap": 114757505035.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5828,6 +6878,12 @@
         "r618": 61.05,
         "r786": 56.46
       },
+      "sector": "Process Industries",
+      "pe": 12.07,
+      "eps": 4.58,
+      "roe": 42.09,
+      "debt_eq": 1.26,
+      "mcap": 22580000305.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5861,6 +6917,12 @@
         "r618": 0.64,
         "r786": 0.63
       },
+      "sector": "Finance",
+      "pe": 6.66,
+      "eps": 5.21,
+      "roe": null,
+      "debt_eq": 1.29,
+      "mcap": 28745796495.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5894,6 +6956,12 @@
         "r618": 4.03,
         "r786": 3.59
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": -0.07,
+      "roe": -7.0,
+      "debt_eq": 0.04,
+      "mcap": 71599998.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5927,6 +6995,12 @@
         "r618": 83.97,
         "r786": 75.72
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": -0.51,
+      "roe": -1.92,
+      "debt_eq": 1.85,
+      "mcap": 1835923384.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5960,6 +7034,12 @@
         "r618": 4.25,
         "r786": 3.97
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 51975000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -5993,6 +7073,12 @@
         "r618": 19.71,
         "r786": 18.89
       },
+      "sector": "Consumer Non-Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 2.25,
+      "mcap": 7536000061.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6026,6 +7112,12 @@
         "r618": 301.8,
         "r786": 262.33
       },
+      "sector": "Distribution Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.8,
+      "mcap": 26540813626.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6059,6 +7151,12 @@
         "r618": 0.06,
         "r786": 0.06
       },
+      "sector": "Commercial Services",
+      "pe": 31.05,
+      "eps": 0.1,
+      "roe": 9.42,
+      "debt_eq": 0.0,
+      "mcap": 330033006.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6092,6 +7190,12 @@
         "r618": 40.69,
         "r786": 38.41
       },
+      "sector": "Process Industries",
+      "pe": 8.28,
+      "eps": 4.91,
+      "roe": null,
+      "debt_eq": 0.1,
+      "mcap": 4458797042.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6125,6 +7229,12 @@
         "r618": 61.21,
         "r786": 56.28
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 896000000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6158,6 +7268,12 @@
         "r618": 33.77,
         "r786": 32.15
       },
+      "sector": "Transportation",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 10277999496.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6191,6 +7307,12 @@
         "r618": 233.95,
         "r786": 208.46
       },
+      "sector": "Consumer Non-Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 6117009403.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -6224,6 +7346,12 @@
         "r618": 1.93,
         "r786": 1.79
       },
+      "sector": "Technology Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6257,6 +7385,12 @@
         "r618": 19.45,
         "r786": 17.94
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.74,
+      "mcap": 801600581.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6290,6 +7424,12 @@
         "r618": 54.87,
         "r786": 51.85
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 10573125297.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6323,6 +7463,12 @@
         "r618": 1.0,
         "r786": 0.99
       },
+      "sector": "Finance",
+      "pe": 4.41,
+      "eps": 11.6,
+      "roe": 16.72,
+      "debt_eq": 0.23,
+      "mcap": 33208921276.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -6356,6 +7502,12 @@
         "r618": 50.14,
         "r786": 47.0
       },
+      "sector": "Utilities",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.22,
+      "mcap": 6586634509.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6389,6 +7541,12 @@
         "r618": 53.93,
         "r786": 51.98
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 121747499390.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -6422,6 +7580,12 @@
         "r618": 16.28,
         "r786": 15.35
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.3,
+      "mcap": 3973950415.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -6455,6 +7619,12 @@
         "r618": 127.22,
         "r786": 112.87
       },
+      "sector": "Retail Trade",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 3985825552.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6488,6 +7658,12 @@
         "r618": 320.44,
         "r786": 294.74
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.02,
+      "mcap": 16820799561.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6521,6 +7697,12 @@
         "r618": 61.58,
         "r786": 53.86
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.32,
+      "mcap": 686700016.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6554,6 +7736,12 @@
         "r618": 174.93,
         "r786": 161.33
       },
+      "sector": "Non-Energy Minerals",
+      "pe": 6.18,
+      "eps": 26.61,
+      "roe": 71.67,
+      "debt_eq": 0.09,
+      "mcap": 15888000000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6587,6 +7775,12 @@
         "r618": 38.5,
         "r786": 34.37
       },
+      "sector": "Consumer Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1419377550.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6620,6 +7814,12 @@
         "r618": 0.12,
         "r786": 0.12
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 2400059426.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -6653,6 +7853,12 @@
         "r618": 240.79,
         "r786": 221.98
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.03,
+      "mcap": 1637460022.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -6686,6 +7892,12 @@
         "r618": 136.31,
         "r786": 118.59
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1366389943.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6719,6 +7931,12 @@
         "r618": 16.45,
         "r786": 15.49
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1900000000.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -6752,6 +7970,12 @@
         "r618": 42.48,
         "r786": 39.1
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.84,
+      "mcap": 865799973.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -6785,6 +8009,12 @@
         "r618": 37.47,
         "r786": 33.54
       },
+      "sector": "Retail Trade",
+      "pe": 10.09,
+      "eps": 3.17,
+      "roe": 85.63,
+      "debt_eq": 0.35,
+      "mcap": 3008437514.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6818,6 +8048,12 @@
         "r618": 143.16,
         "r786": 133.41
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 2.59,
+      "mcap": 14152000427.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6851,6 +8087,12 @@
         "r618": 44.18,
         "r786": 42.34
       },
+      "sector": "Finance",
+      "pe": 4.13,
+      "eps": 11.34,
+      "roe": 16.6,
+      "debt_eq": 0.23,
+      "mcap": 33208921004.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -6884,6 +8126,12 @@
         "r618": 89.21,
         "r786": 78.12
       },
+      "sector": "Consumer Services",
+      "pe": 104.89,
+      "eps": 0.87,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1092719971.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6917,6 +8165,12 @@
         "r618": 44.11,
         "r786": 41.15
       },
+      "sector": "Commercial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6950,6 +8204,12 @@
         "r618": 10.35,
         "r786": 9.72
       },
+      "sector": "Distribution Services",
+      "pe": 9.67,
+      "eps": 1.05,
+      "roe": 36.87,
+      "debt_eq": 1.51,
+      "mcap": 249485002.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -6983,6 +8243,12 @@
         "r618": 0.11,
         "r786": 0.1
       },
+      "sector": "Retail Trade",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 3.0,
+      "mcap": 2638366303.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7016,6 +8282,12 @@
         "r618": 9.21,
         "r786": 8.74
       },
+      "sector": "Health Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7049,6 +8321,12 @@
         "r618": 14.03,
         "r786": 13.17
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 15972000504.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7082,6 +8360,12 @@
         "r618": 173.86,
         "r786": 161.31
       },
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1340471955.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7115,6 +8399,12 @@
         "r618": 121.98,
         "r786": 113.06
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -7148,6 +8438,12 @@
         "r618": 184.84,
         "r786": 168.62
       },
+      "sector": "Health Technology",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.43,
+      "mcap": 4292159912.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7181,6 +8477,12 @@
         "r618": 217.62,
         "r786": 197.12
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 1361501444.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7214,6 +8516,12 @@
         "r618": 58.63,
         "r786": 55.54
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7247,6 +8555,12 @@
         "r618": 326.74,
         "r786": 314.98
       },
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.03,
+      "mcap": 8492250128.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -7280,6 +8594,12 @@
         "r618": 22.1,
         "r786": 21.29
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 670500011.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7313,6 +8633,12 @@
         "r618": 202.82,
         "r786": 186.19
       },
+      "sector": "Distribution Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 2000544074.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7346,6 +8672,12 @@
         "r618": 461.98,
         "r786": 438.05
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 2997959991.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7379,6 +8711,12 @@
         "r618": 478.68,
         "r786": 448.47
       },
+      "sector": "Commercial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 43496560618.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7412,6 +8750,12 @@
         "r618": 0.79,
         "r786": 0.77
       },
+      "sector": "Distribution Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 15800000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7445,6 +8789,12 @@
         "r618": 503.32,
         "r786": 471.6
       },
+      "sector": "Health Technology",
+      "pe": 12.91,
+      "eps": 36.26,
+      "roe": 41.6,
+      "debt_eq": 0.14,
+      "mcap": 6929848435.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7478,6 +8828,12 @@
         "r618": 284.52,
         "r786": 263.18
       },
+      "sector": "Finance",
+      "pe": 196.68,
+      "eps": 1.41,
+      "roe": 9.97,
+      "debt_eq": 0.08,
+      "mcap": 1450747896.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7511,6 +8867,12 @@
         "r618": 119.31,
         "r786": 111.79
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1675470016.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7544,6 +8906,12 @@
         "r618": 236.62,
         "r786": 222.57
       },
+      "sector": "Health Technology",
+      "pe": 12.26,
+      "eps": 16.92,
+      "roe": 30.52,
+      "debt_eq": 0.78,
+      "mcap": 2482200073.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7577,6 +8945,12 @@
         "r618": 195.79,
         "r786": 176.98
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1104480011.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7610,6 +8984,12 @@
         "r618": 84.25,
         "r786": 78.06
       },
+      "sector": "Finance",
+      "pe": 16.02,
+      "eps": 5.08,
+      "roe": 33.26,
+      "debt_eq": 0.02,
+      "mcap": 244410004.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -7643,6 +9023,12 @@
         "r618": 194.72,
         "r786": 171.53
       },
+      "sector": "Finance",
+      "pe": 23.87,
+      "eps": 8.65,
+      "roe": 8.69,
+      "debt_eq": 0.0,
+      "mcap": 517724991.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7676,6 +9062,12 @@
         "r618": 20.05,
         "r786": 18.74
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 5038324280.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7709,6 +9101,12 @@
         "r618": 3.73,
         "r786": 3.41
       },
+      "sector": "Communications",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 8828498294.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7742,6 +9140,12 @@
         "r618": 245.32,
         "r786": 230.45
       },
+      "sector": "Retail Trade",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 1.1,
+      "mcap": 4016949883.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -7775,6 +9179,12 @@
         "r618": 546.14,
         "r786": 496.16
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 3714000092.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7808,6 +9218,12 @@
         "r618": 1460.46,
         "r786": 1317.33
       },
+      "sector": "Health Technology",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.01,
+      "mcap": 6087800293.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7841,6 +9257,12 @@
         "r618": 12.63,
         "r786": 10.35
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 91000000.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -7874,6 +9296,12 @@
         "r618": 27.69,
         "r786": 24.76
       },
+      "sector": "Finance",
+      "pe": 2.6,
+      "eps": 13.09,
+      "roe": 23.9,
+      "debt_eq": 0.7,
+      "mcap": 6009999495.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -7907,6 +9335,12 @@
         "r618": 1.39,
         "r786": 1.29
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 19043202.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7940,6 +9374,12 @@
         "r618": 712.76,
         "r786": 667.57
       },
+      "sector": "Health Technology",
+      "pe": 120.22,
+      "eps": 6.24,
+      "roe": 1.2,
+      "debt_eq": 0.74,
+      "mcap": 8451330185.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -7973,6 +9413,12 @@
         "r618": 50.76,
         "r786": 50.43
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 2649625015.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8006,6 +9452,12 @@
         "r618": 1.6,
         "r786": 1.57
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.84,
+      "mcap": 39445000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8039,6 +9491,12 @@
         "r618": 102.3,
         "r786": 62.15
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -8072,6 +9530,12 @@
         "r618": 355.17,
         "r786": 336.18
       },
+      "sector": "Consumer Non-Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 2153759949.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": false,
@@ -8105,6 +9569,12 @@
         "r618": 9.52,
         "r786": 9.0
       },
+      "sector": "Consumer Non-Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8138,6 +9608,12 @@
         "r618": 7.71,
         "r786": 7.61
       },
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8171,6 +9647,12 @@
         "r618": 56.63,
         "r786": 47.56
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 425382175.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -8204,6 +9686,12 @@
         "r618": 93.09,
         "r786": 89.58
       },
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8222,12 +9710,12 @@
       "close": 5.64,
       "change_pct": -2.42,
       "volume": 1,
-      "sma20": 5.64,
-      "sma50": 5.42,
+      "sma20": 5.65,
+      "sma50": 5.41,
       "sma100": 5.33,
       "sma200": 5.29,
-      "rsi14": 54.45,
-      "vol_ratio": 0.45,
+      "rsi14": 54.02,
+      "vol_ratio": 0.37,
       "fib": {
         "high": 5.64,
         "low": 5.51,
@@ -8237,6 +9725,12 @@
         "r618": 5.56,
         "r786": 5.54
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": -0.09,
+      "roe": -37.41,
+      "debt_eq": 0.0,
+      "mcap": 49997000.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -8270,6 +9764,12 @@
         "r618": 60.52,
         "r786": 47.1
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 955199982.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8295,6 +9795,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8320,6 +9826,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8345,6 +9857,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8370,6 +9888,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8388,13 +9912,19 @@
       "close": 2.12,
       "change_pct": 0.0,
       "volume": 0,
-      "sma20": 1.82,
-      "sma50": 1.52,
-      "sma100": 1.39,
+      "sma20": 1.78,
+      "sma50": 1.51,
+      "sma100": 1.38,
       "sma200": 1.28,
       "rsi14": 86.62,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 48653999.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -8420,6 +9950,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8445,6 +9981,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Transportation",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8478,6 +10020,12 @@
         "r618": 9.32,
         "r786": 9.03
       },
+      "sector": "Finance",
+      "pe": 1.8,
+      "eps": 4.82,
+      "roe": 29.83,
+      "debt_eq": 0.0,
+      "mcap": 1623749971.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8503,6 +10051,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8528,6 +10082,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8553,6 +10113,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8586,6 +10152,12 @@
         "r618": 86.79,
         "r786": 82.92
       },
+      "sector": "Producer Manufacturing",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 4679097773.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8611,6 +10183,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8636,6 +10214,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8661,6 +10245,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8686,6 +10276,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Utilities",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8704,10 +10300,10 @@
       "close": 8.92,
       "change_pct": -0.89,
       "volume": 0,
-      "sma20": 8.98,
+      "sma20": 8.97,
       "sma50": 8.95,
       "sma100": 8.92,
-      "sma200": 8.48,
+      "sma200": 8.49,
       "rsi14": 45.37,
       "vol_ratio": 0.0,
       "fib": {
@@ -8719,6 +10315,12 @@
         "r618": 8.86,
         "r786": 8.79
       },
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 18313469567.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8744,6 +10346,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Transportation",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8769,6 +10377,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8787,11 +10401,11 @@
       "close": 41.28,
       "change_pct": 5.25,
       "volume": 0,
-      "sma20": 39.53,
-      "sma50": 38.3,
-      "sma100": 37.53,
-      "sma200": 37.89,
-      "rsi14": 66.83,
+      "sma20": 39.63,
+      "sma50": 38.71,
+      "sma100": 37.62,
+      "sma200": 37.95,
+      "rsi14": 60.37,
       "vol_ratio": 0.0,
       "fib": {
         "high": 44.2,
@@ -8802,6 +10416,12 @@
         "r618": 37.56,
         "r786": 35.76
       },
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 324684877.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -8827,6 +10447,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8845,13 +10471,19 @@
       "close": 9.78,
       "change_pct": 0.0,
       "volume": 0,
-      "sma20": 11.08,
-      "sma50": 12.99,
-      "sma100": 12.91,
+      "sma20": 11.24,
+      "sma50": 13.08,
+      "sma100": 12.95,
       "sma200": 12.18,
       "rsi14": 25.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Process Industries",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.88,
+      "mcap": 81369595.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8877,6 +10509,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8896,10 +10534,10 @@
       "change_pct": 5.26,
       "volume": 0,
       "sma20": 1.35,
-      "sma50": 1.25,
+      "sma50": 1.24,
       "sma100": 1.15,
       "sma200": 1.29,
-      "rsi14": 63.14,
+      "rsi14": 63.51,
       "vol_ratio": 0.0,
       "fib": {
         "high": 1.4,
@@ -8910,6 +10548,12 @@
         "r618": 1.36,
         "r786": 1.34
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 44478982982.0,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -8935,6 +10579,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -8968,6 +10618,12 @@
         "r618": 0.04,
         "r786": 0.04
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -8993,6 +10649,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9011,11 +10673,11 @@
       "close": 15.76,
       "change_pct": -16.66,
       "volume": 0,
-      "sma20": 17.63,
-      "sma50": 17.87,
-      "sma100": 17.38,
-      "sma200": 16.4,
-      "rsi14": 40.61,
+      "sma20": 17.61,
+      "sma50": 17.93,
+      "sma100": 17.37,
+      "sma200": 16.39,
+      "rsi14": 40.33,
       "vol_ratio": 0.0,
       "fib": {
         "high": 18.91,
@@ -9026,6 +10688,12 @@
         "r618": 16.96,
         "r786": 16.43
       },
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 8.61,
+      "mcap": 788000011.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9059,6 +10727,12 @@
         "r618": 1251.91,
         "r786": 1251.07
       },
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": 24448582708.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": true,
@@ -9084,6 +10758,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Consumer Durables",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9109,6 +10789,12 @@
       "rsi14": 100.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Process Industries",
+      "pe": 0.87,
+      "eps": 14.46,
+      "roe": 41.29,
+      "debt_eq": 1.19,
+      "mcap": 941924978.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9134,6 +10820,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9159,6 +10851,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9184,6 +10882,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Finance",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9209,6 +10913,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9227,7 +10937,7 @@
       "close": 4.69,
       "change_pct": -16.55,
       "volume": 0,
-      "sma20": 4.57,
+      "sma20": 4.7,
       "sma50": 4.52,
       "sma100": 4.61,
       "sma200": 4.65,
@@ -9242,8 +10952,14 @@
         "r618": 5.05,
         "r786": 4.89
       },
+      "sector": "Industrial Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.0,
+      "mcap": 1545654523.0,
       "signals": {
-        "above_sma20": true,
+        "above_sma20": false,
         "above_sma50": true,
         "above_sma100": true,
         "above_sma200": true,
@@ -9267,6 +10983,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9292,6 +11014,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9317,6 +11045,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9342,6 +11076,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9367,6 +11107,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Transportation",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9392,6 +11138,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9412,9 +11164,9 @@
       "volume": 0,
       "sma20": 2.85,
       "sma50": 2.53,
-      "sma100": 2.26,
+      "sma100": 2.25,
       "sma200": 2.01,
-      "rsi14": 43.55,
+      "rsi14": 43.37,
       "vol_ratio": 0.0,
       "fib": {
         "high": 3.03,
@@ -9425,9 +11177,15 @@
         "r618": 2.72,
         "r786": 2.64
       },
+      "sector": "Finance",
+      "pe": 5.28,
+      "eps": 25.44,
+      "roe": 4.06,
+      "debt_eq": 0.38,
+      "mcap": 4606673635.0,
       "signals": {
         "above_sma20": false,
-        "above_sma50": false,
+        "above_sma50": true,
         "above_sma100": true,
         "above_sma200": true,
         "rsi_oversold": false,
@@ -9450,6 +11208,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9475,6 +11239,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Non-Energy Minerals",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9494,8 +11264,8 @@
       "change_pct": 2.9,
       "volume": 0,
       "sma20": 1.53,
-      "sma50": 1.72,
-      "sma100": 1.81,
+      "sma50": 1.73,
+      "sma100": 1.82,
       "sma200": 1.86,
       "rsi14": 45.07,
       "vol_ratio": 0.0,
@@ -9508,6 +11278,12 @@
         "r618": 1.25,
         "r786": 1.21
       },
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": 0.02,
+      "mcap": 5275981176.0,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9533,6 +11309,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": null,
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9551,13 +11333,19 @@
       "close": 10.0,
       "change_pct": 45.99,
       "volume": 0,
-      "sma20": 7.95,
-      "sma50": 7.22,
-      "sma100": 6.69,
-      "sma200": 6.58,
+      "sma20": 7.79,
+      "sma50": 7.14,
+      "sma100": 6.65,
+      "sma200": 6.56,
       "rsi14": 99.48,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Consumer Services",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": true,
         "above_sma50": true,
@@ -9583,6 +11371,12 @@
       "rsi14": 50.0,
       "vol_ratio": 0.0,
       "fib": null,
+      "sector": "Producer Manufacturing",
+      "pe": null,
+      "eps": null,
+      "roe": null,
+      "debt_eq": null,
+      "mcap": null,
       "signals": {
         "above_sma20": false,
         "above_sma50": false,
@@ -9624,21 +11418,21 @@
     {
       "code": "GOLD",
       "name": "الذهب العالمي (الأونصة)",
-      "ounce_usd": 3638.8,
-      "change_pct": 0.87,
+      "ounce_usd": 3635.8,
+      "change_pct": 0.79,
       "date": "2026-12-23",
-      "gram_egp": 6299.91,
-      "karat_24_egp": 6299.91,
-      "karat_21_egp": 5512.42,
-      "karat_18_egp": 4724.94
+      "gram_egp": 6294.72,
+      "karat_24_egp": 6294.72,
+      "karat_21_egp": 5507.88,
+      "karat_18_egp": 4721.04
     },
     {
       "code": "SILVER",
       "name": "الفضة العالمية (الأونصة)",
-      "ounce_usd": 42.2,
-      "change_pct": 3.0,
+      "ounce_usd": 42.15,
+      "change_pct": 2.86,
       "date": "2026-12-23",
-      "gram_egp": 73.07
+      "gram_egp": 72.97
     }
   ]
 }
