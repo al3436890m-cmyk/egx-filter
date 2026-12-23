@@ -52,6 +52,18 @@ METAL_TICKERS = [
 TROY_OUNCE_GRAMS = 31.1035
 
 
+def safe_round(v, digits=2):
+    try:
+        if v is None:
+            return None
+        f = float(v)
+        if f != f:  # NaN
+            return None
+        return round(f, digits)
+    except Exception:
+        return None
+
+
 def compute_fibonacci(high_v, low_v):
     if high_v is None or low_v is None:
         return None
@@ -91,6 +103,12 @@ def fetch_all_egx_from_tradingview():
             "relative_volume_10d_calc",
             "High.3M",
             "Low.3M",
+            "sector",
+            "price_earnings_ttm",
+            "earnings_per_share_basic_ttm",
+            "return_on_equity",
+            "debt_to_equity",
+            "market_cap_basic",
         ],
         "sort": {"sortBy": "volume", "sortOrder": "desc"},
         "range": [0, 500],
@@ -114,6 +132,12 @@ def fetch_all_egx_from_tradingview():
         if len(d) < 13:
             continue
         sym, desc, close_v, chg_v, vol_v, sma20_v, sma50_v, sma100_v, sma200_v, rsi_v, rel_vol_v, high3m_v, low3m_v = d[:13]
+        sector_v = d[13] if len(d) > 13 else None
+        pe_v = d[14] if len(d) > 14 else None
+        eps_v = d[15] if len(d) > 15 else None
+        roe_v = d[16] if len(d) > 16 else None
+        debt_eq_v = d[17] if len(d) > 17 else None
+        mcap_v = d[18] if len(d) > 18 else None
         if close_v is None:
             continue
         close_f = float(close_v)
@@ -141,6 +165,12 @@ def fetch_all_egx_from_tradingview():
             "rsi14": round(rsi_f, 2),
             "vol_ratio": round(vr_f, 2),
             "fib": compute_fibonacci(high3m_v, low3m_v),
+            "sector": str(sector_v) if sector_v else None,
+            "pe": safe_round(pe_v, 2),
+            "eps": safe_round(eps_v, 2),
+            "roe": safe_round(roe_v, 2),
+            "debt_eq": safe_round(debt_eq_v, 2),
+            "mcap": safe_round(mcap_v, 0),
             "signals": {
                 "above_sma20": close_f > sma20_f,
                 "above_sma50": (close_f > sma50_f) if sma50_f is not None else False,
@@ -204,12 +234,18 @@ def fetch_fallback_yfinance():
                 "change_pct": round(chg, 2),
                 "volume": vol,
                 "sma20": round(sma20, 2),
-                "sma50": round(sma50, 2) if sma50_f is not None else None,
+                "sma50": round(sma50, 2) if sma50 is not None else None,
                 "sma100": round(sma100, 2) if sma100 is not None else None,
                 "sma200": round(sma200, 2) if sma200 is not None else None,
                 "rsi14": rsi,
                 "vol_ratio": round(vr, 2),
                 "fib": compute_fibonacci(h3m, l3m),
+                "sector": None,
+                "pe": None,
+                "eps": None,
+                "roe": None,
+                "debt_eq": None,
+                "mcap": None,
                 "signals": {
                     "above_sma20": c > sma20,
                     "above_sma50": (c > sma50) if sma50 is not None else False,
