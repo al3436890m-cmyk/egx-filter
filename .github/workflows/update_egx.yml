@@ -1,8 +1,8 @@
-
 name: Update EGX Prices
 
 on:
   schedule:
+    # Sun-Thu at 13:00 UTC (15:00 Cairo winter / 16:00 Cairo DST)
     - cron: '0 13 * * 0-4'
   workflow_dispatch:
 
@@ -24,13 +24,24 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Fetch EGX EOD prices
+      - name: Fetch EGX prices
         run: python fetch_egx.py
 
-      - name: Commit and push updated JSON
+      - name: Commit updated prices
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add egx_prices.json
-          git diff --cached --quiet || git commit -m "Update EGX prices $(date -u +%Y-%m-%d)"
-          git push
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update EGX prices"
+            git push
+          fi
+
+      - name: Send Telegram alerts (if configured)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EGX_WATCHLIST: ${{ vars.EGX_WATCHLIST }}
+        run: python send_telegram_alerts.py
