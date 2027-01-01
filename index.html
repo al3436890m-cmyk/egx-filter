@@ -77,9 +77,10 @@
     </section>
 
     <!-- Main Section Tabs -->
-    <nav id="mainTabs" class="grid grid-cols-5 gap-1 mb-4 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800">
+    <nav id="mainTabs" class="grid grid-cols-6 gap-1 mb-4 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800">
       <button type="button" data-tab="radar" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition bg-emerald-600 text-white">الرادار</button>
       <button type="button" data-tab="stocks" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">الأسهم</button>
+      <button type="button" data-tab="watchlist" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">👁️ المراقبة<span id="wlTabCount" class="hidden mr-0.5 rounded-full bg-amber-500/25 px-1 text-[9px] text-amber-300">0</span></button>
       <button type="button" data-tab="portfolio" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">محفظتي</button>
       <button type="button" data-tab="currencies" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">العملات</button>
       <button type="button" data-tab="metals" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">الذهب</button>
@@ -202,6 +203,16 @@
 
     <!-- PORTFOLIO & RISK MANAGEMENT PANEL -->
     <section id="panelPortfolio" class="hidden space-y-3">
+      <!-- Portfolio Telegram Sync Card -->
+      <div class="rounded-2xl bg-slate-900/90 border border-indigo-500/35 p-3 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-indigo-200">📲 تقارير محفظتي اليومية على تليجرام</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">انسخ صفقاتك وحطّها في ملف <code class="text-slate-200">portfolio.json</code> على GitHub لمتابعة الربح/الخسارة وسيناريوهات بكرة يومياً.</div>
+          <p id="pfSyncMsg" class="hidden text-[10px] font-bold text-emerald-300 mt-1"></p>
+        </div>
+        <button id="pfCopyJsonBtn" type="button" class="shrink-0 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 px-3 py-2 text-[10.5px] font-bold text-white">📋 نسخ للبوت</button>
+      </div>
+
       <!-- Portfolio Summary KPIs -->
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3">
@@ -347,6 +358,28 @@
       <p class="mt-3 text-[11px] text-slate-500 text-center">أسعار الجرام بالجنيه هي أسعار مرجعية محسوبة من السعر العالمي للأونصة وسعر الدولار (بدون مصنعية أو فرق الصاغة المحلي).</p>
     </section>
 
+    <!-- Pre-Buy Watchlist Monitor Panel -->
+    <section id="panelWatchlist" class="hidden space-y-3">
+      <div class="rounded-2xl bg-slate-900/90 border border-amber-500/35 p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">👁️ قائمة المراقبة قبل الشراء</h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">علّم على أي سهم ناوي تشتريه لمتابعة: هل مناسب للدخول الآن، الدخول/الأهداف/الوقف، وأقوى البدائل.</p>
+          </div>
+          <button id="wlCopyBotBtn" type="button" class="shrink-0 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 px-2.5 py-1.5 text-[10px] font-extrabold text-amber-200">📋 نسخ للبوت</button>
+        </div>
+
+        <div class="flex gap-2">
+          <select id="wlAddSelect" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"></select>
+          <button id="wlAddBtn" type="button" class="shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 text-xs font-bold text-white">+ أضف</button>
+        </div>
+        <p id="wlCopyMsg" class="hidden text-[10px] font-bold text-emerald-300"></p>
+        <p class="text-[9.5px] text-slate-500 leading-relaxed">لمزامنة القائمة مع رسايل التليجرام اليومية: انسخ الأسهم بالزرار فوق وحطّها في متغير GitHub <code class="text-slate-300">EGX_WATCHLIST</code> أو في ملف <code class="text-slate-300">watchlist.json</code>.</p>
+      </div>
+
+      <div id="wlCardsList" class="space-y-3"></div>
+    </section>
+
     <!-- AI Technical Analysis Modal -->
     <div id="aiModal" class="hidden fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
       <div id="aiModalCard" class="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-slate-900 border border-slate-700/80 p-4 sm:p-5 shadow-2xl">
@@ -367,6 +400,7 @@
           </div>
           <button id="modalSpeedBtn" type="button" class="rounded-lg bg-slate-800 border border-slate-700 px-2 py-1 text-[10px] font-bold text-slate-200">السرعة: 1x</button>
         </div>
+        <div id="modalVoiceHint" class="hidden rounded-xl bg-amber-950/40 border border-amber-700/50 px-3 py-2 mb-3 text-[11px] text-amber-200 leading-relaxed"></div>
 
         <div id="modalHighlights" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3"></div>
 
@@ -411,6 +445,7 @@
         <div id="modalMAs" class="grid grid-cols-4 gap-1.5 mb-3 text-center"></div>
         <div id="modalPressure" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 mb-3"></div>
         <div id="modalPlan" class="rounded-2xl bg-emerald-950/20 border border-emerald-700/40 p-3 mb-3"></div>
+        <div id="modalScenarios" class="rounded-2xl bg-slate-950/85 border border-indigo-700/40 p-3 mb-3"></div>
         <div id="modalLevels" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 mb-3"></div>
         <div id="modalFib" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 mb-3"></div>
         <div id="modalFundamentals" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 mb-3"></div>
@@ -423,9 +458,30 @@
 
         <p class="text-[10px] text-slate-500 text-center mb-3">تحليل فني آلي مبني على بيانات الإغلاق والمؤشرات (SMA20 وRSI14 والفوليوم) للأغراض المعلوماتية فقط وليست توصية بيع أو شراء.</p>
 
-        <div class="grid grid-cols-2 gap-2 mb-2">
-          <a id="modalNewsLink" href="#" target="_blank" rel="noopener noreferrer" class="text-center rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 py-2 text-xs font-bold text-sky-300 transition">📰 آخر أخبار السهم ↗</a>
-          <button id="modalCompareBtn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 py-2 text-xs font-bold text-amber-300 transition">⚖️ قارن بسهم تاني</button>
+        <div id="modalCorpAlert" class="hidden rounded-2xl bg-amber-950/45 border border-amber-600/50 p-2.5 mb-3 text-[11px] text-amber-200 leading-relaxed"></div>
+
+        <!-- Custom Price Alert Box -->
+        <div id="modalPriceAlertBox" class="rounded-2xl bg-slate-950/85 border border-slate-700/80 p-3 mb-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-amber-300">⏰ تنبيه سعر مخصّص لهذا السهم</span>
+            <a id="modalDiscloseLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-sky-300 hover:text-sky-200 underline underline-offset-2">📢 إفصاحات وأحداث ↗</a>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select id="paDir" aria-label="اتجاه التنبيه" class="rounded-xl bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-white focus:border-amber-500 focus:outline-none">
+              <option value="above">فوق ≥</option>
+              <option value="below">تحت ≤</option>
+            </select>
+            <input id="paTarget" type="number" step="0.01" min="0" placeholder="السعر المستهدف" class="flex-1 min-w-0 rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none" />
+            <button id="paSaveBtn" type="button" class="shrink-0 rounded-xl bg-amber-600 hover:bg-amber-500 px-3 py-1.5 text-[11px] font-bold text-white">حفظ</button>
+          </div>
+          <div id="paCurrentList" class="space-y-1"></div>
+          <p class="text-[9px] text-slate-500">يتم الفحص على إغلاق الجلسة اليومية عند فتح التطبيق أو الضغط على تحديث.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 mb-2">
+          <a id="modalNewsLink" href="#" target="_blank" rel="noopener noreferrer" class="text-center rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 py-2 px-1 text-[11px] font-bold text-sky-300 transition">📰 أخبار السهم</a>
+          <button id="modalVideoBtn" type="button" class="rounded-xl bg-indigo-600/85 hover:bg-indigo-500 border border-indigo-400/50 py-2 px-1 text-[11px] font-bold text-white transition">🎬 شرح مرئي</button>
+          <button id="modalCompareBtn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 py-2 px-1 text-[11px] font-bold text-amber-300 transition">⚖️ مقارنة</button>
         </div>
         <div class="flex gap-2">
           <a id="modalTvLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 text-xs sm:text-sm font-bold text-white transition">فتح الشارت على TradingView ↗</a>
@@ -444,11 +500,54 @@
           </div>
           <button id="closeAlertsBtn" type="button" aria-label="إغلاق" class="rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 w-8 h-8 flex items-center justify-center text-lg font-bold">×</button>
         </div>
+        <div id="priceAlertsSection" class="hidden space-y-2 pb-2 border-b border-slate-800"></div>
         <div id="alertsList" class="space-y-2.5"></div>
         <div id="alertsEmpty" class="hidden rounded-2xl bg-slate-950/70 border border-slate-800 p-5 text-center text-xs text-slate-400">
           اضغط نجمة <strong>☆</strong> على أي سهم (أو أضفه في <strong>محفظتي</strong>) لتصلك تنبيهاته وأسبابه الفنية والمالية هنا تلقائياً عند فتح التطبيق.
         </div>
         <button id="closeAlertsBtn2" type="button" class="w-full rounded-xl bg-slate-800 hover:bg-slate-700 py-2 text-xs font-bold text-slate-200">إغلاق</button>
+      </div>
+    </div>
+
+    <!-- Animated Visual Explainer Modal (Comprehensive 6-Slide Storyboard) -->
+    <div id="videoExplainModal" class="hidden fixed inset-0 z-[75] flex items-end sm:items-center justify-center bg-slate-950/90 backdrop-blur-sm p-0 sm:p-4">
+      <div class="w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-slate-900 border border-amber-500/40 p-4 sm:p-5 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="inline-flex items-center gap-1 rounded-full bg-amber-500/20 border border-amber-400/50 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-300">🎬 شرح مرئي تفصيلي</span>
+              <span id="vidClock" class="rounded-full bg-slate-800 border border-slate-700 px-2 py-0.5 text-[10px] font-bold text-slate-300">شريحة 1 من 6</span>
+            </div>
+            <h3 id="vidTitle" class="text-base font-extrabold text-white">--</h3>
+          </div>
+          <button id="closeVideoBtn" type="button" aria-label="إغلاق" class="rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 w-9 h-9 flex items-center justify-center text-lg font-bold">×</button>
+        </div>
+
+        <!-- Single-Stock Scorecard Ribbon (Matches Compare Style) -->
+        <div id="vidScoreboard" class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-1.5 flex items-center justify-between text-[10px] font-bold"></div>
+
+        <!-- Slide Progress Bars (6 clickable steps) -->
+        <div id="vidProgress" class="grid grid-cols-6 gap-1"></div>
+
+        <!-- Active Slide Stage -->
+        <div id="vidStage" class="min-h-[300px] rounded-2xl bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900 border border-slate-800 p-4 flex flex-col justify-between transition-all shadow-inner"></div>
+
+        <!-- Player Controls -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="vidPrevBtn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-bold text-slate-200">السابق</button>
+            <button id="vidPlayBtn" type="button" class="rounded-xl bg-amber-500 hover:bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950">⏸ إيقاف</button>
+            <button id="vidNextBtn" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-bold text-slate-200">التالي</button>
+          </div>
+          <button id="vidAudioBtn" type="button" class="rounded-xl bg-emerald-700/80 hover:bg-emerald-600 px-3 py-2 text-[11px] font-bold text-white">🔇 بدون صوت</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+          <a href="https://www.youtube.com/channel/UCJQBvUlWCddCU5Nf3hDwUbQ" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 px-3 py-1.5 text-[11px] font-bold text-rose-200 transition">
+            <span>📺 قناة البورصة بالمصري ↗</span>
+          </a>
+          <p class="text-[9px] text-slate-500 text-left leading-tight">عرض معلوماتي من آخر إغلاق<br/>وليس توصية استثمارية</p>
+        </div>
       </div>
     </div>
 
@@ -571,6 +670,7 @@
       rcCost: document.getElementById('rcCost'),
       panelCurrencies: document.getElementById('panelCurrencies'),
       panelMetals: document.getElementById('panelMetals'),
+      panelWatchlist: document.getElementById('panelWatchlist'),
       kpiCount: document.getElementById('kpiCount'),
       kpiUp: document.getElementById('kpiUp'),
       kpiDown: document.getElementById('kpiDown'),
@@ -1221,6 +1321,25 @@
       stopSpeech();
       el.modalTvLink.href = `https://www.tradingview.com/symbols/EGX-${encodeURIComponent(s.symbol || '')}/`;
       const newsLink = document.getElementById('modalNewsLink');
+      const discLink = document.getElementById('modalDiscloseLink');
+      if (discLink) {
+        const qDisc = encodeURIComponent(`${s.symbol} ${s.name || ''} (اكتتاب OR زيادة رأس مال OR اندماج OR استحواذ OR توزيع) البورصة المصرية`);
+        discLink.href = `https://news.google.com/search?q=${qDisc}&hl=ar&gl=EG&ceid=EG:ar`;
+      }
+      const corpEl = document.getElementById('modalCorpAlert');
+      if (corpEl) {
+        const vrNow = Number(s.vol_ratio) || 0;
+        const chgAbs = Math.abs(Number(s.change_pct) || 0);
+        if (vrNow >= 3 || chgAbs >= 7) {
+          corpEl.classList.remove('hidden');
+          corpEl.innerHTML = `⚠️ <b>حركة غير معتادة</b> (فوليوم <b>${vrNow.toFixed(1)}x</b> · تغير <b>${chgAbs.toFixed(1)}%</b>): تأكد من عدم وجود خبر جوهري مثل <b>اكتتاب أو زيادة رأس مال أو اندماج أو توزيع نقدي</b> قبل اتخاذ قرارك عبر رابط <b>«📢 إفصاحات وأحداث»</b> بالأسفل.`;
+        } else {
+          corpEl.classList.add('hidden');
+        }
+      }
+      const paInp = document.getElementById('paTarget');
+      if (paInp) paInp.placeholder = `مثلاً ${safeNum(s.close)}`;
+      renderModalPriceAlerts(s.symbol);
       if (newsLink) {
         const qNews = encodeURIComponent(`${s.symbol} ${s.name || ''} البورصة المصرية`);
         newsLink.href = `https://news.google.com/search?q=${qNews}&hl=ar&gl=EG&ceid=EG:ar`;
@@ -1271,6 +1390,51 @@
           <ul class="space-y-1 text-[11px] text-slate-200 list-disc pr-4">
             ${det.planSteps.map((st) => `<li>${escapeHtml(st)}</li>`).join('')}
           </ul>`;
+      }
+      const pa = buildPriceActionNote(s, det);
+      const sc = buildSessionScenarios(s, det, calcLevels(s));
+      window.__aiSpeechText = `${det.speechText} قراءة حركة السعر: ${pa.title}. ${pa.text} ${sc.speech}`;
+      const scEl = document.getElementById('modalScenarios');
+      if (scEl) {
+        scEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+            <div>
+              <div class="text-xs font-extrabold text-indigo-300">🗓️ سيناريوهات جلسة بكرة ولمدة جلستين</div>
+              <div class="text-[10px] text-slate-400">مبنية على التذبذب اليومي الحالي (${sc.dayRangePct}%) والدعوم والمقاومات</div>
+            </div>
+            <span class="rounded-full border px-2 py-0.5 text-[10px] font-bold ${sc.leaningCls}">${escapeHtml(sc.leaningLabel)}</span>
+          </div>
+          <div class="rounded-xl border p-2.5 mb-2.5 text-[11px] leading-relaxed ${pa.cls}">
+            <div class="font-extrabold mb-0.5">${escapeHtml(pa.badge)} — ${escapeHtml(pa.title)}</div>
+            <div>${escapeHtml(pa.text)}</div>
+          </div>
+          <div class="space-y-2 text-[11px]">
+            <div class="rounded-xl bg-emerald-950/30 border border-emerald-800/40 p-2.5 ${sc.leaning === 'bull' ? 'ring-1 ring-emerald-400/60' : ''}">
+              <div class="font-extrabold text-emerald-300 mb-1">🟢 السيناريو الإيجابي (صعود)</div>
+              <div class="text-slate-300 mb-1"><b>الشرط:</b> ${escapeHtml(sc.bull.trigger)}</div>
+              <div class="grid grid-cols-2 gap-1.5 text-[10px] mt-1">
+                <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2 py-1"><span class="text-slate-400">بكرة:</span> <b class="text-emerald-300" dir="ltr">${sc.bull.d1}</b></div>
+                <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2 py-1"><span class="text-slate-400">خلال جلستين:</span> <b class="text-emerald-300" dir="ltr">${sc.bull.d2}</b></div>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1">التصرف: ${escapeHtml(sc.bull.action)}</div>
+            </div>
+            <div class="rounded-xl bg-amber-950/25 border border-amber-800/40 p-2.5 ${sc.leaning === 'range' ? 'ring-1 ring-amber-400/60' : ''}">
+              <div class="font-extrabold text-amber-300 mb-1">🟡 السيناريو العرضي (تذبذب)</div>
+              <div class="text-slate-300 mb-1"><b>الشرط:</b> ${escapeHtml(sc.range.trigger)}</div>
+              <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2 py-1 text-[10px]"><span class="text-slate-400">النطاق المتوقع:</span> <b class="text-amber-300" dir="ltr">${sc.range.d1}</b></div>
+              <div class="text-[10px] text-slate-400 mt-1">التصرف: ${escapeHtml(sc.range.action)}</div>
+            </div>
+            <div class="rounded-xl bg-rose-950/25 border border-rose-800/40 p-2.5 ${sc.leaning === 'bear' ? 'ring-1 ring-rose-400/60' : ''}">
+              <div class="font-extrabold text-rose-300 mb-1">🔴 السيناريو السلبي (هبوط)</div>
+              <div class="text-slate-300 mb-1"><b>الشرط:</b> ${escapeHtml(sc.bear.trigger)}</div>
+              <div class="grid grid-cols-2 gap-1.5 text-[10px] mt-1">
+                <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2 py-1"><span class="text-slate-400">بكرة:</span> <b class="text-rose-300" dir="ltr">${sc.bear.d1}</b></div>
+                <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2 py-1"><span class="text-slate-400">خلال جلستين:</span> <b class="text-rose-300" dir="ltr">${sc.bear.d2}</b></div>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1">التصرف: ${escapeHtml(sc.bear.action)}</div>
+            </div>
+          </div>
+          <p class="text-[9px] text-slate-500 mt-2 text-center">سيناريوهات فنية شرطية استرشادية مبنية على إغلاق آخر جلسة ونطاق التذبذب — وليست تنبؤاً مضموناً بالأسعار.</p>`;
       }
 
       const cPrice = Number(s.close) || 0;
@@ -1497,6 +1661,8 @@
       el.panelPortfolio.classList.toggle('hidden', state.tab !== 'portfolio');
       el.panelCurrencies.classList.toggle('hidden', state.tab !== 'currencies');
       el.panelMetals.classList.toggle('hidden', state.tab !== 'metals');
+      if (el.panelWatchlist) el.panelWatchlist.classList.toggle('hidden', state.tab !== 'watchlist');
+      if (state.tab === 'watchlist') renderWatchlistPanel();
     }
 
     function renderStocks() {
@@ -1735,6 +1901,7 @@
       renderRadar();
       renderStocks();
       renderAlerts();
+      renderWatchlistPanel();
     }
 
     function starBtnHtml(symbol) {
@@ -2181,6 +2348,7 @@
         ...state.watchlist.map((x) => String(x).toUpperCase()),
         ...state.portfolio.map((x) => String(x.symbol || '').toUpperCase()),
       ]);
+      const paHits = (typeof renderGlobalPriceAlertsSection === 'function') ? renderGlobalPriceAlertsSection() : 0;
       const items = [...syms]
         .map((sym) => state.stocks.find((s) => String(s.symbol || '').toUpperCase() === sym))
         .filter(Boolean)
@@ -2191,7 +2359,7 @@
         el.alertsBadge.classList.remove('hidden');
         el.alertsEmpty.classList.add('hidden');
       } else {
-        el.alertsBadge.classList.add('hidden');
+        if (paHits > 0) { el.alertsBadge.textContent = String(paHits); el.alertsBadge.classList.remove('hidden'); } else { el.alertsBadge.classList.add('hidden'); }
         el.alertsEmpty.classList.remove('hidden');
       }
 
@@ -2245,6 +2413,23 @@
       renderAlerts();
       renderCurrencies();
       renderMetals();
+      renderWatchlistPanel();
+      // Deep links from Telegram daily cards (?explain=COMI or ?tab=watchlist)
+      if (!window.__egxDeepLinkHandled) {
+        window.__egxDeepLinkHandled = true;
+        try {
+          const qp = new URLSearchParams(window.location.search);
+          const expSym = (qp.get('explain') || '').toUpperCase().trim();
+          const tabParam = (qp.get('tab') || '').toLowerCase().trim();
+          if (tabParam === 'watchlist') {
+            state.tab = 'watchlist';
+            renderTabs();
+          }
+          if (expSym && state.stocks.some((x) => x.symbol === expSym)) {
+            setTimeout(() => openVideoExplainModal(expSym), 180);
+          }
+        } catch (_) {}
+      }
     }
 
     el.radarModeTabs.addEventListener('click', (e) => {
@@ -2328,6 +2513,12 @@
       const starBtn = e.target.closest('.star-btn');
       if (starBtn && starBtn.dataset.starSymbol) {
         toggleWatch(starBtn.dataset.starSymbol);
+        return;
+      }
+      const lbtn = e.target.closest('.leader-speak-btn');
+      if (lbtn && lbtn.dataset.leaderSpeak) {
+        const txt = window.__leaderSpeechMap && window.__leaderSpeechMap[lbtn.dataset.leaderSpeak];
+        if (txt) speakArabic(txt, 'mrStopBtn');
         return;
       }
       const btn = e.target.closest('.ai-btn');
@@ -2473,14 +2664,101 @@
       return { avg: sum / peers.length, count: peers.length };
     }
 
+    // Preload voices early for Android Chrome
+    let __cachedVoices = [];
+    function refreshVoices() {
+      try {
+        if ('speechSynthesis' in window) {
+          const v = window.speechSynthesis.getVoices();
+          if (Array.isArray(v) && v.length) __cachedVoices = v;
+        }
+      } catch (_) {}
+    }
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function findArabicVoice() {
+      refreshVoices();
+      const list = __cachedVoices.length ? __cachedVoices : (window.speechSynthesis.getVoices() || []);
+      const score = (v) => {
+        const lang = String(v.lang || '').toLowerCase();
+        const name = String(v.name || '').toLowerCase();
+        if (lang.startsWith('ar-eg')) return 100;
+        if (lang.startsWith('ar-sa')) return 90;
+        if (lang.startsWith('ar-ae') || lang.startsWith('ar-xa')) return 85;
+        if (lang.startsWith('ar')) return 80;
+        if (name.includes('arabic') || name.includes('عربي') || name.includes('العربية')) return 70;
+        return 0;
+      };
+      let best = null, bestScore = 0;
+      for (const v of list) {
+        const sc = score(v);
+        if (sc > bestScore) { best = v; bestScore = sc; }
+      }
+      return best;
+    }
+
+    function normalizeForArabicSpeech(txt) {
+      return String(txt || '')
+        .replace(/SMA\s*200/gi, 'متوسط مئتين يوم')
+        .replace(/SMA\s*100/gi, 'متوسط مئة يوم')
+        .replace(/SMA\s*50/gi, 'متوسط خمسين يوم')
+        .replace(/SMA\s*20/gi, 'متوسط عشرين يوم')
+        .replace(/MACD/gi, 'مؤشر ماكد')
+        .replace(/RSI/gi, 'مؤشر آر إس آي')
+        .replace(/R:R/gi, 'نسبة العائد للمخاطرة')
+        .replace(/P\/E/gi, 'مكرر الربحية')
+        .replace(/ROE/gi, 'العائد على الملكية')
+        .replace(/EPS/gi, 'ربحية السهم')
+        .replace(/ج\.م/g, ' جنيه ')
+        .replace(/%/g, ' بالمئة ')
+        .replace(/[A-Za-z]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    let __speechQueue = [];
+    let __speechActive = false;
+
     function stopSpeech() {
+      __speechQueue = [];
+      __speechActive = false;
       try {
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       } catch (_) {}
       const btn1 = document.getElementById('modalStopSpeakBtn');
       const btn2 = document.getElementById('mrStopBtn');
+      const btn3 = document.getElementById('cmpStopBtn');
       if (btn1) btn1.classList.add('hidden');
       if (btn2) btn2.classList.add('hidden');
+      if (btn3) btn3.classList.add('hidden');
+    }
+
+    function splitIntoShortChunks(text, maxLen = 150) {
+      const clean = normalizeForArabicSpeech(text);
+      if (!clean) return [];
+      const parts = clean.split(/[.،؛!؟\n]+/).map((p) => p.trim()).filter(Boolean);
+      const chunks = [];
+      for (const p of parts) {
+        if (p.length <= maxLen) {
+          chunks.push(p);
+        } else {
+          const words = p.split(/\s+/);
+          let cur = '';
+          for (const w of words) {
+            if ((cur + ' ' + w).trim().length > maxLen) {
+              if (cur) chunks.push(cur);
+              cur = w;
+            } else {
+              cur = (cur + ' ' + w).trim();
+            }
+          }
+          if (cur) chunks.push(cur);
+        }
+      }
+      return chunks;
     }
 
     function speakArabic(text, stopBtnId) {
@@ -2489,20 +2767,207 @@
         return;
       }
       stopSpeech();
+      const hintEl = document.getElementById('modalVoiceHint');
+      const stopBtn = document.getElementById(stopBtnId);
+      const chunks = splitIntoShortChunks(text, 150);
+      if (!chunks.length) return;
+
+      const arVoice = findArabicVoice();
+      if (!arVoice && hintEl) {
+        hintEl.classList.remove('hidden');
+        hintEl.innerHTML = '⚠️ <b>الصوت العربي غير ظاهر في المتصفح</b> — لو سكت أو نطق إنجليزي، فعّل Google TTS العربي من: <b>الإعدادات ← الإدارة العامة ← تحويل النص إلى كلام ← Google ← العربية</b>.';
+      } else if (hintEl) {
+        hintEl.classList.add('hidden');
+      }
+
+      __speechQueue = chunks;
+      __speechActive = true;
+      if (stopBtn) stopBtn.classList.remove('hidden');
+
+      const speakNext = () => {
+        if (!__speechActive || !__speechQueue.length) {
+          __speechActive = false;
+          if (stopBtn) stopBtn.classList.add('hidden');
+          return;
+        }
+        const chunk = __speechQueue.shift();
+        try {
+          const u = new SpeechSynthesisUtterance(chunk);
+          u.lang = arVoice ? arVoice.lang : 'ar-SA';
+          u.rate = state.speechRate || 1.0;
+          u.pitch = 1.0;
+          u.volume = 1.0;
+          if (arVoice) u.voice = arVoice;
+          u.onend = () => { if (__speechActive) speakNext(); };
+          u.onerror = (ev) => {
+            if (ev && ev.error && ev.error !== 'canceled' && ev.error !== 'interrupted') {
+              if (hintEl) {
+                hintEl.classList.remove('hidden');
+                hintEl.innerHTML = `⚠️ تعذّر تشغيل الصوت (${ev.error}). جرّب رفع صوت الوسائط أو فتح التطبيق في Google Chrome.`;
+              }
+              stopSpeech();
+            }
+          };
+          window.speechSynthesis.speak(u);
+        } catch (_) {
+          stopSpeech();
+        }
+      };
+
       try {
-        const u = new SpeechSynthesisUtterance(String(text || ''));
-        u.lang = 'ar-EG';
-        u.rate = state.speechRate || 1.0;
-        const voices = window.speechSynthesis.getVoices() || [];
-        const arVoice = voices.find((v) => String(v.lang).toLowerCase().startsWith('ar-eg'))
-          || voices.find((v) => String(v.lang).toLowerCase().startsWith('ar'));
-        if (arVoice) u.voice = arVoice;
-        const stopBtn = document.getElementById(stopBtnId);
-        if (stopBtn) stopBtn.classList.remove('hidden');
-        u.onend = () => { if (stopBtn) stopBtn.classList.add('hidden'); };
-        u.onerror = () => { if (stopBtn) stopBtn.classList.add('hidden'); };
-        window.speechSynthesis.speak(u);
-      } catch (_) {}
+        window.speechSynthesis.resume();
+        speakNext();
+      } catch (_) {
+        stopSpeech();
+      }
+    }
+
+        function buildPriceActionNote(s, det) {
+      const close = Number(s.close) || 0;
+      const chg = Number(s.change_pct) || 0;
+      const vr = Number(s.vol_ratio) || 0;
+      const rsi = Number(s.rsi14) || 50;
+      const fib = s.fib || null;
+      const buyP = det.pr ? Number(det.pr.buy) || 50 : 50;
+      const pos52 = hasNum(s.pos52_pct) ? Number(s.pos52_pct) : null;
+      const aboveSma20 = !!(s.signals && s.signals.above_sma20);
+      const sma20 = hasNum(s.sma20) ? Number(s.sma20) : null;
+
+      const nearBottom = (pos52 !== null && pos52 <= 25) || (fib && hasNum(fib.low) && close <= Number(fib.low) * 1.05);
+      const nearTop = (pos52 !== null && pos52 >= 85) || (fib && hasNum(fib.high) && close >= Number(fib.high) * 0.96);
+      const strongCandle = chg >= 3.5 && (vr >= 1.2 || buyP >= 62);
+      const toppingCorrection = nearTop && (rsi >= 68 || buyP <= 48 || chg <= 0.3);
+
+      const retestLevel = det.nearSup ? Number(det.nearSup.v) : (sma20 || close * 0.97);
+      const corrTarget = (fib && hasNum(fib.r382) && Number(fib.r382) < close)
+        ? `${safeNum(fib.r382)} ج.م (فيبوناتشي 38.2%)`
+        : sma20 && sma20 < close
+        ? `${safeNum(sma20)} ج.م (متوسط 20 يوم)`
+        : `${safeNum(close * 0.95)} ج.م`;
+
+      if (toppingCorrection) {
+        return {
+          badge: '⚠️ إشارة تصحيح قرب القمة',
+          cls: 'bg-rose-950/35 border-rose-700/50 text-rose-200',
+          title: 'السهم قرب قمة وبدأت تظهر علامات تهدئة / تصحيح',
+          text: `الارتفاع القريب من القمة مع ضغط بيعي أو تشبع شرائي (RSI ${rsi.toFixed(1)}) يشير لاحتمال بداية جني أرباح. أول دعم للتصحيح المتوقع قرب ${corrTarget}. الأفضل عدم المطاردة وانتظار استقرار السعر هناك.`,
+        };
+      }
+      if (strongCandle) {
+        return {
+          badge: '🔄 انتظر إعادة اختبار الدعم',
+          cls: 'bg-sky-950/35 border-sky-700/50 text-sky-200',
+          title: `شمعة صعود قوية (+${safeNum(chg)}%) — لا تطارد السعر`,
+          text: `بعد شمعة قوية غالباً يرجع السهم يختبر أقرب دعم (${safeNum(retestLevel)} ج.م). الدخول الأفضل فنياً هو انتظار إعادة الاختبار وثبات السعر فوق الدعم ثم الدخول بمخاطرة أقل.`,
+        };
+      }
+      if (nearBottom && !aboveSma20) {
+        return {
+          badge: '⏳ ننتظر تأكيد قاع ثانٍ',
+          cls: 'bg-amber-950/35 border-amber-700/50 text-amber-200',
+          title: 'السهم قرب قاع — لسه محتاج قاع تاني للتأكيد',
+          text: `الهبوط إلى قاع وحده مش إشارة انعكاس مؤكدة. الأفضل تنتظر السهم يعمل قاع ثانٍ متماسك (مساوٍ أو أعلى من القاع الأول) مع فوليوم إيجابي لتأكيد تحوّل الاتجاه قبل الدخول.`,
+        };
+      }
+      if (aboveSma20 && det.nearSup) {
+        return {
+          badge: '📈 هيكل صاعد سليم',
+          cls: 'bg-emerald-950/30 border-emerald-700/50 text-emerald-200',
+          title: 'اتجاه صاعد مع دعم قريب واضح',
+          text: `السهم أعلى متوسط 20 يوم. أي تراجع هادئ قرب ${safeNum(det.nearSup.v)} ج.م (${det.nearSup.label}) يُعد اختباراً طبيعياً للدعم طالما لم يُكسر بإغلاق.`,
+        };
+      }
+      return {
+        badge: '🟡 تذبذب / انتظار تأكيد',
+        cls: 'bg-slate-900/80 border-slate-700 text-slate-200',
+        title: 'حركة عرضية أو مرحلة تكوين اتجاه',
+        text: `لا توجد شمعة انفجارية ولا قمة متشبعة حالياً — راقب هل سيبني السهم قيعاناً صاعدة أعلى من الدعم أم سيكسر للأسفل لتحديد الاتجاه القادم.`,
+      };
+    }
+
+    function buildSessionScenarios(s, det, lv) {
+      const close = Number(s.close) || 0;
+      const chg = Number(s.change_pct) || 0;
+      const h = hasNum(s.high) ? Number(s.high) : null;
+      const l = hasNum(s.low) ? Number(s.low) : null;
+      const vr = Number(s.vol_ratio) || 0;
+      const rsi = Number(s.rsi14) || 50;
+      const macdBull = !!(s.signals && s.signals.macd_bullish);
+      const aboveSma20 = !!(s.signals && s.signals.above_sma20);
+      const buyP = det.pr ? Number(det.pr.buy) || 50 : 50;
+
+      // Realistic daily volatility % from last session range (clamped 1.2% .. 6.5%)
+      let dayRangePct = (h && l && h > l && close > 0) ? ((h - l) / close) * 100 : Math.max(1.8, Math.abs(chg));
+      dayRangePct = Math.max(1.2, Math.min(6.5, dayRangePct));
+      const step1 = close * (dayRangePct / 100) * 0.75;
+      const step2 = close * (dayRangePct / 100) * 1.45;
+
+      const supVal = det.nearSup ? Number(det.nearSup.v) : (close - step1);
+      const resVal = det.nearRes ? Number(det.nearRes.v) : (close + step1);
+      const tp1 = lv && lv.valid ? Number(lv.tp1) : (close + step2);
+      const stopL = lv && lv.valid ? Number(lv.stopLoss) : Math.max(0.01, close - step2);
+
+      // Compute balanced technical leaning (not a guarantee!)
+      let bullPts = 0;
+      if (aboveSma20) bullPts += 2;
+      if (macdBull) bullPts += 2;
+      if (buyP >= 58) bullPts += 1.5;
+      if (vr >= 1.3 && chg > 0) bullPts += 1.5;
+      if (rsi >= 45 && rsi <= 68) bullPts += 1;
+
+      let bearPts = 0;
+      if (!aboveSma20) bearPts += 2;
+      if (det.hasMacd && !macdBull) bearPts += 1.5;
+      if (buyP <= 42) bearPts += 1.5;
+      if (vr >= 1.3 && chg < 0) bearPts += 1.5;
+      if (rsi > 72) bearPts += 1;
+
+      let leaning = 'range';
+      let leaningLabel = 'الأرجح فنياً: العرضي / التذبذب';
+      let leaningCls = 'bg-amber-500/15 border-amber-500/30 text-amber-300';
+      if (bullPts >= bearPts + 2) {
+        leaning = 'bull';
+        leaningLabel = 'الأرجح فنياً: الميل الإيجابي';
+        leaningCls = 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300';
+      } else if (bearPts >= bullPts + 2) {
+        leaning = 'bear';
+        leaningLabel = 'الأرجح فنياً: الحذر / الضغط البيعي';
+        leaningCls = 'bg-rose-500/15 border-rose-500/30 text-rose-300';
+      }
+
+      const bull1 = Math.max(close + step1 * 0.6, Math.min(resVal, close + step1));
+      const bull2 = Math.max(bull1, Math.min(tp1, close + step2));
+      const bear1 = Math.max(0.01, Math.min(close - step1 * 0.6, Math.max(supVal, close - step1)));
+      const bear2 = Math.max(0.01, Math.min(bear1, Math.max(stopL, close - step2)));
+
+      const bull = {
+        trigger: det.nearRes
+          ? `ثبات أعلى ${safeNum(supVal)} ج.م أو اختراق ${safeNum(resVal)} ج.م بسيولة أعلى من المتوسط`
+          : `استمرار التداول أعلى متوسط 20 يوم بضغط شراء واضح`,
+        d1: `${safeNum(close * 1.005)} - ${safeNum(bull1)} ج.م`,
+        d2: `${safeNum(bull1)} - ${safeNum(bull2)} ج.م`,
+        action: `مراقبة تأكيد الاختراق، مع حماية الأرباح تدريجياً.`,
+      };
+      const range = {
+        trigger: `تداول هادئ بسيولة متوسطة دون كسر الدعم أو اختراق المقاومة`,
+        d1: `${safeNum(Math.max(0.01, Math.min(supVal, close - step1 * 0.45)))} - ${safeNum(Math.max(resVal, close + step1 * 0.45))} ج.م`,
+        d2: `بقاء السعر داخل نفس النطاق العرضي حتى تظهر سيولة جديدة`,
+        action: `الانتظار أو التداول بين حدود النطاق فقط مع وقف خسارة ضيق.`,
+      };
+      const bear = {
+        trigger: `كسر ${safeNum(supVal)} ج.م وإغلاق تحته بضغط بيعي ملحوظ`,
+        d1: `${safeNum(bear1)} - ${safeNum(close * 0.995)} ج.م`,
+        d2: `${safeNum(bear2)} - ${safeNum(bear1)} ج.م`,
+        action: `تفعيل وقف الخسارة المحدد وتجنّب الاستعجال في التعزيز.`,
+      };
+
+      const speech = `سيناريوهات جلسة بكرة ولمدة جلستين قادمتين، بناءً على نطاق تذبذب السهم الحالي. ${leaningLabel}. `
+        + `السيناريو الإيجابي: لو حصل ${bull.trigger}، فالنطاق المتوقع لبكرة بين ${bull.d1}، وخلال جلستين حتى ${bull.d2}. `
+        + `السيناريو العرضي: في حال هدوء السيولة قد يتحرك السهم بين ${range.d1}. `
+        + `السيناريو السلبي: لو انكسر الدعم عند ${safeNum(supVal)} جنيه، قد يختبر بكرة ${bear.d1}، وخلال جلستين ${bear.d2}. `
+        + `تذكير: هذه سيناريوهات فنية شرطية استرشادية وليست تنبؤاً مضموناً بالأسعار.`;
+
+      return { leaning, leaningLabel, leaningCls, dayRangePct: dayRangePct.toFixed(1), bull, range, bear, speech };
     }
 
     function buildDetailedNarrative(s) {
@@ -2514,8 +2979,10 @@
       const close = Number(s.close) || 0;
       const sma20 = hasNum(s.sma20) ? Number(s.sma20) : null;
       const sma50 = hasNum(s.sma50) ? Number(s.sma50) : null;
+      const sma100 = hasNum(s.sma100) ? Number(s.sma100) : null;
       const sma200 = hasNum(s.sma200) ? Number(s.sma200) : null;
       const rsi = Number(s.rsi14) || 50;
+      const vr = Number(s.vol_ratio) || 0;
       const macdBull = s.signals && s.signals.macd_bullish;
       const hasMacd = hasNum(s.macd) && hasNum(s.macd_signal);
       const golden = s.signals && s.signals.golden_cross;
@@ -2523,91 +2990,167 @@
       const secInfo = getSectorAvg(s.sector);
       const fib = s.fib || null;
 
-      // Determine position: support / resistance / trend
-      let positionState = 'عرضي / متوازن';
+      // Nearest support & resistance
+      const supports = [];
+      const resistances = [];
+      const levelCandidates = [
+        sma20 ? { label: 'متوسط 20 يوم', v: sma20 } : null,
+        sma50 ? { label: 'متوسط 50 يوم', v: sma50 } : null,
+        sma100 ? { label: 'متوسط 100 يوم', v: sma100 } : null,
+        sma200 ? { label: 'متوسط 200 يوم', v: sma200 } : null,
+        fib && hasNum(fib.r618) ? { label: 'فيبوناتشي 61.8%', v: Number(fib.r618) } : null,
+        fib && hasNum(fib.r500) ? { label: 'فيبوناتشي 50%', v: Number(fib.r500) } : null,
+        fib && hasNum(fib.r382) ? { label: 'فيبوناتشي 38.2%', v: Number(fib.r382) } : null,
+        fib && hasNum(fib.high) ? { label: 'قمة 3 شهور', v: Number(fib.high) } : null,
+        fib && hasNum(fib.low) ? { label: 'قاع 3 شهور', v: Number(fib.low) } : null,
+        hasNum(s.high52) ? { label: 'قمة 52 أسبوع', v: Number(s.high52) } : null,
+        hasNum(s.low52) ? { label: 'قاع 52 أسبوع', v: Number(s.low52) } : null,
+      ].filter(Boolean);
+
+      for (const lvItem of levelCandidates) {
+        if (lvItem.v <= close * 0.999) supports.push(lvItem);
+        else if (lvItem.v >= close * 1.001) resistances.push(lvItem);
+      }
+      supports.sort((x, y) => y.v - x.v);
+      resistances.sort((x, y) => x.v - y.v);
+      const nearSup = supports[0] || null;
+      const nearRes = resistances[0] || null;
+
+      let positionState = 'حركة عرضية / تجميع متوازن';
       let planTitle = 'خطة مراقبة متوازنة';
-      let planSteps = [];
-      let mainReason = 'مؤشرات متوازنة نسبياً.';
-      let mainRisk = 'تغيّر مفاجئ في سيولة السوق أو الأخبار.';
+      let mainReason = 'مؤشرات السهم متوازنة حالياً بدون إشارة انفجار واضحة.';
+      let mainRisk = 'تقلبات السوق العامة أو صدور أخبار غير متوقعة على الشركة.';
+      let scenarioNew = '';
+      let scenarioProfit = '';
+      let scenarioLoss = '';
 
       const nearFib618 = fib && hasNum(fib.r618) && Math.abs(close - fib.r618) / fib.r618 <= 0.035;
       const nearSma20Support = sma20 && close >= sma20 * 0.975 && close <= sma20 * 1.03;
       const nearHighRes = (fib && hasNum(fib.high) && close >= fib.high * 0.96) || (pos52 !== null && pos52 >= 85);
 
       if (nearHighRes) {
-        positionState = 'واقف قرب مقاومة مهمة';
-        planTitle = '⚠️ عند مقاومة — تجنّب المطاردة';
-        planSteps = [
-          'لو مش معاك السهم: استنى اختراق واضح أعلى المقاومة بفوليوم مرتفع قبل الدخول.',
-          lv.valid ? `لو معاك السهم: فكّر في جني ربح جزئي قرب ${safeNum(lv.tp1)} ج.م ورفع وقف الخسارة لحماية أرباحك.` : 'لو معاك السهم: فكّر في جني ربح جزئي ورفع وقف الخسارة.',
-        ];
-        mainRisk = 'احتمال ارتداد هابط مؤقت من منطقة المقاومة وجني أرباح.';
+        positionState = 'واقف قرب مقاومة قوية جداً';
+        planTitle = '⚠️ قرب مقاومة — احذر المطاردة بعد الصعود';
+        scenarioNew = `لو مش معاك السهم: لا تشتري دلوقتي. استنى اختراق وإغلاق واضح أعلى ${nearRes ? safeNum(nearRes.v) + ' ج.م (' + nearRes.label + ')' : 'المقاومة'} بفوليوم قوي، أو استنى تراجع للدعم.`;
+        scenarioProfit = `لو معاك السهم وكسبان: فرصة مناسبة لجني جزء من الربح (مثلاً الثلث أو النصف) ورفع وقف الخسارة لحماية باقي الأرباح.`;
+        scenarioLoss = `لو معاك السهم وخسران من سعر أعلى: راقب رد فعل السعر عند المقاومة؛ لو عجز عن الاختراق وبدأ يلف لتحت ففكّر في تخفيف الكمية.`;
+        mainRisk = 'احتمال ارتداد هابط مؤقت من منطقة المقاومة بسبب جني الأرباح.';
       } else if ((nearFib618 || nearSma20Support) && chg >= -2.5) {
         positionState = nearFib618 ? 'واقف عند دعم فيبوناتشي الذهبي 61.8%' : 'واقف عند دعم متوسط 20 يوم';
-        planTitle = '🟢 عند دعم — خطة دخول تدريجي منضبط';
-        planSteps = [
-          lv.valid ? `ممكن الدخول على أجزاء قرب ${safeNum(lv.entryLow)} - ${safeNum(lv.entryHigh)} ج.م مع تأكيد تماسك السعر.` : 'راقب تماسك السعر أعلى الدعم قبل الدخول على أجزاء.',
-          lv.valid ? `التزم بوقف خسارة واضح أسفل ${safeNum(lv.stopLoss)} ج.م، والهدف الأول ${safeNum(lv.tp1)} ج.م.` : 'حافظ على وقف خسارة أسفل الدعم مباشرة.',
-        ];
-        mainReason = 'تمركز السعر قرب دعم فني واضح مع قابلية للارتداد.';
+        planTitle = '🟢 عند دعم فني — خطة دخول تدريجي منضبط';
+        scenarioNew = lv.valid
+          ? `لو مش معاك السهم: ممكن دخول تدريجي على دفعتين قرب ${safeNum(lv.entryLow)} - ${safeNum(lv.entryHigh)} ج.م بشرط تماسك السعر وعدم كسر الدعم.`
+          : `لو مش معاك السهم: راقب ثبات السعر أعلى الدعم قبل الدخول على أجزاء.`;
+        scenarioProfit = lv.valid
+          ? `لو معاك السهم وكسبان: احتفظ مع حماية أرباحك تحت ${safeNum(lv.stopLoss)} ج.م وراقب الهدف الأول عند ${safeNum(lv.tp1)} ج.م.`
+          : `لو معاك السهم وكسبان: احتفظ طالما السهم ثابت أعلى الدعم.`;
+        scenarioLoss = lv.valid
+          ? `لو معاك السهم وخسران: لا تزوّد الكمية إلا بعد تأكيد ارتداد واضح، والتزم بوقف خسارة صارم أسفل ${safeNum(lv.stopLoss)} ج.م.`
+          : `لو معاك السهم وخسران: التزم بإدارة المخاطرة وراقب عدم كسر الدعم.`;
+        mainReason = 'تمركز السعر قرب منطقة دعم واضحة مع قابلية فنية للارتداد.';
       } else if (sma20 && close > sma20 && (!sma50 || close > sma50)) {
         positionState = golden ? 'في اتجاه صاعد قوي (تقاطع ذهبي)' : 'في اتجاه صاعد أعلى المتوسطات';
-        planTitle = '📈 سهم صاعد — احتفاظ أو دخول مع تهدئة';
-        planSteps = [
-          'لو معاك السهم: احتفظ طول ما السعر ثابت أعلى متوسط 20 يوم.',
-          lv.valid ? `لو عايز تدخل جديد: فضّل الشراء عند تهدئة قرب ${safeNum(lv.entryLow)} ج.م مش بعد شمعة صعود كبيرة.` : 'فضّل الدخول مع تهدئة خفيفة وليس بعد قفزة سعرية كبيرة.',
-        ];
-        mainReason = 'اتجاه صاعد أعلى المتوسطات المتحركة الرئيسية.';
-      } else if (sma20 && close < sma20 && (sma50 && close < sma50)) {
+        planTitle = '📈 سهم صاعد — احتفظ أو ادخل مع تهدئة';
+        scenarioNew = lv.valid
+          ? `لو مش معاك السهم: لا تطارد السعر بعد شمعة خضراء كبيرة؛ فضّل الدخول عند تهدئة قرب ${safeNum(lv.entryLow)} ج.م.`
+          : `لو مش معاك السهم: انتظر تهدئة بسيطة قرب أقرب دعم قبل الشراء.`;
+        scenarioProfit = lv.valid
+          ? `لو معاك السهم وكسبان: احتفظ واترك أرباحك تنمو طالما السعر أعلى متوسط 20 يوم، واجني جزءاً عند ${safeNum(lv.tp1)} ج.م.`
+          : `لو معاك السهم وكسبان: احتفظ طالما السعر ثابت أعلى متوسط 20 يوم.`;
+        scenarioLoss = `لو معاك السهم وخسران من قمة سابقة: الاتجاه العام اتحسّن؛ راقب تجاوز أقرب مقاومة عند ${nearRes ? safeNum(nearRes.v) + ' ج.م' : 'القمة الأخيرة'} لاسترداد سعرك.`;
+        mainReason = 'ترتيب إيجابي للسعر أعلى المتوسطات المتحركة الرئيسية.';
+      } else if (sma20 && close < sma20 && sma50 && close < sma50) {
         positionState = 'في اتجاه هابط أسفل المتوسطات';
-        planTitle = '🔴 سهم هابط — حذر وعدم استعجال';
-        planSteps = [
-          'لو مش معاك السهم: تجنّب الدخول حالياً وانتظر أول إشارة استقرار وإغلاق أعلى SMA20.',
-          'لو معاك السهم: التزم بوقف الخسارة ولا تزوّد الكمية في سهم هابط (تجنّب المتوسطات الهابطة العشوائية).',
-        ];
-        mainRisk = 'استمرار الضغط البيعي أسفل المتوسطات المتحركة.';
+        planTitle = '🔴 سهم هابط — حذر وعدم استعجال الشراء';
+        scenarioNew = `لو مش معاك السهم: تجنّب الدخول حالياً ولا تحاول «تصطاد السكين الساقطة». استنى إغلاق واضح أعلى متوسط 20 يوم (${safeNum(sma20)} ج.م).`;
+        scenarioProfit = `لو معاك السهم وكسبان: الاتجاه قصير المدى ضعف — الأفضل تأمين جزء كبير من الربح أو الخروج المنضبط.`;
+        scenarioLoss = `لو معاك السهم وخسران: لا تزوّد الكمية عشوائياً في سهم هابط؛ التزم بوقف خسارة محدد أو خفّف الكمية مع أي ارتداد ضعيف.`;
+        mainRisk = 'استمرار الضغط البيعي طالما السعر أسفل المتوسطات المتحركة.';
       } else {
-        planSteps = [
-          'السهم في منطقة حائرة — راقب اختراق المقاومة أو تماسك الدعم بفوليوم واضح.',
-          lv.valid ? `الوقف الإرشادي عند ${safeNum(lv.stopLoss)} ج.م والهدف الأول عند ${safeNum(lv.tp1)} ج.م.` : 'انتظر إشارة أوضح قبل تحديد مركز.',
-        ];
+        scenarioNew = `لو مش معاك السهم: انتظر قرار واضح — إما اختراق المقاومة ${nearRes ? 'عند ' + safeNum(nearRes.v) + ' ج.م' : ''} أو تماسك قوي قرب الدعم ${nearSup ? 'عند ' + safeNum(nearSup.v) + ' ج.م' : ''}.`;
+        scenarioProfit = `لو معاك السهم وكسبان: حافظ على وقف خسارة متحرك أسفل الدعم الأقرب.`;
+        scenarioLoss = `لو معاك السهم وخسران: راقب الحركة العرضية ولا تفتح مراكز إضافية إلا مع اتجاه واضح.`;
       }
+
+      // Liquidity & volume note
+      let liqDesc = tv >= 20e6
+        ? `السيولة اليومية ممتازة (${fmtEgpShort(tv)} ج.م) وتسمح بالدخول والخروج بسهولة.`
+        : tv >= 5e6
+        ? `السيولة اليومية متوسطة ومقبولة (${fmtEgpShort(tv)} ج.م).`
+        : `السيولة اليومية ضعيفة (${fmtEgpShort(tv)} ج.م) — انتبه لصعوبة الخروج السريع بكمية كبيرة.`;
 
       if (tv < 5e6) {
-        mainRisk = `سيولة يومية ضعيفة (${fmtEgpShort(tv)} ج.م) — صعب الدخول أو الخروج بكميات كبيرة.`;
+        mainRisk = `سيولة ضعيفة جداً (${fmtEgpShort(tv)} ج.م) قد تصعّب البيع وقت الهبوط.`;
       } else if (hasMacd && macdBull && pr.buy >= 60) {
-        mainReason = `زخم إيجابي (MACD صاعد) مع ضغط شراء تقديري ${pr.buy}% وسيولة ${fmtEgpShort(tv)} ج.م.`;
+        mainReason = `زخم إيجابي (MACD صاعد) مع سيطرة مشترين تقديرية ${pr.buy}% وسيولة ${fmtEgpShort(tv)} ج.م.`;
       } else if (secInfo && secInfo.avg >= 0.8 && chg > 0) {
-        mainReason = `السهم صاعد مدعوم بقوة قطاع ${s.sector} (+${secInfo.avg.toFixed(1)}%).`;
+        mainReason = `السهم صاعد مدعوم بقوة قطاع ${s.sector} (${secInfo.avg.toFixed(1)}%+).`;
       }
-
       if (pos52 !== null && pos52 >= 80 && !nearHighRes) {
         mainRisk = `السهم عند ${pos52}% من نطاقه السنوي (قريب من قمة 52 أسبوع).`;
       }
 
+      // Fundamental explanation in plain Arabic
+      const fundParts = [];
+      if (hasNum(s.pe)) {
+        const pe = Number(s.pe);
+        if (pe > 0 && pe < 8) fundParts.push(`مكرر الربحية ${safeNum(pe, 1)} يُعتبر رخيصاً نسبياً وجذاباً.`);
+        else if (pe >= 8 && pe <= 18) fundParts.push(`مكرر الربحية ${safeNum(pe, 1)} في نطاق معتدل ومنطقي.`);
+        else if (pe > 18) fundParts.push(`مكرر الربحية ${safeNum(pe, 1)} مرتفع نسبياً ويحتاج نمواً قوياً لتبريره.`);
+      }
+      if (hasNum(s.roe)) {
+        const roe = Number(s.roe);
+        if (roe >= 18) fundParts.push(`العائد على الملكية ممتاز (${safeNum(roe, 1)}%).`);
+        else if (roe >= 10) fundParts.push(`العائد على الملكية جيد ومقبول (${safeNum(roe, 1)}%).`);
+        else if (roe > 0) fundParts.push(`العائد على الملكية ضعيف نسبياً (${safeNum(roe, 1)}%).`);
+      }
+      if (hasNum(s.debt_eq)) {
+        const de = Number(s.debt_eq);
+        if (de > 1.5) fundParts.push(`نسبة المديونية مرتفعة (${safeNum(de, 2)}) وتستحق الانتباه.`);
+        else fundParts.push(`نسبة المديونية آمنة ومعتدلة (${safeNum(de, 2)}).`);
+      }
+      const fundText = fundParts.length ? fundParts.join(' ') : '';
+
+      const planSteps = [
+        scenarioNew,
+        scenarioProfit,
+        scenarioLoss,
+        `إدارة رأس المال: لا تضع كل السيولة في سهم واحد (يفضّل عدم تجاوز 15 إلى 20% من المحفظة).`,
+      ];
+
       const speechLines = [
-        `تحليل سهم ${s.name || s.symbol}.`,
-        `التقييم الفني الإجمالي ${a.score} من 100، ${a.verdict}.`,
+        `التحليل المفصّل لسهم ${s.name || s.symbol}.`,
+        `التقييم الفني الإجمالي هو ${a.score} من مئة، يعني ${a.verdict}.`,
         `السعر الحالي ${safeNum(close)} جنيه بتغير ${chg >= 0 ? 'موجب' : 'سالب'} ${Math.abs(chg).toFixed(2)} بالمئة.`,
-        `حالة السهم: ${positionState}.`,
-        tv > 0 ? `قيمة التداول اليومية حوالي ${fmtEgpShort(tv)} جنيه.` : '',
-        `تقدير ضغط الجلسة يشير إلى ${pr.buy} بالمئة شراء مقابل ${pr.sell} بالمئة بيع، ومؤشر آر إس آي عند ${rsi.toFixed(1)}.`,
-        hasMacd ? (macdBull ? 'مؤشر ماكد في وضع إيجابي.' : 'مؤشر ماكد في وضع سلبي أو ضعيف.') : '',
+        `الوضع الفني الحالي: ${positionState}.`,
+        nearSup ? `أقرب دعم للسهم عند ${safeNum(nearSup.v)} جنيه عند ${nearSup.label}.` : '',
+        nearRes ? `وأقرب مقاومة عند ${safeNum(nearRes.v)} جنيه عند ${nearRes.label}.` : '',
+        liqDesc,
+        vr >= 1.5 ? `حجم التداول أعلى من المعتاد بمعدل ${vr.toFixed(1)} ضعف، وده يدل على اهتمام واضح بالسهم.` : '',
+        `تقدير ضغط الجلسة يشير إلى ${pr.buy} بالمئة شراء مقابل ${pr.sell} بالمئة بيع.`,
+        `مؤشر القوة النسبية عند ${rsi.toFixed(1)}.`,
+        hasMacd ? (macdBull ? 'مؤشر ماكد إيجابي ويدعم الاتجاه الصاعد.' : 'مؤشر ماكد سلبي أو ضعيف ويحتاج حذر.') : '',
+        golden ? 'ويوجد تقاطع ذهبي لأن متوسط خمسين يوم أعلى من متوسط مئتين يوم.' : '',
         secInfo ? `قطاع ${s.sector} متوسط تغيره اليوم ${secInfo.avg.toFixed(2)} بالمئة.` : '',
-        `أهم سبب: ${mainReason}`,
-        `أهم مخاطرة: ${mainRisk}`,
-        `خطة القرار: ${planSteps.join(' ')}`,
-        `تذكير: هذا تحليل فني آلي للأغراض المعلوماتية فقط وليس توصية بيع أو شراء.`,
+        fundText ? `من الناحية المالية: ${fundText}` : '',
+        `أهم سبب للاهتمام: ${mainReason}`,
+        `أهم مخاطرة يجب مراقبتها: ${mainRisk}`,
+        `والآن تعمل إيه بالظبط؟`,
+        scenarioNew,
+        scenarioProfit,
+        scenarioLoss,
+        `وأخيراً لإدارة المخاطر، لا تدخل بكل رأس مالك في سهم واحد والتزم بوقف الخسارة. هذا تحليل فني آلي للأغراض المعلوماتية فقط وليس توصية بيع أو شراء.`,
       ].filter(Boolean);
 
       return {
         positionState, planTitle, planSteps, mainReason, mainRisk,
         tv, pr, hasMacd, macdBull, golden, pos52, secInfo,
+        nearSup, nearRes, liqDesc, fundText,
         speechText: speechLines.join(' '),
       };
     }
 
-    function renderMarketReport() {
+        function renderMarketReport() {
       const card = document.getElementById('marketReportCard');
       if (!card) return;
       if (!state.stocks.length) { card.classList.add('hidden'); return; }
@@ -2687,6 +3230,58 @@
           </div>`;
       }
 
+      // Leading blue-chip stocks inside market report (readable + listenable)
+      const leaderSymbols = ['COMI', 'TMGH', 'SWDY', 'ETEL', 'FWRY', 'ABUK', 'ADIB', 'EMFD', 'EFIH', 'ORAS'];
+      let leaders = leaderSymbols.map((sym) => state.stocks.find((x) => x.symbol === sym)).filter(Boolean);
+      if (leaders.length < 4) {
+        const extra = [...state.stocks]
+          .filter((x) => !leaders.some((l) => l.symbol === x.symbol))
+          .sort((a, b) => getTradedValue(b) - getTradedValue(a))
+          .slice(0, 6 - leaders.length);
+        leaders = leaders.concat(extra);
+      }
+      leaders = leaders.slice(0, 6);
+
+      window.__leaderSpeechMap = {};
+      const leaderSpeechParts = [];
+      const leadersHtml = leaders.length ? `
+        <div>
+          <div class="text-[11px] font-extrabold text-indigo-300 mb-1.5">🏛️ أبرز الأسهم القيادية (قراءة + استماع)</div>
+          <div class="space-y-2">
+            ${leaders.map((s) => {
+              const a = analyzeStock(s);
+              const det = buildDetailedNarrative(s);
+              const pa = buildPriceActionNote(s, det);
+              const chg = Number(s.change_pct) || 0;
+              const supTxt = det.nearSup ? `دعم ${safeNum(det.nearSup.v)}` : '';
+              const resTxt = det.nearRes ? `مقاومة ${safeNum(det.nearRes.v)}` : '';
+              const shortLine = `${pa.badge}. ${det.positionState}. ${supTxt}${supTxt && resTxt ? ' · ' : ''}${resTxt}.`;
+              const spTxt = `سهم ${s.name || s.symbol}. السعر ${safeNum(s.close)} جنيه بتغير ${chg >= 0 ? 'موجب' : 'سالب'} ${Math.abs(chg).toFixed(2)} بالمئة. التقييم ${a.score} من مئة. ${pa.title}. ${pa.text}`;
+              window.__leaderSpeechMap[s.symbol] = spTxt;
+              leaderSpeechParts.push(`سهم ${s.symbol} عند ${safeNum(s.close)} جنيه، ${chg >= 0 ? 'صاعد' : 'هابط'} ${Math.abs(chg).toFixed(1)} بالمئة، ${pa.badge}.`);
+              return `
+                <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-2.5 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="text-xs font-extrabold text-white">${escapeHtml(s.symbol)}</span>
+                      <span class="text-[10px] text-slate-400 mr-1 truncate">${escapeHtml(s.name || '')}</span>
+                    </div>
+                    <div class="shrink-0 text-[11px] font-bold ${chg > 0 ? 'text-emerald-400' : chg < 0 ? 'text-rose-400' : 'text-slate-300'}" dir="ltr">${safeNum(s.close)} (${chg > 0 ? '+' : ''}${safeNum(chg)}%)</div>
+                  </div>
+                  <div class="text-[11px] text-slate-300 leading-snug">${escapeHtml(shortLine)}</div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] text-indigo-300 font-bold">التقييم: ${a.score}/100 · سيولة ${fmtEgpShort(getTradedValue(s))}</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-leader-speak="${escapeHtml(s.symbol)}" class="leader-speak-btn rounded-lg bg-indigo-600/80 hover:bg-indigo-500 px-2 py-1 text-[10px] font-bold text-white">🔊 استماع</button>
+                      <button type="button" data-ai-symbol="${escapeHtml(s.symbol)}" class="ai-btn rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2 py-1 text-[10px] font-bold text-slate-200">التفاصيل ✨</button>
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+      ` : '';
+
       details.innerHTML = `
         <div class="grid grid-cols-3 gap-2 text-center">
           <div class="rounded-xl bg-emerald-950/30 border border-emerald-800/40 p-2">
@@ -2703,11 +3298,12 @@
           </div>
         </div>
         ${secHtml}
+        ${leadersHtml}
         ${invHtml}
       `;
 
       // Cache speech text
-      window.__mrSpeechText = `ملخص السوق المصري اليوم. حالة السوق ${mr.status_ar}. عدد الأسهم الصاعدة ${mr.advancers}، والهابطة ${mr.decliners}، والمستقرة ${mr.unchanged}. إجمالي قيمة التداول حوالي ${fmtEgpShort(mr.total_traded_value)} جنيه.${topSec ? ` أنشط قطاع اليوم هو ${topSec.sector} بمتوسط تغير ${topSec.avg_change_pct} بالمئة.` : ''}`;
+      window.__mrSpeechText = `ملخص السوق المصري اليوم. حالة السوق ${mr.status_ar}. عدد الأسهم الصاعدة ${mr.advancers}، والهابطة ${mr.decliners}، والمستقرة ${mr.unchanged}. إجمالي قيمة التداول حوالي ${fmtEgpShort(mr.total_traded_value)} جنيه.${topSec ? ` أنشط قطاع اليوم هو ${topSec.sector} بمتوسط تغير ${topSec.avg_change_pct} بالمئة.` : ''} ${leaderSpeechParts.length ? 'أبرز الأسهم القيادية: ' + leaderSpeechParts.join(' ') : ''}`;
     }
 
     function populateSectorSelect() {
@@ -2740,7 +3336,7 @@
         <div class="grid grid-cols-3 gap-1.5">
           ${picks.map(({ s, score }) => {
             const chg = Number(s.change_pct) || 0;
-            return `<button type="button" data-symbol="${escapeHtml(s.symbol)}" class="ai-btn text-right rounded-xl bg-slate-950/75 hover:bg-slate-900 border border-indigo-700/30 p-2 transition">
+            return `<button type="button" data-ai-symbol="${escapeHtml(s.symbol)}" class="ai-btn text-right rounded-xl bg-slate-950/75 hover:bg-slate-900 border border-indigo-700/30 p-2 transition">
               <div class="flex items-center justify-between gap-1">
                 <span class="text-xs font-extrabold text-white">${escapeHtml(s.symbol)}</span>
                 <span class="text-[10px] font-bold text-indigo-300" dir="ltr">${score}</span>
@@ -2807,40 +3403,360 @@
       const aa = analyzeStock(a), bb = analyzeStock(b);
       const lva = calcLevels(a), lvb = calcLevels(b);
       const pra = getSessionPressure(a), prb = getSessionPressure(b);
-      const rows = [
-        ['التقييم الفني', `${aa.score}/100`, `${bb.score}/100`, aa.score >= bb.score ? 'a' : 'b'],
-        ['السعر', `${safeNum(a.close)} ج.م`, `${safeNum(b.close)} ج.م`, ''],
-        ['التغير', `${Number(a.change_pct) > 0 ? '+' : ''}${safeNum(a.change_pct)}%`, `${Number(b.change_pct) > 0 ? '+' : ''}${safeNum(b.change_pct)}%`, Number(a.change_pct) >= Number(b.change_pct) ? 'a' : 'b'],
-        ['السيولة (ج.م)', fmtEgpShort(getTradedValue(a)), fmtEgpShort(getTradedValue(b)), getTradedValue(a) >= getTradedValue(b) ? 'a' : 'b'],
-        ['ضغط الشراء (تقديري)', `${pra.buy}%`, `${prb.buy}%`, pra.buy >= prb.buy ? 'a' : 'b'],
-        ['RSI (14)', safeNum(a.rsi14, 1), safeNum(b.rsi14, 1), ''],
-        ['MACD', hasNum(a.macd) && hasNum(a.macd_signal) ? (a.signals?.macd_bullish ? 'إيجابي ▲' : 'سلبي ▼') : '--', hasNum(b.macd) && hasNum(b.macd_signal) ? (b.signals?.macd_bullish ? 'إيجابي ▲' : 'سلبي ▼') : '--', ''],
-        ['تقاطع ذهبي', a.signals?.golden_cross ? 'نعم ✓' : 'لا', b.signals?.golden_cross ? 'نعم ✓' : 'لا', ''],
-        ['الموقع من 52 أسبوع', hasNum(a.pos52_pct) ? `${a.pos52_pct}%` : '--', hasNum(b.pos52_pct) ? `${b.pos52_pct}%` : '--', ''],
-        ['مكرر الربحية P/E', hasNum(a.pe) ? safeNum(a.pe, 1) : '--', hasNum(b.pe) ? safeNum(b.pe, 1) : '--', ''],
-        ['العائد على الملكية ROE', hasNum(a.roe) ? `${safeNum(a.roe, 1)}%` : '--', hasNum(b.roe) ? `${safeNum(b.roe, 1)}%` : '--', ''],
-        ['العائد/المخاطرة R:R', lva.valid ? `1:${lva.rr1}` : '--', lvb.valid ? `1:${lvb.rr1}` : '--', ''],
+      const tva = getTradedValue(a), tvb = getTradedValue(b);
+      const chga = Number(a.change_pct) || 0, chgb = Number(b.change_pct) || 0;
+      const rsia = hasNum(a.rsi14) ? Number(a.rsi14) : null;
+      const rsib = hasNum(b.rsi14) ? Number(b.rsi14) : null;
+      const hasMacdA = hasNum(a.macd) && hasNum(a.macd_signal);
+      const hasMacdB = hasNum(b.macd) && hasNum(b.macd_signal);
+      const macdBullA = !!(a.signals && a.signals.macd_bullish);
+      const macdBullB = !!(b.signals && b.signals.macd_bullish);
+      const goldA = !!(a.signals && a.signals.golden_cross);
+      const goldB = !!(b.signals && b.signals.golden_cross);
+      const pos52A = hasNum(a.pos52_pct) ? Number(a.pos52_pct) : null;
+      const pos52B = hasNum(b.pos52_pct) ? Number(b.pos52_pct) : null;
+      const peA = hasNum(a.pe) && Number(a.pe) > 0 ? Number(a.pe) : null;
+      const peB = hasNum(b.pe) && Number(b.pe) > 0 ? Number(b.pe) : null;
+      const roeA = hasNum(a.roe) ? Number(a.roe) : null;
+      const roeB = hasNum(b.roe) ? Number(b.roe) : null;
+      const deA = hasNum(a.de) ? Number(a.de) : null;
+      const deB = hasNum(b.de) ? Number(b.de) : null;
+
+      // Helper: lower distance from healthy RSI zone (55) wins
+      const rsiScore = (r) => r === null ? -999 : (r >= 45 && r <= 65 ? 100 - Math.abs(r - 55) : r > 65 ? 70 - (r - 65) * 2 : 70 - (45 - r) * 1.5);
+      // Helper: comfortable 52-week zone (20%-75%) avoids chasing exhausted highs
+      const posScore = (p) => p === null ? -999 : (p >= 20 && p <= 75 ? 100 - Math.abs(p - 50) * 0.5 : p > 75 ? 75 - (p - 75) * 2 : 70 - (20 - p));
+
+      const items = [
+        {
+          label: 'التقييم الفني العام',
+          va: `${aa.score}/100`, vb: `${bb.score}/100`,
+          w: aa.score > bb.score ? 'a' : bb.score > aa.score ? 'b' : 'tie',
+          why: aa.score > bb.score ? 'توافق مؤشرات أعلى' : bb.score > aa.score ? 'توافق مؤشرات أعلى' : 'نفس الدرجة تقريباً',
+        },
+        {
+          label: 'السيولة المتداولة (ج.م)',
+          va: fmtEgpShort(tva), vb: fmtEgpShort(tvb),
+          w: tva > tvb * 1.02 ? 'a' : tvb > tva * 1.02 ? 'b' : 'tie',
+          why: 'فلوس أكتر ودخول/خروج أسهل',
+        },
+        {
+          label: 'الأداء اليومي %',
+          va: `${chga > 0 ? '+' : ''}${safeNum(chga)}%`, vb: `${chgb > 0 ? '+' : ''}${safeNum(chgb)}%`,
+          w: chga > chgb ? 'a' : chgb > chga ? 'b' : 'tie',
+          why: 'أداء أقوى في آخر جلسة',
+        },
+        {
+          label: 'ضغط الشراء (تقديري)',
+          va: `${pra.buy}%`, vb: `${prb.buy}%`,
+          w: pra.buy > prb.buy ? 'a' : prb.buy > pra.buy ? 'b' : 'tie',
+          why: 'إغلاق أقرب لأعلى مدى الجلسة',
+        },
+        {
+          label: 'توازن الزخم (RSI 14)',
+          va: rsia !== null ? safeNum(rsia, 1) : '--', vb: rsib !== null ? safeNum(rsib, 1) : '--',
+          w: rsia === null || rsib === null ? 'na' : rsiScore(rsia) > rsiScore(rsib) + 1 ? 'a' : rsiScore(rsib) > rsiScore(rsia) + 1 ? 'b' : 'tie',
+          why: 'أقرب للمنطقة المريحة (45–65)',
+        },
+        {
+          label: 'اتجاه الماكد (MACD)',
+          va: hasMacdA ? (macdBullA ? 'إيجابي ▲' : 'سلبي ▼') : '--', vb: hasMacdB ? (macdBullB ? 'إيجابي ▲' : 'سلبي ▼') : '--',
+          w: !hasMacdA || !hasMacdB ? 'na' : macdBullA === macdBullB ? 'tie' : macdBullA ? 'a' : 'b',
+          why: 'فوق خط الإشارة = زخم صاعد',
+        },
+        {
+          label: 'التقاطع الذهبي (50/200)',
+          va: goldA ? 'نعم ✓' : 'لا', vb: goldB ? 'نعم ✓' : 'لا',
+          w: goldA === goldB ? 'tie' : goldA ? 'a' : 'b',
+          why: 'اتجاه متوسط وطويل الأجل أقوى',
+        },
+        {
+          label: 'الموقع من 52 أسبوع',
+          va: pos52A !== null ? `${pos52A}%` : '--', vb: pos52B !== null ? `${pos52B}%` : '--',
+          w: pos52A === null || pos52B === null ? 'na' : posScore(pos52A) > posScore(pos52B) + 2 ? 'a' : posScore(pos52B) > posScore(pos52A) + 2 ? 'b' : 'tie',
+          why: 'أبعد عن القمم المشتعلة (>85%)',
+        },
+        {
+          label: 'مكرر الربحية (P/E)',
+          va: peA !== null ? `${safeNum(peA, 1)}x` : '--', vb: peB !== null ? `${safeNum(peB, 1)}x` : '--',
+          w: peA === null || peB === null ? 'na' : peA < peB ? 'a' : peB < peA ? 'b' : 'tie',
+          why: 'الأقل = سعر أرخص مقارنة بالربح',
+        },
+        {
+          label: 'العائد على الملكية (ROE)',
+          va: roeA !== null ? `${safeNum(roeA, 1)}%` : '--', vb: roeB !== null ? `${safeNum(roeB, 1)}%` : '--',
+          w: roeA === null || roeB === null ? 'na' : roeA > roeB ? 'a' : roeB > roeA ? 'b' : 'tie',
+          why: 'الأعلى = كفاءة ربحية أكبر',
+        },
+        {
+          label: 'الديون للملكية (D/E)',
+          va: deA !== null ? safeNum(deA, 2) : '--', vb: deB !== null ? safeNum(deB, 2) : '--',
+          w: deA === null || deB === null ? 'na' : deA < deB ? 'a' : deB < deA ? 'b' : 'tie',
+          why: 'الأقل = أمان مالي أكبر',
+        },
+        {
+          label: 'العائد/المخاطرة (R:R)',
+          va: lva.valid ? `1:${lva.rr1}` : '--', vb: lvb.valid ? `1:${lvb.rr1}` : '--',
+          w: !lva.valid || !lvb.valid ? 'na' : lva.rr1 > lvb.rr1 ? 'a' : lvb.rr1 > lva.rr1 ? 'b' : 'tie',
+          why: 'مكسب متوقع أعلى مقابل الوقف',
+        },
       ];
-      const winner = aa.score > bb.score ? a.symbol : bb.score > aa.score ? b.symbol : 'متقاربان';
+
+      const winsA = items.filter((x) => x.w === 'a').length;
+      const winsB = items.filter((x) => x.w === 'b').length;
+      const ties = items.filter((x) => x.w === 'tie').length;
+      const naCount = items.filter((x) => x.w === 'na').length;
+      const counted = winsA + winsB;
+      const pctA = counted > 0 ? Math.round((winsA / counted) * 100) : 50;
+      const overallWinner = winsA > winsB ? a : winsB > winsA ? b : null;
+
+      // Trader vs Investor recommendation (plain Egyptian Arabic)
+      const tradeA = (aa.score * 0.4) + (tva >= tvb ? 20 : 0) + (pra.buy >= prb.buy ? 15 : 0) + (macdBullA ? 15 : 0);
+      const tradeB = (bb.score * 0.4) + (tvb >= tva ? 20 : 0) + (prb.buy >= pra.buy ? 15 : 0) + (macdBullB ? 15 : 0);
+      const tradePick = tradeA >= tradeB ? a : b;
+
+      const invA = (peA !== null && peB !== null && peA < peB ? 25 : 0) + (roeA !== null && roeB !== null && roeA > roeB ? 25 : 0) + (goldA ? 20 : 0) + (lva.valid ? lva.rr1 * 10 : 0);
+      const invB = (peA !== null && peB !== null && peB < peA ? 25 : 0) + (roeA !== null && roeB !== null && roeB > roeA ? 25 : 0) + (goldB ? 20 : 0) + (lvb.valid ? lvb.rr1 * 10 : 0);
+      const invPick = invA > invB ? a : invB > invA ? b : overallWinner || a;
+
+      const riskOf = (s, rsi, pos, de) => {
+        if (rsi !== null && rsi >= 70) return 'تشبع شرائي — خطر تصحيح قريب';
+        if (pos !== null && pos >= 85) return 'قريب جداً من قمة السنة';
+        if (de !== null && de >= 1.5) return 'نسبة ديون مرتفعة نسبياً';
+        if ((Number(s.vol_ratio) || 0) < 0.7) return 'سيولة هادية أضعف من المعتاد';
+        return 'تقلبات السوق العامة — التزم بالوقف';
+      };
+      const riskA = riskOf(a, rsia, pos52A, deA);
+      const riskB = riskOf(b, rsib, pos52B, deB);
+
+      const overallTxt = overallWinner
+        ? `${overallWinner.symbol} (${overallWinner.name || ''}) كسب ${overallWinner === a ? winsA : winsB} بنود مقابل ${overallWinner === a ? winsB : winsA} بنود.`
+        : `تعادل تام: كل سهم كسب ${winsA} بنود.`;
+
+      const speechText = `مقارنة بين ${a.name || a.symbol} و${b.name || b.symbol}. النتيجة النهائية: ${overallTxt} للمضاربة السريعة الأقرب هو ${tradePick.name || tradePick.symbol}. للمدى المتوسط الأقرب هو ${invPick.name || invPick.symbol}. خلي بالك في ${a.symbol} من ${riskA}، وفي ${b.symbol} من ${riskB}.`;
+      window.__cmpSpeechText = speechText;
+
       body.innerHTML = `
-        <div class="rounded-xl bg-indigo-950/35 border border-indigo-700/40 px-3 py-2 text-xs text-indigo-200 text-center font-bold">
-          الأفضل إجمالاً حالياً حسب التقييم الفني: <span class="text-white">${escapeHtml(winner)}</span>
+        <!-- Scoreboard Header (RAYL Style) -->
+        <div class="rounded-2xl bg-slate-950 border border-amber-500/40 p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span class="text-emerald-300">🏆 ${escapeHtml(a.symbol)}: ${winsA} بنود</span>
+            <span class="text-[10px] text-slate-400">${ties} تعادل${naCount ? ` · ${naCount} غير متاح` : ''}</span>
+            <span class="text-sky-300">🏆 ${escapeHtml(b.symbol)}: ${winsB} بنود</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-sky-500/50 overflow-hidden flex">
+            <div class="h-full bg-emerald-400 transition-all" style="width:${pctA}%"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div class="text-[11px] font-bold text-amber-200">${escapeHtml(overallTxt)}</div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="cmpSpeakBtn" type="button" class="rounded-lg bg-emerald-700/80 hover:bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white">🔊 اسمع</button>
+              <button id="cmpStopBtn" type="button" class="hidden rounded-lg bg-rose-700/80 hover:bg-rose-600 px-2 py-1 text-[10px] font-bold text-white">■</button>
+            </div>
+          </div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-[11px] border-collapse">
-            <thead><tr class="text-slate-400 border-b border-slate-800"><th class="text-right py-1.5">المعيار</th><th class="py-1.5 text-white">${escapeHtml(a.symbol)}</th><th class="py-1.5 text-white">${escapeHtml(b.symbol)}</th></tr></thead>
-            <tbody>
-              ${rows.map(([k, va, vb, w]) => `<tr class="border-b border-slate-800/60 text-center">
-                <td class="text-right py-1.5 text-slate-300 font-semibold">${k}</td>
-                <td class="py-1.5 ${w === 'a' ? 'text-emerald-400 font-extrabold' : 'text-slate-200'}">${va}</td>
-                <td class="py-1.5 ${w === 'b' ? 'text-emerald-400 font-extrabold' : 'text-slate-200'}">${vb}</td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
+
+        <!-- Round-by-Round Cards -->
+        <div class="space-y-1.5">
+          ${items.map((it) => {
+            const winBadge = it.w === 'a'
+              ? `<span class="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[9.5px] font-bold text-emerald-300">🏆 ${escapeHtml(a.symbol)}</span>`
+              : it.w === 'b'
+              ? `<span class="rounded-full bg-sky-500/20 border border-sky-500/40 px-2 py-0.5 text-[9.5px] font-bold text-sky-300">🏆 ${escapeHtml(b.symbol)}</span>`
+              : it.w === 'tie'
+              ? `<span class="rounded-full bg-slate-800 border border-slate-700 px-2 py-0.5 text-[9.5px] font-bold text-slate-300">⚖️ تعادل</span>`
+              : `<span class="rounded-full bg-slate-900 border border-slate-800 px-2 py-0.5 text-[9.5px] text-slate-500">بيانات ناقصة</span>`;
+            return `<div class="rounded-xl bg-slate-950/90 border border-slate-800/90 px-3 py-2">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold text-slate-200">${escapeHtml(it.label)}</span>
+                ${winBadge}
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center text-[11px]">
+                <div class="rounded-lg py-1 px-2 ${it.w === 'a' ? 'bg-emerald-950/40 text-emerald-300 font-extrabold border border-emerald-800/50' : 'bg-slate-900 text-slate-300'}">${escapeHtml(a.symbol)}: <span dir="ltr">${it.va}</span></div>
+                <div class="rounded-lg py-1 px-2 ${it.w === 'b' ? 'bg-sky-950/40 text-sky-300 font-extrabold border border-sky-800/50' : 'bg-slate-900 text-slate-300'}">${escapeHtml(b.symbol)}: <span dir="ltr">${it.vb}</span></div>
+              </div>
+              <div class="text-[9.5px] text-slate-400 mt-1">${escapeHtml(it.why)}</div>
+            </div>`;
+          }).join('')}
+        </div>
+
+        <!-- Readable Egyptian Arabic Verdict -->
+        <div class="rounded-2xl bg-indigo-950/35 border border-indigo-500/40 p-3 space-y-2 text-[11px] leading-relaxed">
+          <div class="font-extrabold text-indigo-200">📝 الخلاصة المقروءة بالمصري</div>
+          <div class="text-slate-200">• <b>للمضاربة القصيرة:</b> الأقرب حالياً هو <b class="text-amber-300">${escapeHtml(tradePick.symbol)}</b> لأنه أجمع في السيولة والزخم وضغط الجلسة.</div>
+          <div class="text-slate-200">• <b>للمدى المتوسط / الاستثمار:</b> الأقرب هو <b class="text-emerald-300">${escapeHtml(invPick.symbol)}</b> على أساس التقييم المالي والمكرر والاتجاه الأطول.</div>
+          <div class="grid grid-cols-1 gap-1 pt-1 border-t border-indigo-800/40 text-[10.5px]">
+            <div class="text-rose-200">⚠️ <b>مخاطرة ${escapeHtml(a.symbol)}:</b> ${escapeHtml(riskA)}</div>
+            <div class="text-rose-200">⚠️ <b>مخاطرة ${escapeHtml(b.symbol)}:</b> ${escapeHtml(riskB)}</div>
+          </div>
+          <div class="text-[9px] text-slate-400 pt-1">قراءة آلية مقارنة من بيانات آخر إغلاق وليست توصية استثمارية.</div>
         </div>`;
+
+      document.getElementById('cmpSpeakBtn')?.addEventListener('click', () => {
+        if (window.__cmpSpeechText) speakArabic(window.__cmpSpeechText, 'cmpStopBtn');
+      });
+      document.getElementById('cmpStopBtn')?.addEventListener('click', stopSpeech);
+    }
+
+    function getPreBuyVerdict(s) {
+      const a = analyzeStock(s);
+      const lv = calcLevels(s);
+      const rsi = hasNum(s.rsi14) ? Number(s.rsi14) : 50;
+      const pos52 = hasNum(s.pos52_pct) ? Number(s.pos52_pct) : null;
+      const vr = Number(s.vol_ratio) || 0;
+      const pr = getSessionPressure(s);
+      if (rsi >= 72 || (pos52 !== null && pos52 >= 90)) {
+        return { cls: 'bg-rose-500/20 border-rose-500/40 text-rose-300', badge: '⚠️ استنى — لا تطارد السهم', reason: rsi >= 72 ? `تشبع شرائي (RSI ${safeNum(rsi,1)})؛ احتمال تهدئة أو تصحيح قريب.` : 'قريب جداً من قمة 52 أسبوع؛ انتظر اختراق بثبات أو تراجع للدعم.' };
+      }
+      if (a.score >= 62 && lv.valid && lv.rr1 >= 1.4 && pr.buy >= 48) {
+        return { cls: 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300', badge: '✅ مناسب للدخول التدريجي', reason: `تقييم ${a.score}/100 مع عائد/مخاطرة 1:${lv.rr1} وضغط شراء تقديري ${pr.buy}%. قسّم الدخول على دفعتين.` };
+      }
+      if (a.score >= 48) {
+        return { cls: 'bg-amber-500/20 border-amber-500/40 text-amber-300', badge: '🟡 راقب وانتظر تأكيد', reason: `السهم متوازن (${a.score}/100). راقب ثباته فوق أقرب دعم أو زيادة سيولة (حالياً ${safeNum(vr,1)}x).` };
+      }
+      return { cls: 'bg-rose-500/15 border-rose-500/35 text-rose-200', badge: '⏳ ضعيف حالياً — الأفضل الانتظار', reason: `تقييم منخفض (${a.score}/100)؛ راقب ارتداد واضح أو قارن بالبدائل الأقوى بالأسفل.` };
+    }
+
+    function getBetterAlternatives(s, limit = 2) {
+      const aScore = analyzeStock(s).score;
+      const sameSec = state.stocks.filter((x) => x.symbol !== s.symbol && x.sector && x.sector === s.sector && getTradedValue(x) >= 3e6);
+      const pool = sameSec.length >= 2 ? sameSec : state.stocks.filter((x) => x.symbol !== s.symbol && getTradedValue(x) >= 5e6);
+      return pool
+        .map((x) => ({ s: x, sc: analyzeStock(x).score, tv: getTradedValue(x) }))
+        .filter((x) => x.sc > aScore || sameSec.length >= 1)
+        .sort((x, y) => (y.sc - x.sc) || (y.tv - x.tv))
+        .slice(0, limit);
+    }
+
+    function renderWatchlistPanel() {
+      const cntEl = document.getElementById('wlTabCount');
+      if (cntEl) {
+        cntEl.textContent = String(state.watchlist.length);
+        cntEl.classList.toggle('hidden', state.watchlist.length === 0);
+      }
+      const sel = document.getElementById('wlAddSelect');
+      if (sel && state.stocks.length) {
+        const curVal = sel.value;
+        const sorted = [...state.stocks].sort((x, y) => String(x.symbol).localeCompare(String(y.symbol)));
+        sel.innerHTML = `<option value="">اختر سهماً لإضافته للمراقبة...</option>` + sorted.map((x) => `<option value="${escapeHtml(x.symbol)}">${escapeHtml(x.symbol)} — ${escapeHtml(x.name || '')}</option>`).join('');
+        if (curVal) sel.value = curVal;
+      }
+      const listEl = document.getElementById('wlCardsList');
+      if (!listEl) return;
+      if (!state.watchlist.length) {
+        listEl.innerHTML = `<div class="rounded-2xl bg-slate-900/70 border border-dashed border-slate-700 p-6 text-center text-xs text-slate-400">
+          قائمة المراقبة فاضية حالياً.<br/>اختار أي سهم من القائمة فوق أو اضغط أيقونة <b class="text-amber-300">⭐/👁️</b> على كارت السهم عشان تتابعه قبل الشراء.
+        </div>`;
+        return;
+      }
+      const cards = state.watchlist.map((sym) => {
+        const s = state.stocks.find((x) => x.symbol === sym);
+        if (!s) return `<div class="rounded-2xl bg-slate-900 border border-slate-800 p-3 flex items-center justify-between text-xs"><span class="text-slate-300 font-bold">${escapeHtml(sym)} — غير موجود في البيانات الحالية</span><button type="button" data-wl-remove="${escapeHtml(sym)}" class="text-rose-400 font-bold px-2">حذف</button></div>`;
+        const a = analyzeStock(s);
+        const lv = calcLevels(s);
+        const chg = Number(s.change_pct) || 0;
+        const v = getPreBuyVerdict(s);
+        const alts = getBetterAlternatives(s, 2);
+        return `<article class="rounded-2xl bg-slate-900/95 border border-slate-800 p-3.5 space-y-2.5 shadow-lg">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-black text-white">${escapeHtml(s.symbol)}</span>
+                <span class="text-[10px] rounded-full bg-slate-800 px-2 py-0.5 font-bold text-amber-300" dir="ltr">${a.score}/100</span>
+              </div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(s.name || '')}</div>
+            </div>
+            <div class="text-left">
+              <div class="text-sm font-black text-white" dir="ltr">${safeNum(s.close)} ج.م</div>
+              <div class="text-[11px] font-bold ${chg >= 0 ? 'text-emerald-400' : 'text-rose-400'}" dir="ltr">${chg > 0 ? '+' : ''}${safeNum(chg)}%</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border px-3 py-2 text-[11px] leading-relaxed ${v.cls}">
+            <div class="font-extrabold">${v.badge}</div>
+            <div class="mt-0.5 opacity-95">${escapeHtml(v.reason)}</div>
+          </div>
+
+          ${lv.valid ? `<div class="grid grid-cols-4 gap-1.5 text-center text-[10px]">
+            <div class="rounded-xl bg-sky-950/40 border border-sky-800/40 py-1.5"><div class="text-sky-300 font-bold">دخول</div><div class="font-black text-white" dir="ltr">${safeNum(lv.entryMid)}</div></div>
+            <div class="rounded-xl bg-emerald-950/40 border border-emerald-800/40 py-1.5"><div class="text-emerald-300 font-bold">هدف 1</div><div class="font-black text-emerald-300" dir="ltr">${safeNum(lv.tp1)}</div></div>
+            <div class="rounded-xl bg-emerald-950/40 border border-emerald-800/40 py-1.5"><div class="text-emerald-300 font-bold">هدف 2</div><div class="font-black text-emerald-200" dir="ltr">${safeNum(lv.tp2)}</div></div>
+            <div class="rounded-xl bg-rose-950/40 border border-rose-800/40 py-1.5"><div class="text-rose-300 font-bold">وقف</div><div class="font-black text-rose-300" dir="ltr">${safeNum(lv.stopLoss)}</div></div>
+          </div>` : '<div class="text-[10px] text-slate-500">مستويات الدخول والأهداف غير متاحة لهذا السهم</div>'}
+
+          ${alts.length ? `<div class="rounded-xl bg-slate-950 border border-slate-800 p-2 space-y-1">
+            <div class="text-[10px] font-bold text-indigo-300">💡 بدائل أقوى للمقارنة (${escapeHtml(s.sector || 'السوق')}):</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${alts.map((alt) => `<button type="button" data-ai-symbol="${escapeHtml(alt.s.symbol)}" class="rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 px-2 py-1 text-[10px] font-bold text-slate-200">${escapeHtml(alt.s.symbol)} <span class="text-emerald-400" dir="ltr">${alt.sc}/100</span></button>`).join('')}
+            </div>
+          </div>` : ''}
+
+          <div class="grid grid-cols-3 gap-1.5 pt-1">
+            <button type="button" data-wl-explain="${escapeHtml(s.symbol)}" class="rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 py-1.5 text-[10.5px] font-bold text-amber-200">🎬 شرح مرئي</button>
+            <button type="button" data-wl-bought="${escapeHtml(s.symbol)}" class="rounded-xl bg-emerald-600/80 hover:bg-emerald-500 py-1.5 text-[10.5px] font-bold text-white">✅ تم الشراء</button>
+            <button type="button" data-wl-remove="${escapeHtml(s.symbol)}" class="rounded-xl bg-slate-800 hover:bg-rose-900/60 py-1.5 text-[10.5px] font-bold text-slate-300">إزالة ×</button>
+          </div>
+        </article>`;
+      }).join('');
+      listEl.innerHTML = cards;
+
+      listEl.querySelectorAll('[data-wl-remove]').forEach((b) => b.addEventListener('click', () => toggleWatch(b.dataset.wlRemove)));
+      listEl.querySelectorAll('[data-wl-explain]').forEach((b) => b.addEventListener('click', () => openVideoExplainModal(b.dataset.wlExplain)));
+      listEl.querySelectorAll('[data-ai-symbol]').forEach((b) => b.addEventListener('click', () => openAiModal(b.dataset.aiSymbol)));
+      listEl.querySelectorAll('[data-wl-bought]').forEach((b) => b.addEventListener('click', () => {
+        const sym = b.dataset.wlBought;
+        const st = state.stocks.find((x) => x.symbol === sym);
+        toggleWatch(sym);
+        state.tab = 'portfolio';
+        renderTabs();
+        if (st && document.getElementById('pfSymbol')) {
+          document.getElementById('pfSymbol').value = sym;
+          if (document.getElementById('pfAvgPrice')) document.getElementById('pfAvgPrice').value = Number(st.close || 0).toFixed(2);
+        }
+      }));
     }
 
     // Wire new buttons
+    document.getElementById('pfCopyJsonBtn')?.addEventListener('click', () => {
+      const payload = JSON.stringify({
+        positions: state.portfolio.map((p) => ({
+          symbol: String(p.symbol || '').toUpperCase(),
+          shares: Number(p.shares) || 0,
+          avgPrice: Number(p.avgPrice) || 0,
+        })),
+        note: 'ملف مزامنة محفظتي مع تقارير التليجرام اليومية',
+      }, null, 2);
+      const msg = document.getElementById('pfSyncMsg');
+      if (!state.portfolio.length) {
+        if (msg) { msg.textContent = 'أضف سهم واحد على الأقل في محفظتك الأول.'; msg.classList.remove('hidden'); }
+        return;
+      }
+      navigator.clipboard?.writeText(payload).then(() => {
+        if (msg) { msg.textContent = 'تم نسخ portfolio.json — الصقه في ملف portfolio.json على GitHub.'; msg.classList.remove('hidden'); setTimeout(() => msg.classList.add('hidden'), 5000); }
+      }).catch(() => {
+        if (msg) { msg.textContent = 'تعذر النسخ التلقائي — استخدم زر نسخ الملخص.'; msg.classList.remove('hidden'); }
+      });
+    });
+    document.getElementById('wlAddBtn')?.addEventListener('click', () => {
+      const sel = document.getElementById('wlAddSelect');
+      const sym = (sel?.value || '').toUpperCase().trim();
+      if (!sym) return;
+      if (!isWatched(sym)) toggleWatch(sym);
+      sel.value = '';
+    });
+    document.getElementById('wlCopyBotBtn')?.addEventListener('click', () => {
+      const txt = state.watchlist.join(',');
+      const msg = document.getElementById('wlCopyMsg');
+      if (!txt) {
+        if (msg) { msg.textContent = 'أضف سهم واحد على الأقل الأول.'; msg.classList.remove('hidden'); }
+        return;
+      }
+      navigator.clipboard?.writeText(txt).then(() => {
+        if (msg) { msg.textContent = `تم نسخ (${txt}) — الصقه في EGX_WATCHLIST على GitHub.`; msg.classList.remove('hidden'); setTimeout(() => msg.classList.add('hidden'), 4500); }
+      }).catch(() => {
+        if (msg) { msg.textContent = `انسخ القائمة يدوياً: ${txt}`; msg.classList.remove('hidden'); }
+      });
+    });
     document.getElementById('mrToggleBtn')?.addEventListener('click', () => {
       const det = document.getElementById('mrDetails');
       const btn = document.getElementById('mrToggleBtn');
@@ -2862,6 +3778,10 @@
     document.getElementById('modalSpeedBtn')?.addEventListener('click', (e) => {
       state.speechRate = state.speechRate >= 1.25 ? 1.0 : 1.25;
       e.target.textContent = `السرعة: ${state.speechRate}x`;
+    });
+    document.getElementById('modalVideoBtn')?.addEventListener('click', () => {
+      stopSpeech();
+      if (state.currentAiSymbol) openVideoExplainModal(state.currentAiSymbol);
     });
     document.getElementById('modalCompareBtn')?.addEventListener('click', () => {
       stopSpeech();
@@ -2885,6 +3805,419 @@
     // Stop speech when closing AI modal
     document.getElementById('closeModalBtn')?.addEventListener('click', stopSpeech);
     document.getElementById('closeModalBtn2')?.addEventListener('click', stopSpeech);
+
+
+    // ===== Animated Visual Explainer (Storyboard Player) =====
+    const vidState = { timer: null, idx: 0, playing: true, slides: [], audioOn: false };
+
+    function stopVideoPlayer() {
+      if (vidState.timer) { clearInterval(vidState.timer); vidState.timer = null; }
+      vidState.playing = false;
+      stopSpeech();
+    }
+
+    function renderVideoSlide() {
+      const stage = document.getElementById('vidStage');
+      const prog = document.getElementById('vidProgress');
+      const playBtn = document.getElementById('vidPlayBtn');
+      const clock = document.getElementById('vidClock');
+      if (!stage || !prog || !vidState.slides.length) return;
+      const i = vidState.idx;
+      if (clock) clock.textContent = `شريحة ${i + 1} من ${vidState.slides.length}`;
+      prog.innerHTML = vidState.slides.map((slItem, k) =>
+        `<button type="button" data-vid-jump="${k}" title="${escapeHtml(slItem.title || '')}" class="h-2 rounded-full transition-all cursor-pointer ${k < i ? 'bg-amber-400' : k === i ? 'bg-emerald-400 animate-pulse' : 'bg-slate-800 hover:bg-slate-700'}"></button>`
+      ).join('');
+      prog.querySelectorAll('[data-vid-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          vidState.idx = Number(btn.dataset.vidJump) || 0;
+          renderVideoSlide();
+        });
+      });
+      const sl = vidState.slides[i];
+      stage.innerHTML = sl.html;
+      if (playBtn) playBtn.textContent = vidState.playing ? '⏸ إيقاف' : '▶ تشغيل';
+      if (vidState.audioOn && sl.speech) speakArabic(sl.speech, 'modalStopSpeakBtn');
+    }
+
+    function startVideoTimer() {
+      if (vidState.timer) clearInterval(vidState.timer);
+      vidState.playing = true;
+      vidState.timer = setInterval(() => {
+        if (!vidState.playing) return;
+        vidState.idx = (vidState.idx + 1) % vidState.slides.length;
+        renderVideoSlide();
+      }, 12000);
+    }
+
+    function makeTrendSvg(kind) {
+      if (kind === 'bull') {
+        return `<svg viewBox="0 0 260 72" class="w-full h-20"><defs><linearGradient id="vgBull" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.35"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><path d="M10 60 L60 48 L95 52 L145 32 L185 36 L250 12 L250 68 L10 68 Z" fill="url(#vgBull)"/><polyline points="10,60 60,48 95,52 145,32 185,36 250,12" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="250" cy="12" r="5" fill="#34d399"/></svg>`;
+      }
+      if (kind === 'bear') {
+        return `<svg viewBox="0 0 260 72" class="w-full h-20"><defs><linearGradient id="vgBear" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7185" stop-opacity="0.35"/><stop offset="100%" stop-color="#fb7185" stop-opacity="0"/></linearGradient></defs><path d="M10 14 L65 26 L105 22 L155 44 L195 40 L250 60 L250 68 L10 68 Z" fill="url(#vgBear)"/><polyline points="10,14 65,26 105,22 155,44 195,40 250,60" fill="none" stroke="#fb7185" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="250" cy="60" r="5" fill="#fb7185"/></svg>`;
+      }
+      return `<svg viewBox="0 0 260 72" class="w-full h-20"><line x1="10" y1="20" x2="250" y2="20" stroke="#fbbf24" stroke-dasharray="5 5" stroke-opacity="0.5"/><line x1="10" y1="54" x2="250" y2="54" stroke="#38bdf8" stroke-dasharray="5 5" stroke-opacity="0.5"/><polyline points="10,38 55,24 100,50 145,26 190,48 250,34" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="250" cy="34" r="5" fill="#fbbf24"/></svg>`;
+    }
+
+    function openVideoExplainModal(symbol) {
+      const s = state.stocks.find((x) => x.symbol === symbol);
+      if (!s) return;
+      stopSpeech();
+      const a = analyzeStock(s);
+      const lv = calcLevels(s);
+      const det = buildDetailedNarrative(s);
+      const pa = buildPriceActionNote(s, det);
+      const sc = buildSessionScenarios(s, det, lv);
+      const chg = Number(s.change_pct) || 0;
+      const close = Number(s.close) || 0;
+      const volR = Number(s.vol_ratio) || 0;
+      const rsi = hasNum(s.rsi14) ? Number(s.rsi14) : null;
+      const tv = Number(det.tv) || (close * (Number(s.volume) || 0));
+      const tvTxt = tv >= 1e9 ? `${(tv / 1e9).toFixed(2)} مليار` : tv >= 1e6 ? `${(tv / 1e6).toFixed(1)} مليون` : tv > 0 ? `${Math.round(tv).toLocaleString('en-US')}` : '--';
+      const svgKind = sc.leaning === 'bull' ? 'bull' : sc.leaning === 'bear' ? 'bear' : 'range';
+      const stockName = s.name || s.symbol;
+      const hookMood = chg >= 3 ? 'طالع بقوة النهارده' : chg > 0 ? 'طالع بهدوء' : chg <= -3 ? 'نازل بضغط قوي' : chg < 0 ? 'متراجع شوية' : 'مستقر مكانه';
+      const rsiExplain = rsi === null ? 'غير متاح' : rsi >= 70 ? 'تشبع شرائي — ممكن يهدى أو يصحح' : rsi >= 55 ? 'زخم شرائي كويس ومريح' : rsi >= 40 ? 'منطقة محايدة / توازن' : rsi >= 30 ? 'ضعف زخم وتراجع' : 'تشبع بيعي — قريب من ارتداد محتمل';
+      const macdExplain = !det.hasMacd ? 'غير متاح حالياً' : det.macdBull ? 'إيجابي (الماكد فوق الإشارة — زخم صاعد)' : 'سلبي (الماكد تحت الإشارة — ضغط هابط)';
+      const maRow = (label, val) => {
+        if (!hasNum(val)) return `<div class="rounded-lg bg-slate-900 border border-slate-800 p-1.5 text-center"><div class="text-[9px] text-slate-400">${label}</div><div class="text-[11px] font-bold text-slate-500">--</div></div>`;
+        const above = close >= Number(val);
+        return `<div class="rounded-lg bg-slate-900 border ${above ? 'border-emerald-700/50' : 'border-rose-700/50'} p-1.5 text-center"><div class="text-[9px] text-slate-400">${label}</div><div class="text-[11px] font-extrabold text-white" dir="ltr">${safeNum(val)}</div><div class="text-[8px] font-bold ${above ? 'text-emerald-400' : 'text-rose-400'}">${above ? 'فوقه ↑' : 'تحته ↓'}</div></div>`;
+      };
+      const fib = s.fib || null;
+      const peVal = hasNum(s.pe) && Number(s.pe) > 0 ? Number(s.pe) : null;
+      const roeVal = hasNum(s.roe) ? Number(s.roe) : null;
+      const deVal = hasNum(s.de) ? Number(s.de) : null;
+      const pe = peVal !== null ? `${safeNum(peVal)}x` : 'غير متاح';
+      const eps = hasNum(s.eps) ? `${safeNum(s.eps)} ج.م` : 'غير متاح';
+      const roe = roeVal !== null ? `${safeNum(roeVal)}%` : 'غير متاح';
+      const de = deVal !== null ? `${safeNum(deVal)}` : 'غير متاح';
+      const mcap = hasNum(s.market_cap) ? (Number(s.market_cap) >= 1e9 ? `${(Number(s.market_cap) / 1e9).toFixed(2)} مليار` : `${(Number(s.market_cap) / 1e6).toFixed(0)} مليون`) : 'غير متاح';
+      const pos52Val = det.pos52 !== null ? Math.max(0, Math.min(100, Math.round(det.pos52))) : null;
+
+      // Single-stock 10-item checklist (Matches Compare Scorecard Style!)
+      const checks = [
+        { k: 'التقييم الفني', st: a.score >= 65 ? 'pass' : a.score >= 45 ? 'mid' : 'warn', why: `${a.score}/100` },
+        { k: 'الاتجاه (SMA50)', st: hasNum(s.sma50) ? (close >= Number(s.sma50) ? 'pass' : 'warn') : 'na', why: hasNum(s.sma50) ? (close >= Number(s.sma50) ? 'فوق متوسط 50' : 'تحت متوسط 50') : '' },
+        { k: 'التقاطع الذهبي', st: det.golden ? 'pass' : 'mid', why: det.golden ? '50 فوق 200' : 'لم يتحقق' },
+        { k: 'نشاط السيولة', st: volR >= 1.4 ? 'pass' : volR >= 0.8 ? 'mid' : 'warn', why: `حجم ${safeNum(volR)}x` },
+        { k: 'ضغط الجلسة (تقديري)', st: det.pr.buy >= 60 ? 'pass' : det.pr.buy >= 40 ? 'mid' : 'warn', why: `شراء ${det.pr.buy}%` },
+        { k: 'الزخم (RSI 14)', st: rsi === null ? 'na' : (rsi >= 45 && rsi <= 68 ? 'pass' : rsi > 72 ? 'warn' : 'mid'), why: rsi !== null ? safeNum(rsi, 1) : '' },
+        { k: 'الماكد (MACD)', st: !det.hasMacd ? 'na' : (det.macdBull ? 'pass' : 'warn'), why: det.hasMacd ? (det.macdBull ? 'إيجابي ↑' : 'سلبي ↓') : '' },
+        { k: 'الموقع السنوي (52W)', st: pos52Val === null ? 'na' : (pos52Val <= 75 && pos52Val >= 15 ? 'pass' : pos52Val > 85 ? 'warn' : 'mid'), why: pos52Val !== null ? `${pos52Val}%` : '' },
+        { k: 'مكرر الربحية (P/E)', st: peVal === null ? 'na' : (peVal <= 12 ? 'pass' : peVal <= 22 ? 'mid' : 'warn'), why: peVal !== null ? `${safeNum(peVal, 1)}x` : '' },
+        { k: 'العائد على الملكية', st: roeVal === null ? 'na' : (roeVal >= 15 ? 'pass' : roeVal >= 8 ? 'mid' : 'warn'), why: roeVal !== null ? `${safeNum(roeVal, 1)}%` : '' },
+        { k: 'الديون (D/E)', st: deVal === null ? 'na' : (deVal <= 0.8 ? 'pass' : deVal <= 1.5 ? 'mid' : 'warn'), why: deVal !== null ? safeNum(deVal, 2) : '' },
+        { k: 'العائد/المخاطرة', st: !lv.valid ? 'na' : (lv.rr1 >= 1.8 ? 'pass' : lv.rr1 >= 1.2 ? 'mid' : 'warn'), why: lv.valid ? `1:${lv.rr1}` : '' },
+      ];
+      const validChecks = checks.filter((c) => c.st !== 'na');
+      const passCnt = validChecks.filter((c) => c.st === 'pass').length;
+      const midCnt = validChecks.filter((c) => c.st === 'mid').length;
+      const warnCnt = validChecks.filter((c) => c.st === 'warn').length;
+      const chipOf = (st) => st === 'pass' ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : st === 'warn' ? 'bg-rose-500/20 border-rose-500/40 text-rose-300' : 'bg-amber-500/15 border-amber-500/40 text-amber-300';
+      const iconOf = (st) => st === 'pass' ? '✅' : st === 'warn' ? '⚠️' : '🟡';
+      const sbEl = document.getElementById('vidScoreboard');
+      if (sbEl) {
+        sbEl.innerHTML = `<span class="text-emerald-300">✅ نجح في ${passCnt}</span><span class="text-amber-300">🟡 ${midCnt} متوازن</span><span class="text-rose-300">⚠️ ${warnCnt} تنبيه</span><span class="text-slate-400">من ${validChecks.length} بند</span>`;
+      }
+
+      document.getElementById('vidTitle').textContent = `${s.symbol} — ${stockName}`;
+
+      const badgeChip = (label, st, txt) => `<div class="rounded-lg border px-2 py-1 text-[10px] font-bold flex items-center justify-between gap-1 ${chipOf(st)}"><span>${iconOf(st)} ${label}</span><span dir="ltr">${escapeHtml(txt)}</span></div>`;
+
+      vidState.slides = [
+        {
+          title: 'السعر والاتجاه',
+          speech: `الشريحة الأولى: السعر والاتجاه. سهم ${stockName} قفل عند ${safeNum(s.close)} جنيه، يعني ${chg >= 0 ? 'طالع' : 'نازل'} ${safeNum(Math.abs(chg))} في المية. تقييمه ${a.score} من مئة، ونجح في ${passCnt} بند من أصل ${validChecks.length}.`,
+          html: `
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-amber-500/20 text-amber-300 px-2.5 py-0.5 text-[10px] font-extrabold">1/6 · السعر والاتجاه والمتوسطات</span>
+              <span class="rounded-full px-2 py-0.5 text-[10px] font-bold border ${sc.leaningCls}">${escapeHtml(sc.leaningLabel)}</span>
+            </div>
+            <div class="text-center my-1.5">
+              <div class="text-[11px] font-bold text-slate-300">«${escapeHtml(stockName)}» ${hookMood}</div>
+              <div class="text-3xl font-black text-white tracking-tight" dir="ltr">${safeNum(s.close)} <span class="text-sm font-bold text-slate-400">ج.م</span></div>
+              <div class="inline-flex items-center gap-2 mt-0.5">
+                <span class="text-sm font-extrabold ${chg >= 0 ? 'text-emerald-400' : 'text-rose-400'}" dir="ltr">${chg > 0 ? '+' : ''}${safeNum(chg)}%</span>
+                <span class="text-slate-600">•</span>
+                <span class="text-xs font-extrabold text-amber-300" dir="ltr">تقييم ${a.score}/100</span>
+              </div>
+            </div>
+            <div class="my-1">${makeTrendSvg(svgKind)}</div>
+            <div class="grid grid-cols-3 gap-1.5 my-1">
+              ${maRow('متوسط 20', s.sma20)}
+              ${maRow('متوسط 50', s.sma50)}
+              ${maRow('متوسط 200', s.sma200)}
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 mt-1">
+              ${badgeChip('المتوسط 50', checks[1].st === 'na' ? 'mid' : checks[1].st, checks[1].why || '--')}
+              ${badgeChip('تقاطع ذهبي', checks[2].st, checks[2].why)}
+            </div>`,
+        },
+        {
+          title: 'السيولة والزخم',
+          speech: `الشريحة الثانية: السيولة والزخم. قيمة التداول ${tvTxt} جنيه، وحجم التداول ${safeNum(volR)} ضعف المتوسط. ضغط الشراء التقديري ${det.pr.buy} في المية. مؤشر آر إس آي ${rsi !== null ? safeNum(rsi) : 'غير متاح'} يعني ${rsiExplain}. والماكد ${macdExplain}.`,
+          html: `
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-sky-500/20 text-sky-300 px-2.5 py-0.5 text-[10px] font-extrabold">2/6 · تقييم السيولة والزخم</span>
+              <span class="text-[10px] font-bold text-slate-400" dir="ltr">حجم ${safeNum(volR)}x</span>
+            </div>
+            <div class="text-center my-1.5">
+              <div class="text-[10px] text-slate-400">قيمة التداول اليوم</div>
+              <div class="text-3xl font-black text-sky-300">${escapeHtml(tvTxt)} <span class="text-sm font-bold text-slate-400">ج.م</span></div>
+              <div class="text-[10px] text-slate-300">${escapeHtml(det.liqDesc)}</div>
+            </div>
+            <div class="my-1.5">
+              <div class="flex justify-between text-[10px] font-bold mb-1">
+                <span class="text-emerald-400">شراء تقديري ${det.pr.buy}%</span>
+                <span class="text-rose-400">بيع تقديري ${100 - det.pr.buy}%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-rose-500/40 overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:${det.pr.buy}%"></div></div>
+              <div class="text-[9px] text-slate-500 text-center mt-0.5">تقدير من مدى الجلسة اليومي — وليس دفتر أوامر لحظي</div>
+            </div>
+            <div class="space-y-1.5 mt-1">
+              ${badgeChip('نشاط السيولة', checks[3].st, checks[3].why)}
+              ${badgeChip('الزخم RSI', checks[5].st === 'na' ? 'mid' : checks[5].st, `${checks[5].why || '--'} · ${rsiExplain.split('—')[0].trim()}`)}
+              ${badgeChip('اتجاه MACD', checks[6].st === 'na' ? 'mid' : checks[6].st, checks[6].why || '--')}
+            </div>`,
+        },
+        {
+          title: 'حركة السعر والموقع السنوي',
+          speech: `الشريحة الثالثة: حركة السعر وموقعه خلال السنة. ${pa.title}. ${pa.text}`,
+          html: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="rounded-full bg-indigo-500/20 text-indigo-300 px-2.5 py-0.5 text-[10px] font-extrabold">3/6 · حركة السعر والموقع السنوي</span>
+              <span class="rounded-full border px-2 py-0.5 text-[9.5px] font-bold ${chipOf(checks[7].st === 'na' ? 'mid' : checks[7].st)}">${iconOf(checks[7].st === 'na' ? 'mid' : checks[7].st)} ${pos52Val !== null ? pos52Val + '%' : '--'}</span>
+            </div>
+            <div class="rounded-xl border p-3 text-[11px] leading-relaxed mb-2 ${pa.cls}">
+              <div class="font-extrabold mb-1">${escapeHtml(pa.badge)} — ${escapeHtml(pa.title)}</div>
+              <div>${escapeHtml(pa.text)}</div>
+            </div>
+            ${pos52Val !== null ? `<div class="rounded-xl bg-slate-900 border border-slate-800 p-2.5 mb-2">
+              <div class="flex justify-between text-[10px] font-bold mb-1">
+                <span class="text-rose-300">قاع السنة: ${safeNum(s.low52)}</span>
+                <span class="text-amber-300">موقعه: ${pos52Val}%</span>
+                <span class="text-emerald-300">قمة السنة: ${safeNum(s.high52)}</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-slate-800 relative overflow-hidden"><div class="h-full bg-gradient-to-l from-emerald-400 to-sky-400 rounded-full" style="width:${pos52Val}%"></div></div>
+            </div>` : ''}
+            ${fib && hasNum(fib.r618) ? `<div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+              <div class="rounded-lg bg-slate-900 border border-slate-800 p-1.5"><div class="text-slate-400 text-[9px]">فيبو 38.2%</div><div class="font-bold text-white" dir="ltr">${safeNum(fib.r382)}</div></div>
+              <div class="rounded-lg bg-slate-900 border border-slate-800 p-1.5"><div class="text-slate-400 text-[9px]">فيبو 50%</div><div class="font-bold text-white" dir="ltr">${safeNum(fib.r500)}</div></div>
+              <div class="rounded-lg bg-slate-900 border border-slate-800 p-1.5"><div class="text-slate-400 text-[9px]">فيبو 61.8%</div><div class="font-bold text-amber-300" dir="ltr">${safeNum(fib.r618)}</div></div>
+            </div>` : '<div class="text-[10px] text-slate-500 text-center">بيانات فيبوناتشي التفصيلية غير متوفرة لهذا السهم</div>'}`,
+        },
+        {
+          title: 'الدعوم وسيناريوهات بكرة',
+          speech: `الشريحة الرابعة: الدعوم والمقاومات وسيناريوهات بكرة وجلستين. أقرب دعم عند ${det.nearSup ? safeNum(det.nearSup.v) : 'غير محدد'} جنيه، وأقرب مقاومة عند ${det.nearRes ? safeNum(det.nearRes.v) : 'غير محدد'} جنيه. سيناريو الصعود حتى ${sc.bull.d2}، العرضي ${sc.range.d1}، والهبوط حتى ${sc.bear.d2}.`,
+          html: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="rounded-full bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 text-[10px] font-extrabold">4/6 · الدعوم والمقاومات وبكرة</span>
+              <span class="rounded-full border px-2 py-0.5 text-[9.5px] font-bold ${chipOf(checks[11].st === 'na' ? 'mid' : checks[11].st)}">R:R ${lv.valid ? '1:' + lv.rr1 : '--'}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center mb-2.5">
+              <div class="rounded-2xl bg-emerald-950/40 border border-emerald-700/50 p-2.5">
+                <div class="text-[10px] font-bold text-emerald-300">أقرب دعم (أرضية)</div>
+                <div class="text-2xl font-black text-white mt-0.5" dir="ltr">${det.nearSup ? safeNum(det.nearSup.v) : '--'}</div>
+                <div class="text-[9px] text-slate-400 mt-0.5">${det.nearSup ? escapeHtml(det.nearSup.label) : ''}</div>
+              </div>
+              <div class="rounded-2xl bg-rose-950/40 border border-rose-700/50 p-2.5">
+                <div class="text-[10px] font-bold text-rose-300">أقرب مقاومة (سقف)</div>
+                <div class="text-2xl font-black text-white mt-0.5" dir="ltr">${det.nearRes ? safeNum(det.nearRes.v) : '--'}</div>
+                <div class="text-[9px] text-slate-400 mt-0.5">${det.nearRes ? escapeHtml(det.nearRes.label) : ''}</div>
+              </div>
+            </div>
+            <div class="space-y-1.5 text-[11px]">
+              <div class="rounded-xl bg-emerald-950/30 border border-emerald-800/40 px-3 py-2 flex items-center justify-between gap-2"><span class="font-bold text-emerald-300">🟢 لو كمّل صعود</span><span class="text-white font-bold" dir="ltr">بكرة ${sc.bull.d1} · جلستين ${sc.bull.d2}</span></div>
+              <div class="rounded-xl bg-amber-950/25 border border-amber-800/40 px-3 py-2 flex items-center justify-between gap-2"><span class="font-bold text-amber-300">🟡 لو اتحرك عرضي</span><span class="text-white font-bold" dir="ltr">${sc.range.d1}</span></div>
+              <div class="rounded-xl bg-rose-950/25 border border-rose-800/40 px-3 py-2 flex items-center justify-between gap-2"><span class="font-bold text-rose-300">🔴 لو حصل ضغط بيع</span><span class="text-white font-bold" dir="ltr">بكرة ${sc.bear.d1} · جلستين ${sc.bear.d2}</span></div>
+            </div>`,
+        },
+        {
+          title: 'تقييم الأساسيات للشركة',
+          speech: `الشريحة الخامسة: تقييم قوة الشركة وأساسياتها بند ببند. ${det.fundText}`,
+          html: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="rounded-full bg-purple-500/20 text-purple-300 px-2.5 py-0.5 text-[10px] font-extrabold">5/6 · تقييم الأساسيات بند ببند</span>
+              <span class="text-[10px] text-slate-400">${escapeHtml(s.sector || '')}</span>
+            </div>
+            <div class="space-y-1.5 mb-2">
+              ${badgeChip('مكرر الربحية P/E', checks[8].st === 'na' ? 'mid' : checks[8].st, pe)}
+              ${badgeChip('العائد على الملكية ROE', checks[9].st === 'na' ? 'mid' : checks[9].st, roe)}
+              ${badgeChip('الديون للملكية D/E', checks[10].st === 'na' ? 'mid' : checks[10].st, de)}
+            </div>
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-2.5 text-[10.5px] leading-relaxed text-slate-200">
+              <div class="text-[9.5px] text-purple-300 font-bold mb-1">ربحية السهم: ${eps} · القيمة السوقية: ${mcap}</div>
+              ${escapeHtml(det.fundText || 'البيانات المالية التفصيلية غير متوفرة حالياً لهذا السهم من المصدر.')}
+            </div>`,
+        },
+        {
+          title: 'لوحة النتيجة وخطة القرار',
+          speech: `الشريحة السادسة والأخيرة: الخلاصة. سهم ${stockName} نجح في ${passCnt} بنود، وعنده ${midCnt} بنود متوازنة، و${warnCnt} تنبيهات من أصل ${validChecks.length} بند. أهم سبب: ${det.mainReason}. أهم مخاطرة: ${det.mainRisk}.`,
+          html: `
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="rounded-full bg-amber-500/20 text-amber-300 px-2.5 py-0.5 text-[10px] font-extrabold">6/6 · النتيجة النهائية وخطة القرار</span>
+              <span class="text-[10px] text-amber-300 font-bold">${passCnt}/${validChecks.length} بند ناجح</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1 mb-2">
+              ${validChecks.map((c) => `<div class="rounded-lg border px-2 py-1 text-[9.5px] font-bold flex items-center justify-between gap-1 ${chipOf(c.st)}"><span class="truncate">${iconOf(c.st)} ${escapeHtml(c.k)}</span><span class="shrink-0" dir="ltr">${escapeHtml(c.why)}</span></div>`).join('')}
+            </div>
+            <div class="space-y-1 text-[10.5px] mb-1.5">
+              <div class="rounded-xl bg-emerald-950/35 border border-emerald-700/50 px-2.5 py-1.5 leading-snug"><b class="text-emerald-300">✅ أهم سبب:</b> ${escapeHtml(det.mainReason)}</div>
+              <div class="rounded-xl bg-rose-950/35 border border-rose-700/50 px-2.5 py-1.5 leading-snug"><b class="text-rose-300">⚠️ أهم مخاطرة:</b> ${escapeHtml(det.mainRisk)}</div>
+            </div>
+            ${lv.valid ? `<div class="grid grid-cols-3 gap-1.5 text-center mt-1">
+              <div class="rounded-xl bg-sky-950/50 border border-sky-700/50 py-1.5"><div class="text-[9px] text-sky-300 font-bold">دخول مقترح</div><div class="text-sm font-black text-white" dir="ltr">${safeNum(lv.entryMid)}</div></div>
+              <div class="rounded-xl bg-emerald-950/50 border border-emerald-700/50 py-1.5"><div class="text-[9px] text-emerald-300 font-bold">هدف أول</div><div class="text-sm font-black text-emerald-300" dir="ltr">${safeNum(lv.tp1)}</div></div>
+              <div class="rounded-xl bg-rose-950/50 border border-rose-700/50 py-1.5"><div class="text-[9px] text-rose-300 font-bold">وقف خسارة</div><div class="text-sm font-black text-rose-300" dir="ltr">${safeNum(lv.stopLoss)}</div></div>
+            </div>` : ''}`,
+        },
+      ];
+
+      vidState.idx = 0;
+      vidState.audioOn = false;
+      const ab = document.getElementById('vidAudioBtn');
+      if (ab) ab.textContent = '🔇 بدون صوت';
+      document.getElementById('videoExplainModal')?.classList.remove('hidden');
+      renderVideoSlide();
+      startVideoTimer();
+    }
+
+    document.getElementById('closeVideoBtn')?.addEventListener('click', () => {
+      stopVideoPlayer();
+      document.getElementById('videoExplainModal')?.classList.add('hidden');
+    });
+    document.getElementById('videoExplainModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'videoExplainModal') {
+        stopVideoPlayer();
+        e.target.classList.add('hidden');
+      }
+    });
+    document.getElementById('vidPrevBtn')?.addEventListener('click', () => {
+      if (!vidState.slides.length) return;
+      vidState.idx = (vidState.idx - 1 + vidState.slides.length) % vidState.slides.length;
+      renderVideoSlide();
+    });
+    document.getElementById('vidNextBtn')?.addEventListener('click', () => {
+      if (!vidState.slides.length) return;
+      vidState.idx = (vidState.idx + 1) % vidState.slides.length;
+      renderVideoSlide();
+    });
+    document.getElementById('vidPlayBtn')?.addEventListener('click', () => {
+      if (vidState.playing) {
+        if (vidState.timer) { clearInterval(vidState.timer); vidState.timer = null; }
+        vidState.playing = false;
+        stopSpeech();
+      } else {
+        startVideoTimer();
+      }
+      renderVideoSlide();
+    });
+    document.getElementById('vidAudioBtn')?.addEventListener('click', (e) => {
+      vidState.audioOn = !vidState.audioOn;
+      e.target.textContent = vidState.audioOn ? '🔊 مع صوت' : '🔇 بدون صوت';
+      if (!vidState.audioOn) stopSpeech();
+      else renderVideoSlide();
+    });
+
+
+    // ===== Custom Price Alerts + Corporate Actions Disclosures =====
+    const PRICE_ALERTS_KEY = 'egx_price_alerts_v1';
+    function loadPriceAlerts() {
+      try {
+        const raw = localStorage.getItem(PRICE_ALERTS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) { return []; }
+    }
+    function savePriceAlerts() {
+      try { localStorage.setItem(PRICE_ALERTS_KEY, JSON.stringify(state.priceAlerts || [])); } catch (_) {}
+    }
+    state.priceAlerts = loadPriceAlerts();
+
+    function isPriceAlertTriggered(al) {
+      const s = state.stocks.find((x) => x.symbol === al.symbol);
+      if (!s) return { hit: false, close: null };
+      const c = Number(s.close) || 0;
+      const t = Number(al.target) || 0;
+      const hit = al.dir === 'below' ? c <= t : c >= t;
+      return { hit, close: c };
+    }
+
+    function renderModalPriceAlerts(sym) {
+      const box = document.getElementById('paCurrentList');
+      if (!box) return;
+      const mine = (state.priceAlerts || []).map((a, idx) => ({ a, idx })).filter(({ a }) => a.symbol === sym);
+      if (!mine.length) { box.innerHTML = ''; return; }
+      box.innerHTML = mine.map(({ a, idx }) => {
+        const st = isPriceAlertTriggered(a);
+        const cls = st.hit ? 'bg-emerald-950/40 border-emerald-600/50 text-emerald-200' : 'bg-slate-900 border-slate-800 text-slate-300';
+        return `<div class="rounded-lg border px-2 py-1 flex items-center justify-between gap-2 text-[10px] ${cls}">
+          <span>${st.hit ? '✅ تحقق!' : '⏳ قيد المتابعة:'} ${a.dir === 'below' ? 'تحت ≤' : 'فوق ≥'} <b>${safeNum(a.target)}</b> ج.م</span>
+          <button type="button" data-pa-del="${idx}" class="pa-del-btn text-rose-400 hover:text-rose-300 font-bold px-1">×</button>
+        </div>`;
+      }).join('');
+    }
+
+    function renderGlobalPriceAlertsSection() {
+      const sec = document.getElementById('priceAlertsSection');
+      if (!sec) return 0;
+      const arr = state.priceAlerts || [];
+      if (!arr.length) {
+        sec.classList.add('hidden');
+        sec.innerHTML = '';
+        return 0;
+      }
+      let hitCount = 0;
+      const rows = arr.map((a, idx) => {
+        const st = isPriceAlertTriggered(a);
+        if (st.hit) hitCount++;
+        const cls = st.hit
+          ? 'bg-emerald-950/40 border-emerald-600/50'
+          : 'bg-slate-950/70 border-slate-800';
+        return `<div class="rounded-xl border p-2.5 flex items-center justify-between gap-2 text-[11px] ${cls}">
+          <div class="min-w-0">
+            <div class="font-extrabold text-white">${escapeHtml(a.symbol)} <span class="text-[10px] font-bold ${st.hit ? 'text-emerald-300' : 'text-amber-300'}">${st.hit ? '✅ وصل للسعر!' : '⏳ منتظر'}</span></div>
+            <div class="text-[10px] text-slate-300 mt-0.5">الشرط: ${a.dir === 'below' ? 'تحت ≤' : 'فوق ≥'} <b>${safeNum(a.target)}</b> ج.م${st.close !== null ? ` · الإغلاق: <b>${safeNum(st.close)}</b>` : ''}</div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-ai-symbol="${escapeHtml(a.symbol)}" class="ai-btn rounded-lg bg-indigo-600/25 border border-indigo-500/40 px-2 py-1 text-[10px] font-bold text-indigo-200">فحص</button>
+            <button type="button" data-pa-del="${idx}" class="pa-del-btn rounded-lg bg-rose-950/50 border border-rose-800/50 px-2 py-1 text-[10px] font-bold text-rose-300">حذف</button>
+          </div>
+        </div>`;
+      }).join('');
+      sec.classList.remove('hidden');
+      sec.innerHTML = `<div class="text-xs font-extrabold text-amber-300">⏰ تنبيهات الأسعار المخصّصة (${arr.length}${hitCount ? ` · تحقق ${hitCount}` : ''})</div>${rows}`;
+      return hitCount;
+    }
+
+    document.getElementById('paSaveBtn')?.addEventListener('click', () => {
+      const sym = state.currentAiSymbol;
+      const dir = document.getElementById('paDir')?.value === 'below' ? 'below' : 'above';
+      const target = Number(document.getElementById('paTarget')?.value);
+      if (!sym || !Number.isFinite(target) || target <= 0) {
+        alert('اكتب سعراً صحيحاً أكبر من صفر.');
+        return;
+      }
+      state.priceAlerts.unshift({ symbol: sym, dir, target: Math.round(target * 100) / 100 });
+      savePriceAlerts();
+      const inp = document.getElementById('paTarget');
+      if (inp) inp.value = '';
+      renderModalPriceAlerts(sym);
+      renderAlerts();
+    });
+
+    document.addEventListener('click', (e) => {
+      const del = e.target.closest('.pa-del-btn');
+      if (!del) return;
+      const idx = Number(del.dataset.paDel);
+      if (Number.isInteger(idx) && idx >= 0 && idx < state.priceAlerts.length) {
+        state.priceAlerts.splice(idx, 1);
+        savePriceAlerts();
+        if (state.currentAiSymbol) renderModalPriceAlerts(state.currentAiSymbol);
+        renderAlerts();
+      }
+    });
 
     loadFromGitHub();
   </script>
