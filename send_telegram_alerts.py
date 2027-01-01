@@ -1,6 +1,8 @@
+import asyncio
 import io
 import json
 import os
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -298,6 +300,61 @@ def send_telegram_photo(token, chat_id, png_bytes, caption):
         return resp.read().decode("utf-8")
 
 
+
+EGYPTIAN_VOICE = os.environ.get("EGX_TTS_VOICE", "ar-EG-ShakirNeural").strip() or "ar-EG-ShakirNeural"
+
+
+def build_voice_mp3(text):
+    """Generate a natural Egyptian Arabic MP3 using edge-tts. Returns bytes or None."""
+    try:
+        import edge_tts
+    except ImportError:
+        return None
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
+            tmp_path = tf.name
+
+        async def _run():
+            comm = edge_tts.Communicate(text, voice=EGYPTIAN_VOICE)
+            await comm.save(tmp_path)
+
+        asyncio.run(_run())
+        data = Path(tmp_path).read_bytes()
+        return data if len(data) > 500 else None
+    except Exception as e:
+        print("edge-tts generation failed:", e)
+        return None
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.unlink(tmp_path)
+            except Exception:
+                pass
+
+
+def send_telegram_audio(token, chat_id, mp3_bytes, title, performer="EGX Filter"):
+    boundary = "----EGXAudioBoundary7MA4YWxkTrZu0gW"
+    parts = []
+    def add_field(name, value):
+        parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n".encode("utf-8"))
+    add_field("chat_id", str(chat_id))
+    add_field("title", title[:60])
+    add_field("performer", performer[:60])
+    parts.append(
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"report.mp3\"\r\nContent-Type: audio/mpeg\r\n\r\n".encode("utf-8")
+        + mp3_bytes
+        + f"\r\n--{boundary}--\r\n".encode("utf-8")
+    )
+    body = b"".join(parts)
+    url = f"https://api.telegram.org/bot{token}/sendAudio"
+    req = urllib.request.Request(
+        url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}, method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=35) as resp:
+        return resp.read().decode("utf-8")
+
+
 def main():
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -342,15 +399,28 @@ def main():
         lines.append("تنبيه: قراءة آلية من آخر إغلاق وليست توصية استثمارية.")
         caption = "\n".join(lines)
         png = build_card_png(sym, close, chg, score, lv, alts)
+        sent_ok = False
         if png:
             try:
                 send_telegram_photo(token, chat_id, png, caption)
-                wl_sent += 1
-                continue
+                sent_ok = True
             except Exception as e:
                 print(f"sendPhoto failed for watchlist {sym}:", e)
-        send_telegram_text(token, chat_id, caption)
+        if not sent_ok:
+            send_telegram_text(token, chat_id, caption)
         wl_sent += 1
+
+        # Optional Egyptian Arabic voice note (non-fatal)
+        dir_word = "طالع" if chg > 0 else "نازل" if chg < 0 else "مستقر"
+        alt_speech = f" وأقوى بديل للمقارنة هو {alts[0][0]} بتقييم {alts[0][1]} من مية." if alts else ""
+        lvl_speech = f" الدخول المقترح عند {lv['entry']:.2f} جنيه، الهدف الأول {lv['tp1']:.2f}، الهدف الثاني {lv['tp2']:.2f}، ووقف الخسارة {lv['stop']:.2f} جنيه." if lv.get("valid") else ""
+        voice_txt = f"متابعة قبل الشراء لسهم {s.get('name', sym)}. السعر قفل عند {close:.2f} جنيه، يعني {dir_word} {abs(chg):.2f} في المية، وتقييمه {score} من مية. القرار المبدئي: {badge}. {reason}.{lvl_speech}{alt_speech}"
+        mp3 = build_voice_mp3(voice_txt)
+        if mp3:
+            try:
+                send_telegram_audio(token, chat_id, mp3, f"متابعة {sym} ({date_str})")
+            except Exception as e:
+                print(f"sendAudio failed for watchlist {sym}:", e)
 
     # 2. My Portfolio (After-Buy) Daily Visual Reports + Next-Session Scenarios
     pf_sent = 0
@@ -390,15 +460,26 @@ def main():
         ]
         caption = "\n".join(lines)
         png = build_portfolio_card_png(sym, close, chg, score, avg_price, shares, pnl_egp, pnl_pct, sc)
+        sent_ok = False
         if png:
             try:
                 send_telegram_photo(token, chat_id, png, caption)
-                pf_sent += 1
-                continue
+                sent_ok = True
             except Exception as e:
                 print(f"sendPhoto failed for portfolio {sym}:", e)
-        send_telegram_text(token, chat_id, caption)
+        if not sent_ok:
+            send_telegram_text(token, chat_id, caption)
         pf_sent += 1
+
+        # Optional Egyptian Arabic voice note (non-fatal)
+        pnl_word = "كسبان" if pnl_egp >= 0 else "خسران"
+        voice_txt = f"متابعة محفظتك لسهم {s.get('name', sym)}. الإغلاق {close:.2f} جنيه. إنت {pnl_word} حوالي {abs(pnl_egp):.0f} جنيه، يعني {abs(pnl_pct):.2f} في المية. الجلسة القادمة: {sc['leaning']}. لو صعد ممكن يوصل {sc['bull1']:.2f} ثم {sc['bull2']:.2f}، ولو عرضي بين {sc['rng_lo']:.2f} و{sc['rng_hi']:.2f}، ولو هبط ممكن يختبر {sc['bear1']:.2f} ثم {sc['bear2']:.2f}. النصيحة: {advice}"
+        mp3 = build_voice_mp3(voice_txt)
+        if mp3:
+            try:
+                send_telegram_audio(token, chat_id, mp3, f"محفظتي {sym} ({date_str})")
+            except Exception as e:
+                print(f"sendAudio failed for portfolio {sym}:", e)
 
     print(f"Sent Telegram reports: watchlist={wl_sent}, portfolio={pf_sent}.")
 
