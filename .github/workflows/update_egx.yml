@@ -29,21 +29,22 @@ jobs:
       - name: Fetch EGX prices
         run: python fetch_egx.py
 
-      - name: Commit updated prices
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add egx_prices.json
-          if git diff --staged --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "Update EGX prices"
-            git push
-          fi
-
-      - name: Send Telegram alerts (if configured)
+      - name: Send Telegram alerts & build Arabic MP3 audio
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           EGX_WATCHLIST: ${{ vars.EGX_WATCHLIST }}
         run: python send_telegram_alerts.py
+
+      - name: Commit updated prices and audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add egx_prices.json
+          if [ -d audio ]; then git add audio; fi
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update EGX prices and Arabic audio"
+            git push
+          fi
