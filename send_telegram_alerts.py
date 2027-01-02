@@ -418,6 +418,11 @@ def main():
         mp3 = build_voice_mp3(voice_txt)
         if mp3:
             try:
+                Path("audio").mkdir(exist_ok=True)
+                (Path("audio") / f"{sym}.mp3").write_bytes(mp3)
+            except Exception as e:
+                print(f"Saving audio/{sym}.mp3 failed:", e)
+            try:
                 send_telegram_audio(token, chat_id, mp3, f"متابعة {sym} ({date_str})")
             except Exception as e:
                 print(f"sendAudio failed for watchlist {sym}:", e)
@@ -476,6 +481,11 @@ def main():
         voice_txt = f"متابعة محفظتك لسهم {s.get('name', sym)}. الإغلاق {close:.2f} جنيه. إنت {pnl_word} حوالي {abs(pnl_egp):.0f} جنيه، يعني {abs(pnl_pct):.2f} في المية. الجلسة القادمة: {sc['leaning']}. لو صعد ممكن يوصل {sc['bull1']:.2f} ثم {sc['bull2']:.2f}، ولو عرضي بين {sc['rng_lo']:.2f} و{sc['rng_hi']:.2f}، ولو هبط ممكن يختبر {sc['bear1']:.2f} ثم {sc['bear2']:.2f}. النصيحة: {advice}"
         mp3 = build_voice_mp3(voice_txt)
         if mp3:
+            try:
+                Path("audio").mkdir(exist_ok=True)
+                (Path("audio") / f"{sym}.mp3").write_bytes(mp3)
+            except Exception as e:
+                print(f"Saving audio/{sym}.mp3 failed:", e)
             try:
                 send_telegram_audio(token, chat_id, mp3, f"محفظتي {sym} ({date_str})")
             except Exception as e:
