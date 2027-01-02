@@ -80,7 +80,7 @@
     <nav id="mainTabs" class="grid grid-cols-6 gap-1 mb-4 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800">
       <button type="button" data-tab="radar" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition bg-emerald-600 text-white">الرادار</button>
       <button type="button" data-tab="stocks" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">الأسهم</button>
-      <button type="button" data-tab="watchlist" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">👁️ المراقبة<span id="wlTabCount" class="hidden mr-0.5 rounded-full bg-amber-500/25 px-1 text-[9px] text-amber-300">0</span></button>
+      <button type="button" data-tab="watchlist" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white whitespace-nowrap">المراقبة<span id="wlTabCount" class="hidden mr-0.5 rounded-full bg-amber-500/25 px-1 text-[9px] text-amber-300">0</span></button>
       <button type="button" data-tab="portfolio" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">محفظتي</button>
       <button type="button" data-tab="currencies" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">العملات</button>
       <button type="button" data-tab="metals" class="main-tab rounded-xl py-2 text-[10px] sm:text-sm font-bold transition text-slate-300 hover:text-white">الذهب</button>
@@ -369,9 +369,12 @@
           <button id="wlCopyBotBtn" type="button" class="shrink-0 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 px-2.5 py-1.5 text-[10px] font-extrabold text-amber-200">📋 نسخ للبوت</button>
         </div>
 
-        <div class="flex gap-2">
-          <select id="wlAddSelect" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"></select>
-          <button id="wlAddBtn" type="button" class="shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 text-xs font-bold text-white">+ أضف</button>
+        <div class="relative">
+          <div class="flex gap-2">
+            <input id="wlAddInput" type="search" autocomplete="off" placeholder="ابحث بالكود أو الاسم (مثل COMI أو طلعت)..." class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+            <button id="wlAddBtn" type="button" class="shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 text-xs font-bold text-white">+ أضف</button>
+          </div>
+          <div id="wlSuggestList" class="hidden mt-1.5 rounded-xl bg-slate-950 border border-slate-700/90 divide-y divide-slate-800/80 max-h-56 overflow-y-auto shadow-xl"></div>
         </div>
         <p id="wlCopyMsg" class="hidden text-[10px] font-bold text-emerald-300"></p>
         <p class="text-[9.5px] text-slate-500 leading-relaxed">لمزامنة القائمة مع رسايل التليجرام اليومية: انسخ الأسهم بالزرار فوق وحطّها في متغير GitHub <code class="text-slate-300">EGX_WATCHLIST</code> أو في ملف <code class="text-slate-300">watchlist.json</code>.</p>
@@ -562,8 +565,14 @@
           <button id="closeCompareBtn" type="button" aria-label="إغلاق" class="rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 w-9 h-9 flex items-center justify-center text-lg font-bold">×</button>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <select id="cmpSelectA" class="rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none"></select>
-          <select id="cmpSelectB" class="rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none"></select>
+          <div class="space-y-1">
+            <input id="cmpFilterA" type="search" placeholder="ابحث للسهم الأول..." class="w-full rounded-lg bg-slate-950 border border-slate-800 px-2 py-1 text-[10.5px] text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+            <select id="cmpSelectA" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none"></select>
+          </div>
+          <div class="space-y-1">
+            <input id="cmpFilterB" type="search" placeholder="ابحث للسهم الثاني..." class="w-full rounded-lg bg-slate-950 border border-slate-800 px-2 py-1 text-[10.5px] text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none" />
+            <select id="cmpSelectB" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs text-white focus:border-sky-500 focus:outline-none"></select>
+          </div>
         </div>
         <div id="cmpBody" class="space-y-2.5"></div>
       </div>
@@ -2726,6 +2735,13 @@
       __speechQueue = [];
       __speechActive = false;
       try {
+        if (window.__egxAudio) {
+          window.__egxAudio.pause();
+          window.__egxAudio.currentTime = 0;
+          window.__egxAudio = null;
+        }
+      } catch (_) {}
+      try {
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       } catch (_) {}
       const btn1 = document.getElementById('modalStopSpeakBtn');
@@ -2761,24 +2777,54 @@
       return chunks;
     }
 
-    function speakArabic(text, stopBtnId) {
-      if (!('speechSynthesis' in window)) {
-        alert('متصفحك لا يدعم القراءة الصوتية.');
+    function playRepoArabicMp3(symbol, stopBtn, hintEl) {
+      const sym = String(symbol || '').toUpperCase().trim();
+      if (!sym) {
+        if (hintEl) {
+          hintEl.classList.remove('hidden');
+          hintEl.innerHTML = 'ℹ️ هاتفك لا يحتوي على صوت عربي — يمكنك سماع التحليل المصري مباشرة على <b>تليجرام</b>.';
+        }
         return;
       }
+      const audio = new Audio(`./audio/${encodeURIComponent(sym)}.mp3?t=${Date.now()}`);
+      window.__egxAudio = audio;
+      if (stopBtn) stopBtn.classList.remove('hidden');
+      if (hintEl) {
+        hintEl.classList.remove('hidden');
+        hintEl.innerHTML = `🎙️ جارٍ تشغيل الصوت المصري المسجّل لسهم <b>${escapeHtml(sym)}</b>...`;
+      }
+      audio.onended = () => {
+        window.__egxAudio = null;
+        if (stopBtn) stopBtn.classList.add('hidden');
+      };
+      audio.onerror = () => {
+        window.__egxAudio = null;
+        if (stopBtn) stopBtn.classList.add('hidden');
+        if (hintEl) {
+          hintEl.classList.remove('hidden');
+          hintEl.innerHTML = `ℹ️ هاتفك لا يحتوي على صوت عربي، ولم يُنشأ ملف صوت لسهم <b>${escapeHtml(sym)}</b> بعد. أضفه للمراقبة أو محفظتي (أو اسمعه على تليجرام).`;
+        }
+      };
+      audio.play().catch(() => {
+        if (stopBtn) stopBtn.classList.add('hidden');
+      });
+    }
+
+    function speakArabic(text, stopBtnId, symbol) {
       stopSpeech();
       const hintEl = document.getElementById('modalVoiceHint');
       const stopBtn = document.getElementById(stopBtnId);
+      const arVoice = ('speechSynthesis' in window) ? findArabicVoice() : null;
+
+      // Never fall back to an English voice on phones without Arabic TTS!
+      if (!arVoice) {
+        playRepoArabicMp3(symbol || state.currentAiSymbol || (typeof vidState !== 'undefined' ? vidState.symbol : ''), stopBtn, hintEl);
+        return;
+      }
+
+      if (hintEl) hintEl.classList.add('hidden');
       const chunks = splitIntoShortChunks(text, 150);
       if (!chunks.length) return;
-
-      const arVoice = findArabicVoice();
-      if (!arVoice && hintEl) {
-        hintEl.classList.remove('hidden');
-        hintEl.innerHTML = '⚠️ <b>الصوت العربي غير ظاهر في المتصفح</b> — لو سكت أو نطق إنجليزي، فعّل Google TTS العربي من: <b>الإعدادات ← الإدارة العامة ← تحويل النص إلى كلام ← Google ← العربية</b>.';
-      } else if (hintEl) {
-        hintEl.classList.add('hidden');
-      }
 
       __speechQueue = chunks;
       __speechActive = true;
@@ -3634,13 +3680,7 @@
         cntEl.textContent = String(state.watchlist.length);
         cntEl.classList.toggle('hidden', state.watchlist.length === 0);
       }
-      const sel = document.getElementById('wlAddSelect');
-      if (sel && state.stocks.length) {
-        const curVal = sel.value;
-        const sorted = [...state.stocks].sort((x, y) => String(x.symbol).localeCompare(String(y.symbol)));
-        sel.innerHTML = `<option value="">اختر سهماً لإضافته للمراقبة...</option>` + sorted.map((x) => `<option value="${escapeHtml(x.symbol)}">${escapeHtml(x.symbol)} — ${escapeHtml(x.name || '')}</option>`).join('');
-        if (curVal) sel.value = curVal;
-      }
+
       const listEl = document.getElementById('wlCardsList');
       if (!listEl) return;
       if (!state.watchlist.length) {
@@ -3737,12 +3777,64 @@
         if (msg) { msg.textContent = 'تعذر النسخ التلقائي — استخدم زر نسخ الملخص.'; msg.classList.remove('hidden'); }
       });
     });
+    function renderWlSuggestions(qRaw) {
+      const box = document.getElementById('wlSuggestList');
+      if (!box) return;
+      const q = String(qRaw || '').trim().toLowerCase();
+      if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      const matches = state.stocks.filter((s) =>
+        String(s.symbol || '').toLowerCase().includes(q) ||
+        String(s.name || '').toLowerCase().includes(q)
+      ).slice(0, 6);
+      if (!matches.length) {
+        box.innerHTML = `<div class="px-3 py-2 text-[11px] text-slate-400">مفيش سهم مطابق لـ "${escapeHtml(qRaw)}"</div>`;
+        box.classList.remove('hidden');
+        return;
+      }
+      box.innerHTML = matches.map((s) => {
+        const chg = Number(s.change_pct) || 0;
+        const already = isWatched(s.symbol);
+        return `<button type="button" data-wl-pick="${escapeHtml(s.symbol)}" class="w-full px-3 py-2 flex items-center justify-between gap-2 text-right hover:bg-slate-900 transition">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold text-white">${escapeHtml(s.symbol)}</span>
+            <span class="text-[10.5px] text-slate-400 mr-1.5 truncate">${escapeHtml(s.name || '')}</span>
+          </div>
+          <div class="shrink-0 flex items-center gap-2 text-[10.5px]">
+            <span class="font-bold text-slate-200" dir="ltr">${safeNum(s.close)}</span>
+            <span class="font-bold ${chg >= 0 ? 'text-emerald-400' : 'text-rose-400'}" dir="ltr">${chg > 0 ? '+' : ''}${safeNum(chg)}%</span>
+            <span class="rounded-md px-1.5 py-0.5 text-[9px] font-bold ${already ? 'bg-slate-800 text-slate-400' : 'bg-emerald-600/30 text-emerald-300'}">${already ? 'مضاف' : '+ أضف'}</span>
+          </div>
+        </button>`;
+      }).join('');
+      box.classList.remove('hidden');
+      box.querySelectorAll('[data-wl-pick]').forEach((b) => b.addEventListener('click', () => {
+        const sym = b.dataset.wlPick;
+        if (sym && !isWatched(sym)) toggleWatch(sym);
+        const inp = document.getElementById('wlAddInput');
+        if (inp) inp.value = '';
+        box.classList.add('hidden');
+        box.innerHTML = '';
+      }));
+    }
+
+    document.getElementById('wlAddInput')?.addEventListener('input', (e) => renderWlSuggestions(e.target.value));
+    document.getElementById('wlAddInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('wlAddBtn')?.click();
+      }
+    });
     document.getElementById('wlAddBtn')?.addEventListener('click', () => {
-      const sel = document.getElementById('wlAddSelect');
-      const sym = (sel?.value || '').toUpperCase().trim();
-      if (!sym) return;
-      if (!isWatched(sym)) toggleWatch(sym);
-      sel.value = '';
+      const inp = document.getElementById('wlAddInput');
+      const box = document.getElementById('wlSuggestList');
+      const q = String(inp?.value || '').trim();
+      if (!q) return;
+      const exact = state.stocks.find((s) => String(s.symbol || '').toUpperCase() === q.toUpperCase());
+      const first = exact || state.stocks.find((s) => String(s.symbol || '').toLowerCase().includes(q.toLowerCase()) || String(s.name || '').toLowerCase().includes(q.toLowerCase()));
+      if (!first) { renderWlSuggestions(q); return; }
+      if (!isWatched(first.symbol)) toggleWatch(first.symbol);
+      if (inp) inp.value = '';
+      if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
     });
     document.getElementById('wlCopyBotBtn')?.addEventListener('click', () => {
       const txt = state.watchlist.join(',');
@@ -3772,7 +3864,7 @@
       renderStocks();
     });
     document.getElementById('modalSpeakBtn')?.addEventListener('click', () => {
-      if (window.__aiSpeechText) speakArabic(window.__aiSpeechText, 'modalStopSpeakBtn');
+      if (window.__aiSpeechText) speakArabic(window.__aiSpeechText, 'modalStopSpeakBtn', state.currentAiSymbol);
     });
     document.getElementById('modalStopSpeakBtn')?.addEventListener('click', stopSpeech);
     document.getElementById('modalSpeedBtn')?.addEventListener('click', (e) => {
@@ -3793,6 +3885,20 @@
     document.getElementById('compareModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'compareModal') e.target.classList.add('hidden');
     });
+    function filterCompareSelect(inputId, selectId) {
+      const q = String(document.getElementById(inputId)?.value || '').trim().toLowerCase();
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const cur = sel.value;
+      const list = state.stocks.filter((s) => !q || String(s.symbol || '').toLowerCase().includes(q) || String(s.name || '').toLowerCase().includes(q))
+        .sort((x, y) => String(x.symbol).localeCompare(String(y.symbol)));
+      sel.innerHTML = list.map((s) => `<option value="${escapeHtml(s.symbol)}">${escapeHtml(s.symbol)} — ${escapeHtml(s.name || '')}</option>`).join('');
+      if (list.some((s) => s.symbol === cur)) sel.value = cur;
+      else if (list.length) sel.value = list[0].symbol;
+      renderCompareBody();
+    }
+    document.getElementById('cmpFilterA')?.addEventListener('input', () => filterCompareSelect('cmpFilterA', 'cmpSelectA'));
+    document.getElementById('cmpFilterB')?.addEventListener('input', () => filterCompareSelect('cmpFilterB', 'cmpSelectB'));
     document.getElementById('cmpSelectA')?.addEventListener('change', renderCompareBody);
     document.getElementById('cmpSelectB')?.addEventListener('change', renderCompareBody);
     document.getElementById('clearClosedTradesBtn')?.addEventListener('click', () => {
@@ -3836,7 +3942,7 @@
       const sl = vidState.slides[i];
       stage.innerHTML = sl.html;
       if (playBtn) playBtn.textContent = vidState.playing ? '⏸ إيقاف' : '▶ تشغيل';
-      if (vidState.audioOn && sl.speech) speakArabic(sl.speech, 'modalStopSpeakBtn');
+      if (vidState.audioOn && sl.speech && !window.__egxAudio) speakArabic(sl.speech, 'modalStopSpeakBtn', vidState.symbol);
     }
 
     function startVideoTimer() {
@@ -4074,6 +4180,7 @@
         },
       ];
 
+      vidState.symbol = s.symbol;
       vidState.idx = 0;
       vidState.audioOn = false;
       const ab = document.getElementById('vidAudioBtn');
